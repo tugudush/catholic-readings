@@ -1,11 +1,5 @@
 # The Warning (Illumination of Conscience): The Book of Truth and the Wider Tradition
 
-> ⚠️ **Not approved by the Church.** This document reports, **as claims**, what the _Book of Truth_ corpus (Maria Divine Mercy) and other alleged private revelations say about a coming worldwide "**Warning**" or "**Illumination of Conscience**." It does **not** propose any of it for belief. The corpus has **no ecclesiastical approval**, and several bishops and dioceses have prohibited it or judged it contrary to Catholic faith; see [church-assessment-and-warnings.md](../book-of-truth/church-assessment-and-warnings.md). For the Church's actual doctrine on the Last Things, see [doctrinal-foundations.md](doctrinal-foundations.md); for how to weigh such claims, see [catholic-discernment-guide.md](../book-of-truth/catholic-discernment-guide.md) and the [2024 Dicastery norms](doctrinal-foundations.md#6-the-2024-dicastery-norms).
-
-> **A note on registers.** Throughout this page, three things are kept strictly separate: **(a) quoted corpus text** (as the corpus's promoters publish it), **(b) other private revelations** (each labelled with its own canonical status), and **(c) Catholic doctrine** (cited to the Catechism, Scripture, councils, and papal documents). A private-revelation claim — even an approved one — never becomes Church teaching.
-
----
-
 ## Contents
 
 1. [Terminology and What the Church Has (and Has Not) Defined](#1-terminology-and-what-the-church-has-and-has-not-defined)
@@ -88,18 +82,6 @@ The corpus does not present the Warning as a bare prediction. Around it it build
 - The **"Medal of Salvation"** and a scapular, sold through the promoters' store.
 - Roughly **170 new "Crusade Prayers"** and several litanies, which borrow the language of approved devotions (the Rosary, the Chaplet of Divine Mercy, the Sacred Heart) while redirecting allegiance toward the corpus.
 
-> **Catholic note.** Novel devotional systems presented as _necessary_ for protection — and sold — are a recognized warning sign in the discernment of spirits (see the checklist in [catholic-discernment-guide.md](../book-of-truth/catholic-discernment-guide.md)). The Church's own protection is the sacramental life — Baptism, Confirmation, the Eucharist, Penance, and the sacramentals — not a proprietary card or medal. The corpus's own prayers are documented, for study, via [resources.md](../book-of-truth/resources.md); they are **not** endorsed here.
-
-### 2.6 Catholic assessment of the corpus's Warning
-
-- **It is unapproved private revelation.** No ecclesiastical approval has ever been granted. The Archdiocese of Dublin (16 April 2014) found "no ecclesiastical approval" and stated that "many of the texts are in contradiction with Catholic theology"; the Diocese of Portland (27 August 2013) prohibited dissemination; the Archdiocese of Brisbane (2013) called the material "patently fraudulent" and its eschatology "bogus millenarianism." See [church-assessment-and-warnings.md](../book-of-truth/church-assessment-and-warnings.md).
-- **Its timing claims failed.** The Warning was tied to Benedict XVI's departure from Rome. Benedict XVI stated that he resigned "**with full freedom**" for reasons of age and strength; the corpus's account instead has him "ousted" by a Vatican plot. The Warning has not occurred more than a decade after the corpus's own deadlines — the hinge event on which the whole scheme depends.
-- **It date-sets, which Christ forbids** ([Mark 13:32](https://www.drbo.org/x/d?b=drb&c=mk&g=13&p=32); [CCC 1040](https://www.magisterium.com/docs/0583c069-d4bf-42dd-97de-c19f0b80150f)). Scripture's test of prophecy is exacting: "If the word does not come to pass … the prophet has spoken it presumptuously" ([Deuteronomy 18:21–22](https://www.drbo.org/x/d?b=drb&c=dt&g=18&p=21)).
-- **It contradicts dogma elsewhere in the same system** — a literal earthly millennium ([CCC 676](https://www.magisterium.com/docs/0583c069-d4bf-42dd-97de-c19f0b80150f)); the claim that the successor of Peter is a "false prophet" and the Church a "shell" (against the Church's indefectibility, [Matthew 16:18–19](https://www.drbo.org/x/d?b=drb&c=mt&g=16&p=18); [CCC 869](https://www.magisterium.com/docs/0583c069-d4bf-42dd-97de-c19f0b80150f)); and the claim that the Eucharist will be removed from the Church.
-- **It risks schism.** To treat a validly elected Pope as a false prophet and the visible hierarchy as a counterfeit is to enter the terrain of schism — "the refusal of submission to the Supreme Pontiff or of communion with the members of the Church subject to him" (CIC 751), a delict carrying _latae sententiae_ excommunication (CIC 1364 §1).
-
-**The distinction that saves the baby from the bathwater:** the _category_ of a divine warning to conscience is not absurd; the Church does teach a coming final trial and a judgment that reveals hearts. What disqualifies the _Book of Truth_ is not the general idea but the **specific package** — the date-setting, the failed hinge, the papal claims, the millenarianism, and the parallel devotional system built on top.
-
 ---
 
 ## 3. The Warning in Other Private Revelations
@@ -134,7 +116,7 @@ A Greek-Melkite Discalced Carmelite mystic and stigmatist, canonized by Pope Fra
 
 Garabandal is the single most important **non–_Book of Truth_** source for the "Warning" motif, and the corpus plainly borrowed from it. Four girls in San Sebastián de Garabandal, Spain, reported apparitions of St. Michael and of the Blessed Virgin between 18 June 1961 and 1965.
 
-**Canonical status — no approval.** In 1967 the Bishop of Santander declared that the events could not be established as supernatural (_non constat de supernaturalitate_), and clerical involvement was prohibited. Garabandal has never been approved; it has also never been formally condemned. It remains unapproved. See [../miracles/marian-apparitions/ongoing-investigations/garabandal.md](../miracles/marian-apparitions/ongoing-investigations/garabandal.md).
+The events were never approved. In 1967 the Bishop of Santander stated that they could not be established as supernatural (_non constat de supernaturalitate_), and clerical involvement was prohibited. Garabandal has also never been formally condemned. See [../miracles/marian-apparitions/ongoing-investigations/garabandal.md](../miracles/marian-apparitions/ongoing-investigations/garabandal.md).
 
 **The claimed Warning.** As reported by the seers and their promoters (e.g., Conchita González and Jacinta González), the Warning is described as:
 
@@ -145,21 +127,19 @@ Garabandal is the single most important **non–_Book of Truth_** source for the
 - **mercy and justice together**: some may die "from the impression," but its purpose is that people convert;
 - followed, **within about a year**, by the **Great Miracle** (at Garabandal, on a Thursday at 8:30 p.m., on the feast of a martyred saint of the Eucharist, known in advance to Conchita, to be announced eight days ahead), and then, **if the world does not respond**, by the **Chastisement**.
 
-**Catholic note.** Garabandal's Warning shares the "two comets / Cross in the sky" image that the _Book of Truth_ later re-used. But Garabandal attaches it to a **conditional** schema — "the future is not irrevocably set" — whereas the corpus folds it into a dated, self-anchored sequence. The **2024 Dicastery norms** apply here as elsewhere: an unapproved claim cannot be treated as more certain than the Gospel ([doctrinal-foundations.md](doctrinal-foundations.md#6-the-2024-dicastery-norms)).
+Garabandal's Warning shares the "two comets / Cross in the sky" image that the _Book of Truth_ later re-used. But Garabandal attaches it to a **conditional** schema — "the future is not irrevocably set" — whereas the corpus folds it into a dated, self-anchored sequence.
 
 #### 3.2.2 Medjugorje (1981– ) — the "secrets" and the promised "sign"
 
 Since 24 June 1981, six young people in Medjugorje, Bosnia-Herzegovina, have reported daily apparitions of the "Queen of Peace," together with a series of **"secrets"** concerning the future of the world and the Church, to be revealed at appointed times. Popular accounts within the Medjugorje literature speak of a coming **"Warning"** and of a permanent **"great sign"** to be left on the hill — both unfulfilled and unverified.
 
-**Canonical status — cautious permission, no supernatural declaration.** On **19 September 2024**, the Dicastery for the Doctrine of the Faith issued the note _"The Queen of Peace"_ and granted a **_nihil obstat_**: the faithful may adhere to the devotion prudently and pilgrimages may be organized — **without any declaration that the events are of supernatural origin**. Medjugorje is **neither approved nor rejected** and remains under pastoral vigilance. See [../miracles/marian-apparitions/ongoing-investigations/medjugorje.md](../miracles/marian-apparitions/ongoing-investigations/medjugorje.md).
-
-**Catholic note.** Because the Church has expressly declined to judge the events supernatural, the "secrets" — including any "Warning" among them — must not be presented as prophecy, still less as something Catholics are bound to expect.
+On **19 September 2024**, the Dicastery for the Doctrine of the Faith issued the note _"The Queen of Peace"_ and granted a **_nihil obstat_**: the faithful may adhere to the devotion prudently and pilgrimages may be organized — **without any declaration that the events are of supernatural origin**. Medjugorje is **neither approved nor rejected** and remains under pastoral vigilance. See [../miracles/marian-apparitions/ongoing-investigations/medjugorje.md](../miracles/marian-apparitions/ongoing-investigations/medjugorje.md).
 
 #### 3.2.3 Fátima (1917) — approved, and conditional
 
 The most authoritative Marian apparition of the modern era; the events were declared worthy of belief in 1930. Fátima's message is one of **penance, the Rosary, and reparation for sin**, with **conditional** threats ("If what I say is not done, …") and a promise that "in the end, my Immaculate Heart will triumph." The **third part of the Secret** (published in 2000) depicts a vision of the Church's persecution, and the CDF's 2000 interpretation (_The Message of Fátima_) reads it in the light of the 20th-century persecutions without turning it into a calendar of the end. See [../miracles/marian-apparitions/approved/fatima.md](../miracles/marian-apparitions/approved/fatima.md).
 
-**Catholic note.** Fátima is **approved**, but it does **not** define a "Warning." It supplies the **"Era of Peace"** — a period of peace following the triumph of the Immaculate Heart — which the _Book of Truth_ re-reads as a **literal 1,000-year earthly reign**: a step Fátima does not take and the Church does not endorse ([CCC 676](https://www.magisterium.com/docs/0583c069-d4bf-42dd-97de-c19f0b80150f)).
+Fátima is **approved**, but it does **not** define a "Warning." It supplies the **"Era of Peace"** — a period of peace following the triumph of the Immaculate Heart — which the _Book of Truth_ re-reads as a **literal 1,000-year earthly reign**, a step Fátima itself does not take ([CCC 676](https://www.magisterium.com/docs/0583c069-d4bf-42dd-97de-c19f0b80150f)).
 
 #### 3.2.4 La Salette (1846) — approved apparition, restricted "Secret"
 
@@ -175,13 +155,13 @@ Sister Agnes Sasagawa's reported locutions were approved by Bishop John Shojiro 
 
 The most developed **non-Garabandal** treatment of "the Warning" outside the _Book of Truth_. Fr. Stefano Gobbi (1930–2011), an Italian priest, reported interior locutions attributed to the Virgin Mary from 8 May 1972 (at Fátima) until 1997; the messages were published as _To the Priests, Our Lady's Beloved Sons_ and became the movement's handbook. Among them, "**the Warning**" is presented as a great **illumination of conscience**, an act of mercy that will touch all humanity, leading into a **"Second Pentecost"** and the Triumph of the Immaculate Heart.
 
-**Canonical status — nuanced.**
+The movement and the messages have different standing:
 
 - The **movement** has genuine ecclesial standing: it was recognized by the Pontifical Council for the Laity and erected as an international association of the faithful of pontifical right (1993), with papal blessings for some of its branches.
 - The **messages themselves** enjoy no similar judgment. A **local imprimatur** was granted for the book in 1996; but in **October 1994** the Vatican nunciature in the United States reportedly conveyed that officials of the Congregation for the Doctrine of the Faith regarded the locutions as Fr. Gobbi's own meditations rather than messages from Our Lady, and asked him so to describe them — which he declined to do. **No formal CDF position has ever been published.**
 - In **2024** the diocesan inquiry into Fr. Gobbi's cause was opened (in the Diocese of Como), giving him the title **Servant of God**. This is a judgment about his cause, not about the locutions.
 
-**Catholic note.** An imprimatur on a book and the erection of a movement are **not** a declaration that the interior locutions are supernatural. Catholics may take the movement's devotional goods (consecration to the Immaculate Heart, the Rosary, Eucharistic adoration) without treating the messages as prophecy.
+An imprimatur on a book and the erection of a movement are **not** a declaration that the interior locutions are supernatural. Catholics may take the movement's devotional goods (consecration to the Immaculate Heart, the Rosary, Eucharistic adoration) without treating the messages as prophecy.
 
 #### 3.3.2 Marie-Julie Jahenny (1850–1941)
 
@@ -198,7 +178,7 @@ Much of today's talk of "the Warning" flows through popular devotional media rat
 - **Fr. Chris Alar, MIC**, in his end-times catechesis, presents the Warning as one step in a sequence drawn "from the saints and mystics," while explicitly cautioning: "This is not dogmatic. The Church does not teach this is something you have to believe" (see [alar-end-times-interview.md](alar-end-times-interview.md#2-the-order-of-end-time-events-according-to-the-saints)).
 - **Christine Watkins, _The Warning: Testimonies and Prophecies of the Illumination of Conscience_ (2018)** — a popular compilation of quotations from mystics on the theme. It is a **devotional anthology**, not an ecclesial act; its own framing is the compiler's, and its selections and readings should be checked against the original sources.
 
-**Catholic note.** That a motif appears in many mystics does not make it **doctrine**. Concurrence among private revelations is a _prudential_ consideration, not a proof; and where a compiler's framing goes beyond what a given mystic actually wrote, the compiler's framing is the compiler's.
+That a motif appears in many mystics does not make it **doctrine**. Concurrence among private revelations is a _prudential_ consideration, not a proof, and a compiler's framing should be checked against what each mystic actually wrote.
 
 ---
 
