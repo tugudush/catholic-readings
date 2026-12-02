@@ -76,11 +76,12 @@ breathing room. This applies to a full-page `.docx` exactly as it does to a fold
 - **Fill or trim; never squeeze.** Cut or add content to fill the last page. Do not shrink the type,
   the margins or the line spacing to force a page count — the type scale is fixed before the build
   (next bullet), not used as a lever afterwards.
-- **Build every print artifact at the pamphlets' condensed type scale**: `--font-size=10`. The flag
-  scales headings, lists, tables, code blocks and captions by the same factor, not just the body
-  text, so a full-page document stays optically consistent while fitting about a tenth more on each
-  page. 10 pt is the setting for a pamphlet **and** a full page; below it the fixed block spacing
-  dominates and nothing is gained.
+- **Build full-page documents and folded-A4 pamphlets at `--font-size=10`** (and **folded-A5
+  pocket pamphlets** at `--size=half-a5 --margin=504 --font-size=9`, which automatically scales
+  vertical spacing and indents by `0.7×`). The `--font-size` flag scales headings, lists, tables,
+  code blocks, and captions by the same factor, not just the body text, so the document stays
+  optically consistent. Once the paper size is chosen, the type scale is fixed before the build and
+  never shrunk afterwards to force a page count.
 - **Keep a heading with its text.** A heading in the last two lines of a page, with its text
   overleaf, reads as a mistake. The converter sets no keep-with-next, so shorten the material before
   it and let the heading move down whole.

@@ -6,7 +6,7 @@ This folder holds project-scoped agent skills. Their source files are tracked in
 - **md-to-docx** — vendored from `github/awesome-copilot` with `gh skill install`; needs the `docx`
   and `marked` packages. See [md-to-docx/SKILL.md](md-to-docx/SKILL.md) for what it does.
 - **create-pamphlet** — written in this repository: turns a document into a folded print pamphlet
-  (condensed Markdown + paired `.docx` + an imposed A4 PDF in saddle-stitch order). No npm
+  (condensed Markdown + paired `.docx` + an imposed A4 or A5 PDF in saddle-stitch order). No npm
   dependencies; its scripts need Python with `pywin32` (drives Word to export a PDF) and `pymupdf`
   (imposes the pages). See [create-pamphlet/SKILL.md](create-pamphlet/SKILL.md).
 - **audit-index-files** — written in this repository: audits [README.md](../../README.md) and

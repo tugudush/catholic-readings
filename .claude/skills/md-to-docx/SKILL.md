@@ -30,9 +30,10 @@ Long flags (`--name` or `--name=value`) may appear anywhere on the command line:
 
 | Flag | Effect |
 | --- | --- |
-| `--size=letter\|a4\|half-letter\|half-a4` | page size; the `half-*` presets are folded pamphlet sizes (A5 = `half-a4`) |
-| `--margin=<twips>` | page margin in twips (1440 = 1 in); `720` is the 12.7 mm pamphlet margin |
-| `--font-size=<pt>` | body type size in points (default 11). Every heading, list, table, image-caption and code size scales by the same factor, so `--font-size=10` shrinks the whole document by about a tenth. **Print artifacts in this repository — pamphlets and full-page documents alike — are built at `--font-size=10`** (see [printable-documents.md](../../rules/printable-documents.md) §3) |
+| `--size=letter\|a4\|half-letter\|half-a4\|half-a5` | page size; the `half-*` presets are folded pamphlet sizes (A5 = `half-a4`, A6 = `half-a5`) |
+| `--margin=<twips>` | page margin in twips (1440 = 1 in); `720` is the 12.7 mm A4-pamphlet margin, `504` is the 8.9 mm A5-pocket-pamphlet margin |
+| `--font-size=<pt>` | body type size in points (default 11). Every heading, list, table, image-caption and code size scales by the same factor, so `--font-size=10` shrinks the whole document by about a tenth. **Full-page documents and folded-A4 pamphlets are built at `--font-size=10`; folded-A5 pocket pamphlets (`--size=half-a5`) use `--font-size=9`** (see [printable-documents.md](../../rules/printable-documents.md) §3) |
+| `--spacing=<scale>` | vertical spacing and indent scale factor (0.4–1.5; defaults to `0.7` when `--size=half-a5` and `1` otherwise) |
 | `--no-toc` | drop the generated table of contents and its page break |
 | `--no-meta` | drop the "Date / Version / Audience" line from the title page |
 
@@ -103,17 +104,20 @@ Change the `72` to your bottom margin in points.
 - **More than about a third of a page left white at the foot** (on any page but the last) means the
   content was never budgeted.
 
-**Type scale.** Every print artifact — pamphlet or full page — is built at the same condensed 10 pt
-scale, set once at the start of the build:
+**Type scale.** Full-page documents and folded-A4 pamphlets are built at the condensed 10 pt
+scale, set once at the start of the build (`--font-size=10`); folded-A5 pocket pamphlets
+(`--size=half-a5`) use `--font-size=9` with `--margin=504` and the automatic `0.7×` spacing scale:
 
 ```bash
 node .claude/skills/md-to-docx/scripts/md-to-docx.mjs <input.md> <output.docx> --font-size=10
 ```
 
 The converter scales headings, lists, tables, code blocks and image captions by the same factor
-(`10/11`), so the page keeps its proportions rather than ending up with 11 pt text under 10 pt
-headings. Below 10 pt the fixed twip block spacing and Word's page granularity dominate — 9 pt can
-give the same page count as 10 pt — so 10 pt is the floor, and content is the lever.
+(`10/11` or `9/11`), so the page keeps its proportions rather than ending up with 11 pt text under
+10 pt headings. For A4/A5-panel documents, 10 pt is the floor (below 10 pt without spacing scaling,
+fixed twip block spacing dominates); for pocket A6 panels (`--size=half-a5`), `0.7×` spacing scaling
+is applied automatically so 9 pt remains balanced and readable. Content is always the lever to fit
+the page budget.
 
 The placement and no-links rules are in [printable-documents.md](../../rules/printable-documents.md).
 
