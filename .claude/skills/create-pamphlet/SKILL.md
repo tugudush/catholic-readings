@@ -40,6 +40,10 @@ automatically scales all vertical block spacing, title offsets, and indents by `
 `--margin=504` (`0.35 in` = 8.9 mm) and `--font-size=9` (9 pt Calibri body, 7.5 pt Consolas prayer
 blocks).
 
+On A6 panels, list markers start at the body margin and their text uses a compact hanging indent;
+wrapped lines and subsequent paragraphs align under the text. Nested lists remain indented. This
+applies when building new documents; existing Word-edited editions are not automatically rebuilt.
+
 ## 2. Condense the source
 
 **Cut** — the auto-generated table of contents, the title-page date/version line, the long
@@ -270,6 +274,7 @@ Tailor the brief to the sheet size built in section 1:
 | Printed sheets will not fold correctly | Page count is not a multiple of 4, or the second side was flipped about the other axis (the text then prints upside down — a visible, not silent, failure). |
 | Half of every panel comes out blank | The source's `---` rules, `##` spacing and long notes were carried straight over, or the content was never budgeted against the page count. Apply section 3: strip the rules, condense the notes, re-budget and rebuild — never shrink the type to force a fit. |
 | Folded A5 looks cramped or oversized | Built without `--size=half-a5` or with A4 margins (`720`) and `1.0` spacing. Use `--size=half-a5 --margin=504 --font-size=9` (which sets `0.7×` spacing automatically). |
+| List markers sit far inside an A6 panel | Rebuild with the current converter's compact hanging indents, unless the Word file has independent edits; in that case preserve them by patching the Word document instead. Check the re-exported PDF and pagination. |
 | The printed page shows `common-prayers.md` or `../../topic/file.md` | A Markdown link from the source was copied into the print `.md`; the converter prints link text and never a hyperlink. Strip the link and rebuild — see [printable-documents.md](../../rules/printable-documents.md) §2. |
 | Shrinking the type stopped helping on A5 panels | Below 10 pt without scaling block spacing, the fixed twip spacing and page-break granularity dominate. Drop the `---` rules and trim or add content instead (for A6 pocket panels, `--size=half-a5` scales both font size and twip spacing). |
 | `docProps/app.xml` reports a silly page count | Word's cached statistic goes stale (it can read "1 page"). Use `export-pdf.py` for the real count. |

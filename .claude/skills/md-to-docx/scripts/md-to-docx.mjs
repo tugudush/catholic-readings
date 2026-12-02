@@ -24,6 +24,8 @@ import {
   AlignmentType,
   ShadingType,
   PageBreak,
+  Tab,
+  TabStopType,
 } from 'docx'
 
 // --- Image dimensions from PNG header ---
@@ -430,9 +432,31 @@ function buildCodeBlock(token, breakFirst = false) {
 // --- List builder ---
 function buildList(token, level = 0) {
   const items = []
-  const indent = sp(720) + level * sp(360)
-  for (const item of token.items) {
-    const bullet = token.ordered ? `${item.raw?.match(/^\d+/)?.[0] || '1'}.` : '\u2022'
+  const pocket = flags.size === 'half-a5'
+  const markers = token.items.map((item) =>
+    token.ordered ? `${item.raw?.match(/^\d+/)?.[0] || '1'}.` : '\u2022',
+  )
+  const maxMarkerLength = Math.max(...markers.map((marker) => marker.length))
+  const markerWidth = Math.max(
+    sp(420 + Math.max(0, maxMarkerLength - 3) * 160),
+    Math.ceil(bodyPoints * 20 * (0.55 * maxMarkerLength + 0.1)),
+  )
+  const indent = pocket ? markerWidth + level * sp(360) : sp(720) + level * sp(360)
+  const listProperties = (first) =>
+    pocket
+      ? {
+          indent: first ? { left: indent, hanging: markerWidth } : { left: indent },
+          ...(first ? { tabStops: [{ type: TabStopType.LEFT, position: indent }] } : {}),
+        }
+      : { indent: { left: first ? indent : indent + sp(360) } }
+  const markerRun = (marker) =>
+    new TextRun(
+      pocket
+        ? { children: [marker, new Tab()], font: FONT, size: sz(22) }
+        : { text: `${marker}  `, font: FONT, size: sz(22) },
+    )
+  for (const [index, item] of token.items.entries()) {
+    const bullet = markers[index]
     // A list item holds one token per block: a tight item is a single `text`
     // token, while a loose item is `[paragraph, space, paragraph, ...]`. Render
     // EVERY block, not just the first, or the item's body is silently dropped
@@ -457,11 +481,11 @@ function buildList(token, level = 0) {
       items.push(
         new Paragraph({
           children: [
-            new TextRun({ text: rendered === 0 ? `${bullet}  ` : '', font: FONT, size: sz(22) }),
+            ...(rendered === 0 ? [markerRun(bullet)] : []),
             ...runs,
           ],
           spacing: { before: sp(40), after: sp(40) },
-          indent: { left: rendered === 0 ? indent : indent + sp(360) },
+          ...listProperties(rendered === 0),
         }),
       )
       rendered++
@@ -470,7 +494,7 @@ function buildList(token, level = 0) {
       items.push(
         new Paragraph({
           children: [
-            new TextRun({ text: `${bullet}  `, font: FONT, size: sz(22) }),
+            markerRun(bullet),
             new TextRun({
               text: decodeEntities(item.text || '').replace(/\*\*/g, ''),
               font: FONT,
@@ -478,7 +502,7 @@ function buildList(token, level = 0) {
             }),
           ],
           spacing: { before: sp(40), after: sp(40) },
-          indent: { left: indent },
+          ...listProperties(true),
         }),
       )
     }

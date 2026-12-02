@@ -65,6 +65,7 @@ The converter:
 - **Embeds PNG images** — resolves `![alt](path)` references relative to the input `.md` file, reads the PNG, and embeds it inline in the Word document
 - **Styled output** — Calibri font, colored headings (`#1F3864`), styled tables with alternating row colors, code blocks in Consolas
 - **Handles all Markdown elements** — headings, paragraphs, tables, code blocks, lists, images, links, horizontal rules
+- **Pocket lists** — on `half-a5` pages, compact hanging indents align markers at the body margin and wrapped text under the first line; nested lists remain indented
 - **Links are flattened to their text** — `[common-prayers.md](path)` prints as the words `common-prayers.md`. No hyperlink is written into the `.docx`, so a repository link is a dead filename on the page: strip links from anything meant for print (see [printable-documents.md](../../rules/printable-documents.md) §2)
 
 ## Conserve Space
