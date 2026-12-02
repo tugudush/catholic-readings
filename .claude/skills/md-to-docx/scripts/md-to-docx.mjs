@@ -2,8 +2,8 @@
  * md-to-docx.mjs - Markdown to Word converter
  * Pure JavaScript, no external tools required.
  * Usage: node md-to-docx.mjs <input.md> [output.docx]
- *          [--size=letter|a4|half-letter|half-a4] [--margin=<twips>] [--font-size=<pt>]
- *          [--no-toc] [--no-meta]
+ *          [--size=letter|a4|half-letter|half-a4|half-a5] [--margin=<twips>] [--font-size=<pt>]
+ *          [--spacing=<scale>] [--no-toc] [--no-meta]
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'fs'
@@ -24,6 +24,8 @@ import {
   AlignmentType,
   ShadingType,
   PageBreak,
+  Tab,
+  TabStopType,
 } from 'docx'
 
 // --- Image dimensions from PNG header ---
@@ -54,7 +56,7 @@ for (const arg of process.argv.slice(2)) {
 const inputPath = positional[0]
 if (!inputPath) {
   console.error(
-    'Usage: node md-to-docx.mjs <input.md> [output.docx] [--size=letter|a4|half-letter|half-a4] [--margin=<twips>] [--font-size=<pt>] [--no-toc] [--no-meta]',
+    'Usage: node md-to-docx.mjs <input.md> [output.docx] [--size=letter|a4|half-letter|half-a4|half-a5] [--margin=<twips>] [--font-size=<pt>] [--spacing=<scale>] [--no-toc] [--no-meta]',
   )
   process.exit(1)
 }
@@ -138,8 +140,53 @@ if (!Number.isFinite(bodyPoints) || bodyPoints < 6 || bodyPoints > 24) {
   console.error('--font-size must be a number of points between 6 and 24')
   process.exit(1)
 }
+// --- Page geometry ---
+// Dimensions in twips (1 inch = 1440 twips). The half-* presets are folded
+// pamphlet sizes: US Letter folded in half (5.5 x 8.5 in), A4 folded in half
+// (A5, 148 x 210 mm), and A5 folded in half (A6, 105 x 148 mm). Without --size
+// the library default page is kept.
+const PAGE_SIZES = {
+  letter: { width: 12240, height: 15840 },
+  a4: { width: 11906, height: 16838 },
+  'half-letter': { width: 7920, height: 12240 },
+  'half-a4': { width: 8391, height: 11906 },
+  'half-a5': { width: 5953, height: 8391 },
+}
+let pageSize
+if (flags.size !== undefined) {
+  pageSize = PAGE_SIZES[flags.size]
+  if (!pageSize) {
+    console.error(`Unknown --size "${flags.size}". Use: ${Object.keys(PAGE_SIZES).join(', ')}`)
+    process.exit(1)
+  }
+}
+const marginTwips = flags.margin === undefined ? 1440 : Number(flags.margin)
+if (!Number.isFinite(marginTwips) || marginTwips < 0) {
+  console.error('--margin must be a non-negative number of twips (1440 = 1 inch)')
+  process.exit(1)
+}
+const printablePx = pageSize ? Math.floor((pageSize.width - 2 * marginTwips) / 15) : 580
+const maxImageW = Math.min(580, Math.max(120, printablePx))
+
 const FONT_SCALE = bodyPoints / 11
 const sz = (halfPoints) => Math.max(2, Math.round(halfPoints * FONT_SCALE))
+
+// --- Spacing scale ---
+// Block spacing and indents are written in twips for full-page / A5 layouts.
+// On pocket-sized A6 panels (half-a5), default SPACE_SCALE to 0.7 (matching the
+// 1/sqrt(2) linear ratio from A5 to A6) unless --spacing=<scale> overrides it.
+const rawSpacing = flags.spacing
+let SPACE_SCALE
+if (rawSpacing !== undefined) {
+  SPACE_SCALE = Number(rawSpacing)
+  if (!Number.isFinite(SPACE_SCALE) || SPACE_SCALE < 0.4 || SPACE_SCALE > 1.5) {
+    console.error('--spacing must be a scale factor between 0.4 and 1.5')
+    process.exit(1)
+  }
+} else {
+  SPACE_SCALE = flags.size === 'half-a5' ? 0.7 : 1
+}
+const sp = (twips) => Math.max(0, Math.round(twips * SPACE_SCALE))
 
 const tableBorder = { style: BorderStyle.SINGLE, size: 1, color: BORDER_COLOR }
 const tableBorders = {
@@ -329,7 +376,7 @@ function buildTable(token) {
               children: [
                 new Paragraph({
                   children: inlineToRuns(cell.tokens, true),
-                  spacing: { before: 40, after: 40 },
+                  spacing: { before: sp(40), after: sp(40) },
                 }),
               ],
             }),
@@ -351,7 +398,7 @@ function buildTable(token) {
                 children: [
                   new Paragraph({
                     children: inlineToRuns(cell.tokens),
-                    spacing: { before: 30, after: 30 },
+                    spacing: { before: sp(30), after: sp(30) },
                   }),
                 ],
               }),
@@ -374,9 +421,9 @@ function buildCodeBlock(token, breakFirst = false) {
     (line, i) =>
       new Paragraph({
         children: [new TextRun({ text: line || ' ', font: CODE_FONT, size: sz(18) })],
-        spacing: { before: 20, after: i === lines.length - 1 ? 120 : 20 },
+        spacing: { before: sp(20), after: i === lines.length - 1 ? sp(120) : sp(20) },
         shading: { type: ShadingType.SOLID, color: CODE_BG, fill: CODE_BG },
-        indent: { left: 360 },
+        indent: { left: sp(360) },
         pageBreakBefore: i === 0 ? breakFirst : false,
       }),
   )
@@ -385,9 +432,31 @@ function buildCodeBlock(token, breakFirst = false) {
 // --- List builder ---
 function buildList(token, level = 0) {
   const items = []
-  const indent = 720 + level * 360
-  for (const item of token.items) {
-    const bullet = token.ordered ? `${item.raw?.match(/^\d+/)?.[0] || '1'}.` : '\u2022'
+  const pocket = flags.size === 'half-a5'
+  const markers = token.items.map((item) =>
+    token.ordered ? `${item.raw?.match(/^\d+/)?.[0] || '1'}.` : '\u2022',
+  )
+  const maxMarkerLength = Math.max(...markers.map((marker) => marker.length))
+  const markerWidth = Math.max(
+    sp(420 + Math.max(0, maxMarkerLength - 3) * 160),
+    Math.ceil(bodyPoints * 20 * (0.55 * maxMarkerLength + 0.1)),
+  )
+  const indent = pocket ? markerWidth + level * sp(360) : sp(720) + level * sp(360)
+  const listProperties = (first) =>
+    pocket
+      ? {
+          indent: first ? { left: indent, hanging: markerWidth } : { left: indent },
+          ...(first ? { tabStops: [{ type: TabStopType.LEFT, position: indent }] } : {}),
+        }
+      : { indent: { left: first ? indent : indent + sp(360) } }
+  const markerRun = (marker) =>
+    new TextRun(
+      pocket
+        ? { children: [marker, new Tab()], font: FONT, size: sz(22) }
+        : { text: `${marker}  `, font: FONT, size: sz(22) },
+    )
+  for (const [index, item] of token.items.entries()) {
+    const bullet = markers[index]
     // A list item holds one token per block: a tight item is a single `text`
     // token, while a loose item is `[paragraph, space, paragraph, ...]`. Render
     // EVERY block, not just the first, or the item's body is silently dropped
@@ -412,11 +481,11 @@ function buildList(token, level = 0) {
       items.push(
         new Paragraph({
           children: [
-            new TextRun({ text: rendered === 0 ? `${bullet}  ` : '', font: FONT, size: sz(22) }),
+            ...(rendered === 0 ? [markerRun(bullet)] : []),
             ...runs,
           ],
-          spacing: { before: 40, after: 40 },
-          indent: { left: rendered === 0 ? indent : indent + 360 },
+          spacing: { before: sp(40), after: sp(40) },
+          ...listProperties(rendered === 0),
         }),
       )
       rendered++
@@ -425,15 +494,15 @@ function buildList(token, level = 0) {
       items.push(
         new Paragraph({
           children: [
-            new TextRun({ text: `${bullet}  `, font: FONT, size: sz(22) }),
+            markerRun(bullet),
             new TextRun({
               text: decodeEntities(item.text || '').replace(/\*\*/g, ''),
               font: FONT,
               size: sz(22),
             }),
           ],
-          spacing: { before: 40, after: 40 },
-          indent: { left: indent },
+          spacing: { before: sp(40), after: sp(40) },
+          ...listProperties(true),
         }),
       )
     }
@@ -447,7 +516,7 @@ const children = []
 
 // Title page (from front-matter metadata)
 children.push(
-  new Paragraph({ spacing: { before: 2400 } }),
+  new Paragraph({ spacing: { before: sp(2400) } }),
   new Paragraph({
     children: [
       new TextRun({ text: mainTitle, font: FONT, size: sz(56), bold: true, color: HEADER_COLOR }),
@@ -460,7 +529,7 @@ if (subtitle) {
     new Paragraph({
       children: [new TextRun({ text: subtitle, font: FONT, size: sz(36), color: ACCENT_COLOR })],
       alignment: AlignmentType.CENTER,
-      spacing: { after: 400 },
+      spacing: { after: sp(400) },
     }),
   )
 }
@@ -485,7 +554,7 @@ if (!noMeta) {
           new TextRun({ text: `Audience: ${audience}`, font: FONT, size: sz(22), color: '666666' }),
         ],
         alignment: AlignmentType.CENTER,
-        spacing: { after: 600 },
+        spacing: { after: sp(600) },
       }),
     )
   }
@@ -506,7 +575,7 @@ children.push(
         color: HEADER_COLOR,
       }),
     ],
-    spacing: { before: 200, after: 400 },
+    spacing: { before: sp(200), after: sp(400) },
   }),
 )
 
@@ -550,7 +619,7 @@ for (const tok of tokens) {
     continue
   if (tok.text === 'Table of Contents') continue
 
-  const indent = (tok.depth - 1) * 360
+  const indent = (tok.depth - 1) * sp(360)
   const tocSize = sz(tok.depth === 1 ? 24 : tok.depth === 2 ? 22 : 20)
   const tocBold = tok.depth <= 2
   const tocColor = tok.depth <= 2 ? HEADER_COLOR : ACCENT_COLOR
@@ -567,7 +636,7 @@ for (const tok of tokens) {
           color: tocColor,
         }),
       ],
-      spacing: { before: tok.depth === 2 ? 80 : 40, after: 40 },
+      spacing: { before: tok.depth === 2 ? sp(80) : sp(40), after: sp(40) },
       indent: { left: indent },
     }),
   )
@@ -622,7 +691,7 @@ for (const token of tokens) {
             sz(token.depth === 2 ? 32 : token.depth === 3 ? 26 : 24),
             token.depth <= 2 ? HEADER_COLOR : ACCENT_COLOR,
           ),
-          spacing: { before: token.depth === 2 ? 360 : 240, after: 120 },
+          spacing: { before: token.depth === 2 ? sp(360) : sp(240), after: sp(120) },
           pageBreakBefore: takeBreak(),
         }),
       )
@@ -634,8 +703,8 @@ for (const token of tokens) {
         children.push(
           new Paragraph({
             children: inlineToRuns(inner.tokens, false, true),
-            indent: { left: 360 },
-            spacing: { before: 120, after: 120 },
+            indent: { left: sp(360) },
+            spacing: { before: sp(120), after: sp(120) },
             pageBreakBefore: takeBreak(),
           }),
         )
@@ -662,8 +731,7 @@ for (const token of tokens) {
         if (existsSync(imgPath)) {
           const imgBuf = readFileSync(imgPath)
           const dims = pngDimensions(imgBuf)
-          const maxW = 580 // max width in points (~6 inches)
-          const scale = dims.width > maxW ? maxW / dims.width : 1
+          const scale = dims.width > maxImageW ? maxImageW / dims.width : 1
           const w = Math.round(dims.width * scale)
           const h = Math.round(dims.height * scale)
           children.push(
@@ -676,7 +744,7 @@ for (const token of tokens) {
                 }),
               ],
               alignment: AlignmentType.CENTER,
-              spacing: { before: 120, after: 40 },
+              spacing: { before: sp(120), after: sp(40) },
             }),
           )
           // Add caption if alt text exists
@@ -693,7 +761,7 @@ for (const token of tokens) {
                   }),
                 ],
                 alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 120 },
+                spacing: { before: 0, after: sp(120) },
               }),
             )
           }
@@ -709,7 +777,7 @@ for (const token of tokens) {
                   color: '888888',
                 }),
               ],
-              spacing: { before: 80, after: 80 },
+              spacing: { before: sp(80), after: sp(80) },
             }),
           )
         }
@@ -721,7 +789,7 @@ for (const token of tokens) {
           children.push(
             new Paragraph({
               children: runs,
-              spacing: { before: 80, after: 80 },
+              spacing: { before: sp(80), after: sp(80) },
               pageBreakBefore: takeBreak(),
             }),
           )
@@ -736,7 +804,7 @@ for (const token of tokens) {
         children.push(new Paragraph({ children: [new PageBreak()] }))
       }
       children.push(buildTable(token))
-      children.push(new Paragraph({ spacing: { after: 120 } }))
+      children.push(new Paragraph({ spacing: { after: sp(120) } }))
       break
     case 'code':
       if (skipToc) continue
@@ -752,9 +820,9 @@ for (const token of tokens) {
                 color: '888888',
               }),
             ],
-            spacing: { before: 80, after: 80 },
+            spacing: { before: sp(80), after: sp(80) },
             shading: { type: ShadingType.SOLID, color: CODE_BG, fill: CODE_BG },
-            indent: { left: 360 },
+            indent: { left: sp(360) },
           }),
         )
       } else {
@@ -775,7 +843,7 @@ for (const token of tokens) {
       skipToc = false
       children.push(
         new Paragraph({
-          spacing: { before: 200, after: 200 },
+          spacing: { before: sp(200), after: sp(200) },
           border: { bottom: { style: BorderStyle.SINGLE, size: 1, color: BORDER_COLOR } },
         }),
       )
@@ -797,36 +865,12 @@ for (const token of tokens) {
             children: [
               new TextRun({ text: decodeEntities(token.raw.trim()), font: FONT, size: sz(22) }),
             ],
-            spacing: { before: 80, after: 80 },
+            spacing: { before: sp(80), after: sp(80) },
           }),
         )
       }
       break
   }
-}
-
-// --- Page geometry ---
-// Dimensions in twips (1 inch = 1440 twips). The half-* presets are folded
-// pamphlet sizes: US Letter folded in half (5.5 x 8.5 in) and A4 folded in
-// half (A5, 148 x 210 mm). Without --size the library default page is kept.
-const PAGE_SIZES = {
-  letter: { width: 12240, height: 15840 },
-  a4: { width: 11906, height: 16838 },
-  'half-letter': { width: 7920, height: 12240 },
-  'half-a4': { width: 8391, height: 11906 },
-}
-let pageSize
-if (flags.size !== undefined) {
-  pageSize = PAGE_SIZES[flags.size]
-  if (!pageSize) {
-    console.error(`Unknown --size "${flags.size}". Use: ${Object.keys(PAGE_SIZES).join(', ')}`)
-    process.exit(1)
-  }
-}
-const marginTwips = flags.margin === undefined ? 1440 : Number(flags.margin)
-if (!Number.isFinite(marginTwips) || marginTwips < 0) {
-  console.error('--margin must be a non-negative number of twips (1440 = 1 inch)')
-  process.exit(1)
 }
 
 // --- Create and write document ---
@@ -836,15 +880,15 @@ const doc = new Document({
       document: { run: { font: FONT, size: sz(22) } },
       heading1: {
         run: { font: FONT, size: sz(36), bold: true, color: HEADER_COLOR },
-        paragraph: { spacing: { before: 360, after: 160 } },
+        paragraph: { spacing: { before: sp(360), after: sp(160) } },
       },
       heading2: {
         run: { font: FONT, size: sz(32), bold: true, color: HEADER_COLOR },
-        paragraph: { spacing: { before: 320, after: 120 } },
+        paragraph: { spacing: { before: sp(320), after: sp(120) } },
       },
       heading3: {
         run: { font: FONT, size: sz(26), bold: true, color: ACCENT_COLOR },
-        paragraph: { spacing: { before: 240, after: 100 } },
+        paragraph: { spacing: { before: sp(240), after: sp(100) } },
       },
     },
   },

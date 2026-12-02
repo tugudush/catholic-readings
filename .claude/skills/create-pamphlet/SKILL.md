@@ -1,34 +1,48 @@
 ---
 name: create-pamphlet
-description: 'Turn a Markdown document from this repository into a folded, print-ready pamphlet: condensed Markdown set in 10 pt type, plus paired .docx at the folded page size, plus an imposed A4 PDF whose sheets are already in saddle-stitch order. Every pamphlet must fill its pages — no half-blank panels, no rules between items that already have headings. Use when asked to make a pamphlet, booklet, tract, folded handout, or half-fold print edition from an existing document; also use when a Word book-fold print job comes out in the wrong page order, or when a print artifact needs A5/half-letter pages with no table of contents.'
-argument-hint: 'Document to turn into a pamphlet (path or topic)'
+description: 'Turn a Markdown document from this repository into a folded, print-ready pamphlet: condensed Markdown, paired .docx at the folded page size, and an imposed PDF (A4 or A5 landscape sheets) already in saddle-stitch order. Dynamically selects folded A4 (A5 panels, 10 pt) or folded A5 pocket size (A6 panels, 9 pt with 0.7x spacing and tighter margins) from the prompt. Every pamphlet must fill its pages — no half-blank panels, no rules between items that already have headings. Use when asked to make a pamphlet, booklet, tract, folded handout, or half-fold print edition (folded A4 or folded A5) from an existing document; also use when a Word book-fold print job comes out in the wrong page order.'
+argument-hint: 'Document to turn into a pamphlet (path or topic) and optional sheet size (folded A4 or folded A5)'
 ---
 
 # Create a Folded Pamphlet
 
 Produces one finished print edition from a study document: a condensed **Markdown**, a paired
-**.docx** set to the folded page size, and an **imposed PDF** whose A4 sheets are already in
-saddle-stitch order — so printing it needs no imposition feature and cannot come out in the wrong order.
+**.docx** set to the folded page size, and an **imposed PDF** whose sheets (A4 by default, or A5
+for pocket editions) are already in saddle-stitch order — so printing it needs no imposition feature
+and cannot come out in the wrong order.
 
 All three artifacts are always produced, even when the request only mentions a "printable version" or
 a `.docx`: the imposed PDF is the one that prints correctly, and it costs seconds.
 
 ## When to Use
 
-- "make a pamphlet / booklet / tract / folded handout from <document>"
+- "make a folded A5 pamphlet / pocket booklet from `<document>`"
+- "make a folded A4 pamphlet / booklet / tract / folded handout from `<document>`"
 - trimming a long study document down to its prayers or its core text for a folded edition
 - a Word "Book fold" job whose preview or printed pages come out as 1 | 2 instead of 8 | 1
 
-## 1. Pick the trim size
+## 1. Pick the trim size from the prompt
 
-| Sheet | Folded panels | Use |
-| --- | --- | --- |
-| A4 210 × 297 mm, folded in half | **A5 — 148 × 210 mm** | **default** — build this unless the user names Letter |
-| US Letter 8.5 × 11 in, folded in half | 5.5 × 8.5 in | US |
+Select the sheet size dynamically from the user's request. Half-folding an A-series sheet always
+yields the next size down (ISO 216: same 1:√2 ratio, half the area), so **half-fold A4 is A5** and
+**half-fold A5 is A6**. A5 is **not** the same as half-letter, and Letter has no ISO counterpart.
 
-Half-folding an A-series sheet always yields the next size down (ISO 216: same 1:√2 ratio, half the
-area), so "half-fold A4" *is* A5. A5 is **not** the same as half-letter, and Letter has no ISO
-counterpart.
+| Prompt cue | Physical sheet | Folded panel | `--size` | `--margin` | `--font-size` | Spacing scale | Lines / panel |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| "folded A4", or no size named (**default**) | A4 (`210 × 297 mm`) | **A5 (`148 × 210 mm`)** | `half-a4` | `720` (12.7 mm) | `10` | `1.0` (default) | ~43 |
+| "folded A5", "A5 paper", "pocket", "A6" | A5 (`148 × 210 mm`) | **A6 (`105 × 148 mm`)** | `half-a5` | `504` (8.9 mm) | `9` | `0.7` (auto) | ~31 |
+| "Letter", "US Letter" | Letter (`8.5 × 11 in`) | `5.5 × 8.5 in` | `half-letter` | `720` (12.7 mm) | `10` | `1.0` (default) | ~44 |
+
+Why folded A5 adjusts font size, margins, and spacing: an A6 panel has half the area of A5 (`0.707×`
+per side). Keeping A5 margins (`720` twips = 12.7 mm) and A5 block spacing would lose a quarter of
+the width to borders and leave oversized gaps between lines and headings. Setting `--size=half-a5`
+automatically scales all vertical block spacing, title offsets, and indents by `0.7×`, paired with
+`--margin=504` (`0.35 in` = 8.9 mm) and `--font-size=9` (9 pt Calibri body, 7.5 pt Consolas prayer
+blocks).
+
+On A6 panels, list markers start at the body margin and their text uses a compact hanging indent;
+wrapped lines and subsequent paragraphs align under the text. Nested lists remain indented. This
+applies when building new documents; existing Word-edited editions are not automatically rebuilt.
 
 ## 2. Condense the source
 
@@ -56,28 +70,34 @@ pays for. **Fill the pages.** A build that leaves an inch of white at the foot o
 a rule between items which already have headings, is a defect — not breathing room. A full-page
 `.docx` follows the same rule; see [printable-documents.md](../../rules/printable-documents.md) §3.
 
-**First, delete the source's furniture.** On an A5 panel each of these costs whole lines:
+**First, delete the source's furniture.** On an A5 or A6 panel each of these costs whole lines:
 
 | Space-eater | Cost | What to do |
 | --- | --- | --- |
-| `---` section rules | a rule paragraph plus 200 twips above and below — about two lines each | delete them; numbered headings already separate the sections. Keep a rule only where the printed page genuinely needs one |
-| a `##` heading used as a sub-label | 320 twips before + 120 after — two lines | `##` is for the numbered prayers; label parts of a block with a bold lead-in (`**Latin.**`, `**B.**`) |
+| `---` section rules | a rule paragraph plus 200 twips above and below (140 twips on A6) — about two lines each | delete them; numbered headings already separate the sections. Keep a rule only where the printed page genuinely needs one |
+| a `##` heading used as a sub-label | 320–360 twips before + 120 after (224–252 + 84 on A6) — two lines | `##` is for the numbered prayers; label parts of a block with a bold lead-in (`**Latin.**`, `**B.**`) |
 | multi-sentence provenance notes | a line or two each | one sentence per item, in the source's own terms; the rest belongs in the closing "A Note on These Texts" |
 | blank or trailing empty lines | a line each | never leave them in the `.md`; the converter supplies its own paragraph spacing |
 | tables, cover images, TOC, title page | up to a page each | only when the user asks; `--no-toc --no-meta` stay on |
 
-**Then budget the pages before writing.** Set the type at `--font-size=10` (section 6) and an A5 panel
-holds about 43 lines, so a short prayer with its one-sentence note takes roughly a third of a page
-while a long praise or litany can take most of one. Fix the target (4, 8 or 12 folded pages = 1, 2 or
-3 sheets) and lay the items out against it. If the draft overruns, **trim prose**; if it underruns, add
-content to fill the last panel rather than leaving it white.
+**Then budget the pages before writing.** Use the panel capacity for your chosen sheet size:
+- **Folded A4 (A5 panels)** at `--font-size=10 --margin=720`: about **43 lines** per panel; a short
+  prayer with its one-sentence note takes roughly a third of a page.
+- **Folded A5 (A6 pocket panels)** at `--font-size=9 --margin=504` (`0.7×` spacing): about **31
+  lines** per panel (~56 chars per Consolas prayer line); expect roughly 1.4–1.5× as many panels as an
+  A4-folded edition of the same text, so condense prose tightly and budget in multiples of 4 (4, 8,
+  12, or 16 pages = 1, 2, 3, or 4 A5 sheets).
 
-**10 pt is the pamphlet size, not a squeeze.** It is chosen once, for the whole booklet, before writing
-— about a tenth more lines per panel than the 11 pt document default. Going smaller buys almost
-nothing, because the block spacing is fixed in twips and page breaks fall where they fall, so 10 pt is
-the floor: never shrink the type, the margins or the line spacing afterwards to force a page count.
+Fix the target (4, 8, 12, or 16 folded pages = 1, 2, 3, or 4 sheets) and lay the items out against
+it. If the draft overruns, **trim prose**; if it underruns, add content to fill the last panel
+rather than leaving it white.
 
-Measured on the St Francis pamphlet (8 prayers, A5) — how the levers actually add up:
+**The type scale is chosen once per sheet size, never as an emergency squeeze.** For folded A4 (A5
+panels), **10 pt** is the fixed floor; for folded A5 (A6 pocket panels), **9 pt** (with `0.7×`
+spacing) is the fixed floor. Never shrink type, margins, or spacing afterwards to force a page count
+— adjust content instead.
+
+Measured on the St Francis pamphlet (8 prayers, A5 panels / folded A4) — how the levers actually add up:
 
 | Build | Pages | Last panel blank |
 | --- | --- | --- |
@@ -95,25 +115,38 @@ over the fold reads badly. If a heading would land there, shorten the item befor
 so that the heading and its whole block move together to the next page.
 
 **Then measure it, do not eyeball it** (step 9 renders every side). Blank space at the foot of each
-panel, in points, straight out of the logical PDF:
+panel, in points, straight out of the logical PDF (use `36` for `--margin=720` on folded A4/Letter,
+or `25.2` for `--margin=504` on folded A5):
 
 ```bash
-python -c "import pymupdf;d=pymupdf.open('<name>.pdf');[print(p.number+1,'blank pt:',round(p.rect.height-36-max([b[3] for b in p.get_text('blocks') if b[4].strip()],default=0))) for p in d]"
+python -c "import pymupdf;d=pymupdf.open('<name>.pdf');m=25.2 if d[0].rect.width<350 else 36;[print(p.number+1,'blank pt:',round(p.rect.height-m-max([b[3] for b in p.get_text('blocks') if b[4].strip()],default=0))) for p in d]"
 ```
 
 Page 1 is the cover and the final page is the tail, so judge the panels in between: none may end with
-more than about 40 pt (three lines, 0.5 in / 12 mm) of white at the foot. Anything deeper is a defect
-— go back, trim or re-order, and rebuild.
+more than about 40 pt on A5 panels (three lines, 0.5 in / 12 mm) or about 28 pt on A6 panels (three
+lines at 9 pt, ~10 mm) of white at the foot. Anything deeper is a defect — go back, trim or
+re-order, and rebuild.
 
 Pamphlets built before this rule are not retrofitted unasked, but every new pamphlet, and every
 rebuild of an old one, applies it.
 
 ## 4. Place and name
 
+For the default **folded A4** edition (or standalone Letter edition):
+
 ```
 for-printing/<topic>/<name>-pamphlet.md        ← source, hand-editable
 for-printing/<topic>/<name>-pamphlet.docx      ← built
 for-printing/<topic>/<name>-pamphlet-imposed-enhanced.pdf ← printable
+```
+
+For a **folded A5** pocket edition, include `-a5` in the basename so the sheet size is clear and an
+existing folded-A4 edition in the same folder is never overwritten:
+
+```
+for-printing/<topic>/<name>-a5-pamphlet.md     ← source, hand-editable
+for-printing/<topic>/<name>-a5-pamphlet.docx   ← built
+for-printing/<topic>/<name>-a5-pamphlet-imposed-enhanced.pdf ← printable
 ```
 
 Follows `printable-documents.instructions.md`: print artifacts live only under `for-printing/`, every
@@ -132,18 +165,28 @@ duplex-ready workflow, not a different imposition: existing imposed PDFs are dup
 
 ## 6. Build the .docx
 
+Use the flags matching the sheet size selected in section 1:
+
 ```bash
+# Folded A4 (A5 panels — default)
 node .claude/skills/md-to-docx/scripts/md-to-docx.mjs \
   for-printing/<topic>/<name>-pamphlet.md \
   for-printing/<topic>/<name>-pamphlet.docx \
   --size=half-a4 --margin=720 --font-size=10 --no-toc --no-meta
+
+# Folded A5 (A6 pocket panels)
+node .claude/skills/md-to-docx/scripts/md-to-docx.mjs \
+  for-printing/<topic>/<name>-a5-pamphlet.md \
+  for-printing/<topic>/<name>-a5-pamphlet.docx \
+  --size=half-a5 --margin=504 --font-size=9 --no-toc --no-meta
 ```
 
 | Flag | Meaning |
 | --- | --- |
-| `--size=half-a4` | A5 pages on an A4 sheet (`half-letter`, `letter`, `a4` also available) |
-| `--margin=720` | 12.7 mm / 0.5 in — twips, 1440 = 1 in |
-| `--font-size=10` | body type at 10 pt; every heading, list, table and code size scales with it (default is the full-document 11 pt) |
+| `--size=half-a4\|half-a5\|half-letter` | folded panel size: `half-a4` = A5 panels on A4; `half-a5` = A6 panels on A5; `half-letter` = 5.5 × 8.5 in panels on Letter (`a4`, `letter` also available) |
+| `--margin=720\|504` | twips (`1440 = 1 in`): `720` (12.7 mm / 0.5 in) for A4/Letter; `504` (8.9 mm / 0.35 in) for A5 |
+| `--font-size=10\|9` | body type in points; headings, lists, tables, and prayer blocks scale proportionally (`10` for folded A4/Letter, `9` for folded A5; full-document default is `11`) |
+| `--spacing=<scale>` | vertical spacing & indent multiplier; defaults to `0.7` when `--size=half-a5` and `1` otherwise |
 | `--no-toc` | drops the generated table of contents and its page break |
 | `--no-meta` | drops the title-page "Date / Version / Audience" line |
 
@@ -155,8 +198,7 @@ Read the package, never trust the console:
 python -c "import zipfile,re,html;z=zipfile.ZipFile('<docx>');d=z.read('word/document.xml').decode('utf8');print(z.testzip(),re.findall(r'<w:pgSz[^>]*/>',d),'toc','Table of Contents' in d,'meta','Version: 1.0' in d,'draw','<w:drawing' in d)"
 ```
 
-Expect `None`, an A5 `<w:pgSz>` (8391 × 11906 twips), `toc False`, `meta False`, plus every prayer
-string present when the text is stripped of tags.
+Expect `None`, the expected `<w:pgSz>` (`8391 × 11906` twips for folded A4 / A5 panels, `5953 × 8391` twips for folded A5 / A6 pocket panels, or `7920 × 12240` twips for folded Letter), `toc False`, `meta False`, plus every prayer string present when the text is stripped of tags.
 
 ## 8. The page count must be a multiple of four
 
@@ -172,18 +214,19 @@ This step is never optional: build the imposed PDF even when only a `.docx` was 
 
 ```bash
 python .claude/skills/create-pamphlet/scripts/export-pdf.py <docx> /tmp/<name>.pdf
-python .claude/skills/create-pamphlet/scripts/impose.py /tmp/<name>.pdf for-printing/<topic>/<name>-pamphlet-imposed-enhanced.pdf
+python .claude/skills/create-pamphlet/scripts/impose.py /tmp/<name>.pdf for-printing/<topic>/<pamphlet-name>-imposed-enhanced.pdf
 ```
 
 `export-pdf.py` drives the installed Word through COM (pywin32), prints Word's own page size,
 book-fold flag and page count, and exports the **logical** pages — Word's PDF export never imposes.
 
-`impose.py` lays those pages two-up on A4 landscape sheets in saddle-stitch order, with faint fold
-ticks at the centre of each sheet. For `n` pages and sheet `i` (1 = outermost) the order is
-`front = (n − 2(i−1), 2i − 1)` and `back = (2i, n − 2i + 1)`.
-Each sheet's front and back are consecutive PDF pages, so the complete PDF can be sent as one
-two-sided print job. Four PDF pages represent two sheets; four folded booklet pages occupy one sheet
-and therefore two PDF pages.
+`impose.py` reads the logical PDF's panel size and automatically lays those pages two-up onto the
+matching landscape sheet (`297 × 210 mm` A4 landscape for `half-a4`, `210 × 148 mm` A5 landscape for
+`half-a5`, or `11 × 8.5 in` Letter landscape for `half-letter`) in saddle-stitch order, with faint
+fold ticks at the centre of each sheet. For `n` pages and sheet `i` (1 = outermost) the order is
+`front = (n − 2(i−1), 2i − 1)` and `back = (2i, n − 2i + 1)`. Each sheet's front and back are
+consecutive PDF pages, so the complete PDF can be sent as one two-sided print job. Four PDF pages
+represent two sheets; four folded booklet pages occupy one sheet and therefore two PDF pages.
 
 **Then look at it.** Render every side and view it before reporting success:
 
@@ -195,20 +238,28 @@ The cover must be the **right-hand** panel of side 1, with the last page on the 
 
 ## 10. Hand over a print brief
 
-- Choose A4 **landscape**, **1 PDF page per sheet** (never "2 pages per sheet" — it stacks the
+Tailor the brief to the sheet size built in section 1:
+
+- **Paper size & orientation:** load **A4** paper and choose **A4 landscape** (for `half-a4`), load
+  **A5** paper and choose **A5 landscape** (for `half-a5`), or **Letter landscape** (for
+  `half-letter`). Select **1 PDF page per sheet** (never "2 pages per sheet" — it stacks the
   imposition), and scale **100 % / Actual size**. Ensure the application and printer preferences
-  agree on landscape; do not shrink to fit the printable area.
+  agree on both paper size and landscape orientation; do not shrink to fit the printable area.
 - For an Epson L5390 using Chrome on Windows: open **More settings → Print using system dialog →
-  More settings → Printing preferences**. Set **2-Sided Printing → Manual (Short-edge binding)**,
+  More settings → Printing preferences**. Set **Document Size** to **A4** or **A5** (matching the
+  booklet), **Orientation → Landscape**, **2-Sided Printing → Manual (Short-edge binding)**,
   uncheck **Reverse Order**, and print all pages as one job. When the driver prompts, reload the
   printed stack exactly as directed and continue; manual duplex still requires a reload. Do not also
   select odd/even pages manually when the driver manages both passes.
 - With automatic duplex, choose **flip on short edge** and print all pages once. Other printers may
-  label or handle the binding setting differently; test the first sheet before printing the full job.
+  label or handle the binding setting differently (and some auto-duplex units do not feed A5
+  automatically — use manual short-edge duplex if so); test the first sheet before printing the
+  full job.
 - Without driver-managed duplex, print one sheet's consecutive sides at a time: print `1`, turn the
   sheet over sideways keeping the top edge up, then print `2`; repeat with `3` and `4`, and so on.
 - Sheet 1 wraps the booklet, sheet 2 nests inside; crease on the fold ticks; staple twice through the
-  crease, about 40 mm from each end, using an opened stapler over a magazine.
+  crease — about **40 mm** from each end on folded A4 (210 mm spine) or **25–30 mm** from each end
+  on folded A5 (148 mm spine) — using an opened stapler over a magazine.
 - Test PDF pages `1–2` on one sheet first: both sides must be upright and the cover on the outside
   right. Check the folded page order before running the complete job; discard the test sheet or avoid
   printing it twice when completing the job.
@@ -222,8 +273,10 @@ The cover must be the **right-hand** panel of side 1, with the last page on the 
 | Cover illustration or hand formatting disappears | A Word-edited `.docx` is the master copy — never rebuild it from the Markdown. Patch the package instead, or re-impose from the existing PDF. |
 | Printed sheets will not fold correctly | Page count is not a multiple of 4, or the second side was flipped about the other axis (the text then prints upside down — a visible, not silent, failure). |
 | Half of every panel comes out blank | The source's `---` rules, `##` spacing and long notes were carried straight over, or the content was never budgeted against the page count. Apply section 3: strip the rules, condense the notes, re-budget and rebuild — never shrink the type to force a fit. |
+| Folded A5 looks cramped or oversized | Built without `--size=half-a5` or with A4 margins (`720`) and `1.0` spacing. Use `--size=half-a5 --margin=504 --font-size=9` (which sets `0.7×` spacing automatically). |
+| List markers sit far inside an A6 panel | Rebuild with the current converter's compact hanging indents, unless the Word file has independent edits; in that case preserve them by patching the Word document instead. Check the re-exported PDF and pagination. |
 | The printed page shows `common-prayers.md` or `../../topic/file.md` | A Markdown link from the source was copied into the print `.md`; the converter prints link text and never a hyperlink. Strip the link and rebuild — see [printable-documents.md](../../rules/printable-documents.md) §2. |
-| Shrinking the type stopped helping | Below 10 pt the fixed twip block spacing and page-break granularity dominate — 9 pt can give the same page count as 10 pt. Drop the `---` rules and trim or add content instead. |
+| Shrinking the type stopped helping on A5 panels | Below 10 pt without scaling block spacing, the fixed twip spacing and page-break granularity dominate. Drop the `---` rules and trim or add content instead (for A6 pocket panels, `--size=half-a5` scales both font size and twip spacing). |
 | `docProps/app.xml` reports a silly page count | Word's cached statistic goes stale (it can read "1 page"). Use `export-pdf.py` for the real count. |
 
 ## Resources
