@@ -1,16 +1,13 @@
 # How to Pray the Chaplet of Divine Mercy
 
-A printable companion for praying the Chaplet of Divine Mercy, with the order of the beads, the full text of every prayer, the promises our Lord attached to the devotion, and the hour at which He asked that it be prayed above all.
-
-This leaflet gives the prayers themselves — the beads, the order, and the full text of the Chaplet. The Hour of Great Mercy at three o'clock, Divine Mercy Sunday, and the Divine Mercy Novena are separate devotions, each with its own prayers and its own place in the Church's year.
+A companion to the Chaplet's prayers, order, and promises. The Hour of Great Mercy, Divine Mercy Sunday, and the Divine Mercy Novena are distinct observances.
 
 ## Before You Begin
 
-- **What you need:** a set of rosary beads — a standard five-decade Rosary. Any prayer beads may be used, provided they allow one large bead followed by ten small beads, five times over.
-- **How long it takes:** roughly ten to twelve minutes when prayed at a steady pace.
-- **Where to pray:** anywhere — at home, in a pew, in a chapel, beside a bed, on a journey. The Chaplet may also be prayed before the Blessed Sacrament.
-- **When to pray:** at any hour and for any intention — for oneself, for a sick person, for a dying person, for sinners, or for the whole world.
-- **An image of Divine Mercy**, signed _"Jesus, I trust in You,"_ may be placed where you pray; a candle is optional.
+- **What you need:** a five-decade Rosary or equivalent prayer beads.
+- **How long:** roughly ten to twelve minutes.
+- **When and where:** anywhere, at any hour, for any intention.
+- **An image of Divine Mercy** and a candle are optional.
 
 ## The Beads at a Glance
 
@@ -28,16 +25,11 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
 
 ## The Order of Prayer, Step by Step
 
-1. **Begin at the crucifix.** Make the **Sign of the Cross**.
-2. **(Optional)** Recite the **Optional Opening Prayers** below — St. Faustina's Prayer for Sinners, the prayer _"You expired, Jesus,"_ and the invocation of the Blood and Water said three times.
-3. **On the first large bead**, pray the **Our Father**.
-4. **On the next small bead**, pray the **Hail Mary**.
-5. **Before the first decade**, pray the **Apostles' Creed**.
-6. **On the large bead of the first decade**, pray the **Eternal Father** prayer.
-7. **On each of the ten small beads**, pray the **decade prayer** once.
-8. **On the large bead of the second decade**, repeat the **Eternal Father** prayer, then the decade prayer ten times more. Repeat this pattern for the third, fourth and fifth decades.
-9. **After the fifth decade**, recite the **Closing Doxology** three times.
-10. **(Optional)** Recite the **Optional Closing Prayers**, then make the Sign of the Cross.
+1. **Begin:** Make the Sign of the Cross. The opening prayers may be added.
+2. Pray the **Our Father**, **Hail Mary**, and **Apostles' Creed**.
+3. On each large bead, pray the **Eternal Father**; on each of the ten small beads, pray the **decade prayer**. Repeat for all five decades.
+4. After the fifth decade, pray the **Closing Doxology** three times.
+5. Add any **Optional Closing Prayers**, then make the Sign of the Cross.
 
 ## The Prayers of the Chaplet
 
@@ -148,6 +140,10 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
 
 _(This doxology is recited three times.)_
 
+Then, once:
+
+    Jesus, King of Mercy, I trust in You.
+
 ### Optional Closing Prayers
 
 **Prayer of Entrustment**
@@ -184,6 +180,18 @@ _(This doxology is recited three times.)_
     we pass through to Heaven.
     (Diary, § 1570)
 
+**Additional prayer**
+
+    Fill me now, O Lord,
+    with the Gift of the Holy Spirit
+    to carry Your Most Holy Word to sinners
+    who I must help save in Your Name.
+    Help me to cover them through my prayers
+    with Your Precious Blood
+    so that they can be drawn to Your Sacred Heart.
+    Give me the Gift of the Holy Spirit
+    so that these poor souls can revel in Your New Paradise.
+
 ## When to Pray the Chaplet
 
 - **At any hour.** The Chaplet may be prayed at any time of the day or night, for any intention.
@@ -203,12 +211,9 @@ The graces of the devotion are bound to **trust** in God's goodness and mercy, t
 
 ## Notes for the One Praying
 
-- **The Chaplet is a form of reparation.** Its heart is the offering of the Body and Blood, Soul and Divinity of Jesus Christ to God the Father, in atonement for the sins of the whole world. The words are few; the offering is the whole work of the Passion.
-- **Repetition is the point.** Ten times the same aspiration on the small beads is not tedium but trust, and each repetition is a separate petition for mercy. Pray it slowly enough to mean it.
-- **The whole world is in every petition.** Both the Eternal Father prayer and the decade prayer name _"the whole world."_ Do not narrow them to a private need alone.
-- **The beads may be held and turned as at the Rosary**, or simply laid on a table or held in the folded hands; the devotion does not depend on a particular way of counting.
-- **The body may pray too.** A modest posture — kneeling, sitting, standing — may be kept, and a slight bow made on the large beads. None of this is prescribed.
-- **The Chaplet may be prayed in community**, one voice leading and the assembly responding, and is customarily joined to the Rosary in many parishes.
-- **The Hours of the Passion.** Our Lord asked that the Chaplet be accompanied by meditation on His Passion — the Stations of the Cross, adoration before the Blessed Sacrament, or a brief meditation on the wounds and the Blood — especially at 3:00 p.m.
-- **An Eastern Catholic note.** The Chaplet is a Latin-Rite devotion, though it is widely loved in the Eastern Catholic Churches. Eastern Catholics may make the Sign of the Cross with the Eastern formula and add an Eastern-style introductory prayer or the Trisagion.
-- **No particular formula is required.** The Chaplet is a devotion, not a sacrament; the Church commends it and grants indulgences attached to the Divine Mercy observance, but the praying of it is governed by custom and pastoral guidance rather than by divine law.
+- **The Chaplet is a form of reparation.** Its heart is the offering of the Body and Blood, Soul and Divinity of Jesus Christ to God the Father, in atonement for the sins of the whole world.
+- **Repetition and intercession.** Pray each petition with trust, remembering that both the Eternal Father prayer and the decade prayer name the whole world.
+- **Posture and community.** The beads may be held or laid down; kneeling, sitting, or standing is possible. The Chaplet may be prayed with others, one voice leading and the assembly responding.
+- **The Passion.** At 3:00 p.m., the Stations of the Cross, adoration, or a brief meditation on the Passion are also fitting.
+- **Eastern Catholic practice.** Eastern Catholics may use their customary Sign of the Cross and introductory prayers or the Trisagion.
+- **Devotion, not sacrament.** The Chaplet is not required by divine law; its practice follows custom and pastoral guidance.

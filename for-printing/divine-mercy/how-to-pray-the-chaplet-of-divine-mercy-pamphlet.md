@@ -4,11 +4,11 @@
 
 The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeating pattern of one large bead followed by ten small beads, five times over.
 
-- **What you need:** a standard five-decade Rosary; any beads will serve that allow one large bead after ten small ones, five times over.
-- **How long it takes:** about ten to twelve minutes at a steady pace.
+- **What you need:** a five-decade Rosary or equivalent prayer beads.
+- **How long:** about ten to twelve minutes.
 - **Where to pray:** anywhere — at home, in a pew, in a chapel, beside a bed, on a journey; it may also be prayed before the Blessed Sacrament.
 - **When to pray:** at any hour and for any intention — for yourself, for a sick person, for a dying person, for sinners, or for the whole world.
-- **An image of Divine Mercy**, signed _"Jesus, I trust in You,"_ may be placed where you pray; a candle is optional.
+- **An image of Divine Mercy** and a candle are optional.
 
 ## The Beads at a Glance
 
@@ -24,16 +24,11 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
 
 ## The Order of Prayer, Step by Step
 
-1. **Begin at the crucifix.** Make the **Sign of the Cross**.
-2. **(Optional)** Recite the **Optional Opening Prayers** below — St. Faustina's Prayer for Sinners, the prayer _"You expired, Jesus,"_ and the invocation of the Blood and Water said three times.
-3. **On the first large bead**, pray the **Our Father**.
-4. **On the next small bead**, pray the **Hail Mary**.
-5. **Before the first decade**, pray the **Apostles' Creed**.
-6. **On the large bead of the first decade**, pray the **Eternal Father** prayer.
-7. **On each of the ten small beads**, pray the **decade prayer** once.
-8. **On the large bead of the second decade**, repeat the **Eternal Father** prayer, then the decade prayer ten times more. Repeat this pattern for the third, fourth and fifth decades.
-9. **After the fifth decade**, recite the **Closing Doxology** three times.
-10. **(Optional)** Recite the **Optional Closing Prayers**, then make the Sign of the Cross.
+1. **Begin:** Make the Sign of the Cross. The opening prayers may be added.
+2. Pray the **Our Father**, **Hail Mary**, and **Apostles' Creed**.
+3. On each large bead, pray the **Eternal Father**; on each of the ten small beads, pray the **decade prayer**. Repeat for all five decades.
+4. After the fifth decade, pray the **Closing Doxology** three times.
+5. Add any **Optional Closing Prayers**, then make the Sign of the Cross.
 
 ## The Sign of the Cross
 
@@ -82,8 +77,7 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
 
 ## The Our Father
 
-    Our Father, who art in heaven,
-    hallowed be Thy name;
+    Our Father, who art in heaven, hallowed be Thy name;
     Thy kingdom come;
     Thy will be done on earth as it is in heaven.
     Give us this day our daily bread;
@@ -97,8 +91,7 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
     Hail Mary, full of grace, the Lord is with thee;
     blessed art thou among women,
     and blessed is the fruit of thy womb, Jesus.
-    Holy Mary, Mother of God,
-    pray for us sinners,
+    Holy Mary, Mother of God, pray for us sinners,
     now and at the hour of our death. Amen.
 
 ## The Apostles' Creed
@@ -109,14 +102,12 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
     who was conceived by the Holy Spirit,
     born of the Virgin Mary,
     suffered under Pontius Pilate,
-    was crucified, died and was buried;
-    He descended into hell;
+    was crucified, died and was buried; He descended into hell;
     on the third day He rose again from the dead;
     He ascended into heaven,
     and is seated at the right hand of God the Father almighty;
     from there He will come to judge the living and the dead.
-    I believe in the Holy Spirit,
-    the holy catholic Church,
+    I believe in the Holy Spirit, the holy catholic Church,
     the communion of saints,
     the forgiveness of sins,
     the resurrection of the body,
@@ -131,15 +122,21 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
 
 ## The Decade Prayer (Small Beads)
 
+Pray once on each of the ten small beads; repeat this decade after each large-bead prayer, for five decades in all.
+
     For the sake of His sorrowful Passion,
     have mercy on us and on the whole world.
 
-## The Closing Doxology (Three Times)
+**The Closing Doxology (Three Times)**
 
     Holy God, Holy Mighty One, Holy Immortal One,
     have mercy on us and on the whole world.
 
-## Optional Closing Prayers
+Then, once:
+
+    Jesus, King of Mercy, I trust in You.
+
+**Optional Closing Prayers**
 
 **Prayer of Entrustment**
 
@@ -174,6 +171,16 @@ The Chaplet is prayed on the ordinary beads of a five-decade Rosary, in a repeat
     through His merciful Heart, as through an open gate,
     we pass through to Heaven.
 
+**Additional prayer**
+
+    Fill me now, O Lord, with the Gift of the Holy Spirit
+    to carry Your Most Holy Word to sinners
+    who I must help save in Your Name.
+    Help me to cover them through my prayers with Your Precious Blood
+    so that they can be drawn to Your Sacred Heart.
+    Give me the Gift of the Holy Spirit
+    so that these poor souls can revel in Your New Paradise.
+
 ## When to Pray the Chaplet
 
 **At any hour.** The Chaplet may be prayed at any time of the day or night, for any intention.
@@ -204,8 +211,8 @@ These are our Lord's words as St. Faustina recorded them. They are private revel
 - **The beads may be held and turned as at the Rosary**, or simply laid on a table or held in the folded hands; the devotion does not depend on a particular way of counting.
 - **The body may pray too.** A modest posture — kneeling, sitting, standing — may be kept, and a slight bow made on the large beads. None of this is prescribed.
 - **The Chaplet may be prayed in community**, one voice leading and the assembly responding, and is customarily joined to the Rosary in many parishes.
-- **The Hours of the Passion.** Our Lord asked that the Chaplet be accompanied by meditation on His Passion — the Stations of the Cross, adoration before the Blessed Sacrament, or a brief meditation on the wounds and the Blood — especially at three o'clock in the afternoon.
-- **An Eastern Catholic note.** The Chaplet is a Latin-Rite devotion, though it is widely loved in the Eastern Catholic Churches. Eastern Catholics may make the Sign of the Cross with the Eastern formula and add an Eastern-style introductory prayer or the Trisagion.
+- **The Passion.** At three o'clock, the Stations of the Cross, adoration, or a brief meditation on the Passion are also fitting.
+- **Eastern Catholic practice.** Eastern Catholics may use their customary Sign of the Cross and introductory prayers or the Trisagion.
 
 ## The History of the Devotion
 

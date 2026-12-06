@@ -125,6 +125,10 @@ _(Repeat three times:)_
 
 _(Repeat three times)_
 
+Then, once:
+
+    Jesus, King of Mercy, I trust in You.
+
 ### Optional Closing Prayers
 
 The following closing prayers may be prayed after the Chaplet:
@@ -162,6 +166,18 @@ The following closing prayers may be prayed after the Chaplet:
     through His merciful Heart, as through an open gate,
     we pass through to Heaven.
     (Diary, § 1570)
+
+**Additional prayer** ([source transcription](../book-of-truth/crusade-prayers/crusade-and-daily-prayers.md#6-prayer-for-encouragement); [source resources](../book-of-truth/resources.md))
+
+    Fill me now, O Lord,
+    with the Gift of the Holy Spirit
+    to carry Your Most Holy Word to sinners
+    who I must help save in Your Name.
+    Help me to cover them through my prayers
+    with Your Precious Blood
+    so that they can be drawn to Your Sacred Heart.
+    Give me the Gift of the Holy Spirit
+    so that these poor souls can revel in Your New Paradise.
 
 ---
 
