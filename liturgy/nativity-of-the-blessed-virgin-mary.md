@@ -38,7 +38,7 @@ Pope Paul VI calls the Nativity of Our Lady "the hope of the entire world and th
 
 ### 2.1 Liturgical rank
 
-In the General Roman Calendar, September 8 is a **Feast**. It is not the Solemnity of the Immaculate Conception, which is celebrated on December 8, nine months before the Nativity. September 8 is also distinct from the Assumption, celebrated on August 15.
+In the General Roman Calendar, September 8 is a **Feast**. It is not the [Solemnity of the Immaculate Conception](immaculate-conception-of-the-blessed-virgin-mary.md), which is celebrated on December 8, nine months before the Nativity. September 8 is also distinct from the Assumption, celebrated on August 15.
 
 As a Roman Rite feast, the day ordinarily has:
 
