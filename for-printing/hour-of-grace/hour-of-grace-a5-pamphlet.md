@@ -139,27 +139,6 @@ _A traditional prayer of confidence in the intercession of the Blessed Virgin Ma
     O Mother of the Word Incarnate, despise not my petitions,
     but in thy mercy hear and answer me. Amen.
 
-## What the Church Says
-
-- **The hour is not approved.** The Diocese of Brescia has repeatedly asked that the messages not be promoted, and that official activities make no reference to the alleged visions.
-- **The messages were judged doctrinally, not as supernatural.** In 2024 the Dicastery for the Doctrine of the Faith found nothing in them that directly contradicts the Church's teaching on faith and morals, when read in the light of Catholic doctrine. The letter does not declare the apparitions supernatural, and it does not mention the Hour of Grace.
-- **Christ is the one Mediator.** The Dicastery asks that Mary never be presented as a substitute for the one mediation of Christ, and that her cooperation be understood as maternal intercession.
-- **Charity is the heart of the Gospel.** The Dicastery asks that "prayer, sacrifice, and penance" not be presented as the center of the Gospel, which is charity.
-- **No obligation.** Private revelation does not add to or correct the deposit of faith, and no Catholic is bound to believe it.
-
-## How the Church Has Responded
-
-- **1984.** Bishop Bruno Foresti of Brescia, citing the Sacred Congregation for the Doctrine of the Faith, declares that the apparitions "do not present motives of credibility," and that the cult "is not approved and can not be practiced nor favored."
-- **2013.** The diocese permits honoring Our Lady as Rosa Mystica, an ancient title, but forbids reference to the alleged visions in official activities.
-- **2019.** The diocese institutes a sanctuary at Fontanelle, while stating that the claims are "a pure personal experience."
-- **2024.** The Dicastery for the Doctrine of the Faith issues its doctrinal judgment on the messages.
-
-## Scripture and the Hour
-
-Noon is the sixth hour. Mark 15:33 records, "When the sixth hour had come, there was darkness over the whole land until the ninth hour." The Hour of Great Mercy, by contrast, is kept at the ninth hour, three in the afternoon, the hour of Christ's death.
-
-The angel's greeting, "Hail, full of grace" (Luke 1:28), gives the Solemnity of the Immaculate Conception its theme of grace, which the Hour of Grace also takes up.
-
 ## A Note on These Texts
 
 Psalm 51, the Our Father, the Hail Mary, the Memorare, the Angelus, and the meditation on the Passion are the Church's own prayer and devotion. The Hour of Grace, its promised graces, and the messages of Montichiari are private claims. The Church does not require belief in them, and it does not teach that omitting the hour is sinful. Prayer should lead to Christ. The Dicastery asks that devotion to Mary never be presented as a substitute for the one mediation of Christ. The Diocese of Brescia has asked that the messages not be promoted. The Byzantine office has the Sixth Hour at noon, and Eastern Catholics may keep that hour. The Hour of Grace is a Latin devotion.

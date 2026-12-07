@@ -437,10 +437,20 @@ function buildList(token, level = 0) {
     token.ordered ? `${item.raw?.match(/^\d+/)?.[0] || '1'}.` : '\u2022',
   )
   const maxMarkerLength = Math.max(...markers.map((marker) => marker.length))
-  const markerWidth = Math.max(
-    sp(420 + Math.max(0, maxMarkerLength - 3) * 160),
-    Math.ceil(bodyPoints * 20 * (0.55 * maxMarkerLength + 0.1)),
-  )
+  // On pocket panels the marker is followed by a tab to a tab stop at `indent`,
+  // so `markerWidth` sets the visual gap. A single bullet glyph renders at about
+  // 6.5 pt at 9 pt body, so reserving the full-width minimum left ~8 pt of dead
+  // space after the bullet. Size the bullet case to the glyph plus a normal gap
+  // and keep the wider reserve only for multi-character ordered markers.
+  const markerWidth = pocket
+    ? Math.max(
+        sp(300 + Math.max(0, maxMarkerLength - 1) * 120),
+        Math.ceil(bodyPoints * 20 * (0.55 * maxMarkerLength + 0.1)),
+      )
+    : Math.max(
+        sp(420 + Math.max(0, maxMarkerLength - 3) * 160),
+        Math.ceil(bodyPoints * 20 * (0.55 * maxMarkerLength + 0.1)),
+      )
   const indent = pocket ? markerWidth + level * sp(360) : sp(720) + level * sp(360)
   const listProperties = (first) =>
     pocket
