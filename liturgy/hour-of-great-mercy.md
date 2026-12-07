@@ -159,3 +159,4 @@ Eastern Catholics may also observe the hour by praying the **Twelve Passion Gosp
 - [liturgy/foundational-prayers.md](foundational-prayers.md) — Eastern and Western foundational prayers
 - [sacraments/eucharist.md](../sacraments/eucharist.md) — The Most Holy Eucharist, the source and summit of the Christian life
 - [eschatology/README.md](../eschatology/README.md) — The eschatological dimension of the Divine Mercy message
+- [liturgy/hour-of-grace.md](hour-of-grace.md) — The Hour of Grace (8 December, 12:00 noon), a separate noon devotion tied to the unapproved Montichiari claims
