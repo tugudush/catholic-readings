@@ -1,7 +1,7 @@
 ---
 name: create-pamphlet
-description: 'Turn a Markdown document from this repository into a folded, print-ready pamphlet: condensed Markdown, paired .docx at the folded page size, and an imposed PDF (A4 or A5 landscape sheets) already in saddle-stitch order. Dynamically selects folded A4 (A5 panels, 10 pt) or folded A5 pocket size (A6 panels, 9 pt with 0.7x spacing and tighter margins) from the prompt. Every pamphlet must fill its pages — no half-blank panels, no rules between items that already have headings. Use when asked to make a pamphlet, booklet, tract, folded handout, or half-fold print edition (folded A4 or folded A5) from an existing document; also use when a Word book-fold print job comes out in the wrong page order.'
-argument-hint: 'Document to turn into a pamphlet (path or topic) and optional sheet size (folded A4 or folded A5)'
+description: 'Turn a Markdown document from this repository into a folded, print-ready pamphlet: condensed Markdown, paired .docx at the folded page size, and an imposed PDF (A4 or A5 landscape sheets) already in saddle-stitch order. Dynamically selects folded A4 (A5 panels, 10 pt) or folded A5 pocket size (A6 panels, 9 pt with 0.7x spacing and tighter margins) from the prompt. Every pamphlet must fill its pages — no half-blank panels, no rules between items that already have headings. Cover artwork is vector-style line art by default (SVG source plus rasterized PNG), generated imagery only when explicitly requested. Use when asked to make a pamphlet, booklet, tract, folded handout, or half-fold print edition (folded A4 or folded A5) from an existing document, or to add cover artwork to one; also use when a Word book-fold print job comes out in the wrong page order.'
+argument-hint: 'Document to turn into a pamphlet (path or topic), optional sheet size (folded A4 or folded A5), and optional request for vector cover artwork'
 ---
 
 # Create a Folded Pamphlet
@@ -20,6 +20,7 @@ a `.docx`: the imposed PDF is the one that prints correctly, and it costs second
 - "make a folded A4 pamphlet / booklet / tract / folded handout from `<document>`"
 - trimming a long study document down to its prayers or its core text for a folded edition
 - a Word "Book fold" job whose preview or printed pages come out as 1 | 2 instead of 8 | 1
+- "add cover artwork / a cover image to the pamphlet" — vector-style line art by default, see section 8
 
 ## 1. Pick the trim size from the prompt
 
@@ -114,7 +115,7 @@ the same 8-page booklet instead of white paper.
 over the fold reads badly. If a heading would land there, shorten the item before it by a line or two
 so that the heading and its whole block move together to the next page.
 
-**Then measure it, do not eyeball it** (step 9 renders every side). Blank space at the foot of each
+**Then measure it, do not eyeball it** (step 10 renders every side). Blank space at the foot of each
 panel, in points, straight out of the logical PDF (use `36` for `--margin=720` on folded A4/Letter,
 or `25.2` for `--margin=504` on folded A5):
 
@@ -200,7 +201,71 @@ python -c "import zipfile,re,html;z=zipfile.ZipFile('<docx>');d=z.read('word/doc
 
 Expect `None`, the expected `<w:pgSz>` (`8391 × 11906` twips for folded A4 / A5 panels, `5953 × 8391` twips for folded A5 / A6 pocket panels, or `7920 × 12240` twips for folded Letter), `toc False`, `meta False`, plus every prayer string present when the text is stripped of tags.
 
-## 8. The page count must be a multiple of four
+## 8. Cover artwork — vector line art by default
+
+When the user asks for cover artwork, a cover image, or a cover illustration, **author it as vector
+line art unless they name another style** ("generate an image", "a painting", "a photograph").
+Do not call an image-generation tool for cover art by default.
+
+Vector is the default because it stays crisp at pocket scale, prints reliably, is editable, carries
+no licence or provenance questions, and matches the pamphlets already in this repository. It also
+avoids generating imagery of sacred subjects where the Church's own iconographic tradition is
+preferable.
+
+**Style.** Match the existing covers — for example the Hour of Grace pamphlet: a white background,
+thin hand-drawn strokes in a muted palette (gold `#B9985A`, rose `#C2828A`, blue `#5B7DA6`), no
+fills, a double gold frame with radiating tick marks, and four small stars at the compass points.
+Draw the subject of the pamphlet: the Rosary cover shows the bead loop, the pendant strand, and the
+crucifix; a Marian cover shows the Rosa Mystica flower.
+
+**Write the SVG with a small script, not by hand.** Compute the geometry (bead positions along the
+loop, ray angles) and add a slight wobble to every stroke so the linework reads as hand-drawn. Keep
+the aspect ratio near 4:3.
+
+**Deliver both files** into `for-printing/<topic>/images/` — the editable `<name>.svg` source and the
+`<name>.png` the `.docx` embeds. Rasterize with PyMuPDF:
+
+```bash
+python -c "import pymupdf;d=pymupdf.open('for-printing/<topic>/images/<name>.svg');d[0].get_pixmap(dpi=200,alpha=False).save('for-printing/<topic>/images/<name>.png')"
+```
+
+**Then place it.** The converter builds its own title page and emits a page break immediately after
+it, so a Markdown image can never reach the cover. Insert the artwork into the built `.docx` with
+`python-docx`, in a new paragraph placed before the page-break paragraph:
+
+```bash
+@'
+import docx
+from docx.shared import Mm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+p = 'for-printing/<topic>/<name>-a5-pamphlet.docx'
+d = docx.Document(p)
+brk = next(par for par in d.paragraphs[:8]
+           if par._p.findall('.//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}br'))
+img = brk.insert_paragraph_before()
+img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+img.paragraph_format.space_before = Mm(5)
+img.paragraph_format.space_after = Mm(0)
+img.add_run().add_picture('for-printing/<topic>/images/<name>.png', width=Mm(70))
+d.save(p)
+'@ | python -
+```
+
+**Budget the cover panel before choosing the width.** The title page already carries the converter's
+top spacing, the title, and the subtitle (from `# Title — Subtitle`); the artwork and its spacing
+must fit in what remains, or it spills onto a second page and breaks the multiple-of-four count. On
+an A6 panel, **70 mm wide** (about 52 mm tall at 4:3) leaves room for a two-line title plus a
+subtitle; 86 mm fits only without one. Re-export and confirm the page count after inserting.
+
+**Record it in the source.** The Markdown cannot carry the cover image, so leave a non-printing HTML
+comment at the top of the `.md` naming both files and stating that the artwork is applied after the
+build. A `<!-- ... -->` comment never reaches the page.
+
+**Rebuilds.** Rebuilding the `.docx` from the Markdown drops the artwork — re-apply it, re-export,
+and re-impose.
+
+## 9. The page count must be a multiple of four
 
 A saddle-stitched booklet is printed in multiples of 4 pages (a title page counts as one). Word's own
 count comes out of `scripts/export-pdf.py`. If the count is not a multiple of 4, **trim content**
@@ -208,7 +273,7 @@ count comes out of `scripts/export-pdf.py`. If the count is not a multiple of 4,
 is a multiple of 4 but leaves the final panel more than half empty is still a failure: fill it with
 content, or trim back a panel — see section 3.
 
-## 9. Export the PDF, then impose
+## 10. Export the PDF, then impose
 
 This step is never optional: build the imposed PDF even when only a `.docx` was asked for.
 
@@ -236,7 +301,7 @@ python -c "import pymupdf;d=pymupdf.open('<imposed.pdf>');[d[i].get_pixmap(dpi=9
 
 The cover must be the **right-hand** panel of side 1, with the last page on the left.
 
-## 10. Hand over a print brief
+## 11. Hand over a print brief
 
 Tailor the brief to the sheet size built in section 1:
 
@@ -271,6 +336,9 @@ Tailor the brief to the sheet size built in section 1:
 | Word's print preview shows pages 1 \| 2 | The preview renders logical pages; it is not the imposition. The imposed PDF removes the doubt. |
 | "Book fold" seems missing from the file | Word stores it as `<w:bookFoldPrinting/>` in `word/settings.xml`, not in `sectPr`. Check the right part before believing it is unset. |
 | Cover illustration or hand formatting disappears | A Word-edited `.docx` is the master copy — never rebuild it from the Markdown. Patch the package instead, or re-impose from the existing PDF. |
+| Cover artwork vanished after a rebuild | The artwork lives in the `.docx`, not in the Markdown — the converter drops it. Re-apply it (section 8), re-export, and re-impose. |
+| Cover art pushed the booklet to 13 pages | The artwork is wider than the title panel can hold beside the title and subtitle. Reduce it to about 70 mm on an A6 panel (86 mm only without a subtitle) and re-export. |
+| A painting was produced when vector art was expected | Vector-style line art is the default for cover artwork (section 8). Reach for an image-generation tool only when the user names that style. |
 | Printed sheets will not fold correctly | Page count is not a multiple of 4, or the second side was flipped about the other axis (the text then prints upside down — a visible, not silent, failure). |
 | Half of every panel comes out blank | The source's `---` rules, `##` spacing and long notes were carried straight over, or the content was never budgeted against the page count. Apply section 3: strip the rules, condense the notes, re-budget and rebuild — never shrink the type to force a fit. |
 | Folded A5 looks cramped or oversized | Built without `--size=half-a5` or with A4 margins (`720`) and `1.0` spacing. Use `--size=half-a5 --margin=504 --font-size=9` (which sets `0.7×` spacing automatically). |
@@ -284,3 +352,5 @@ Tailor the brief to the sheet size built in section 1:
 - [export-pdf.py](./scripts/export-pdf.py) — Word COM export (Windows, `pywin32`)
 - [impose.py](./scripts/impose.py) — saddle-stitch imposition (`pymupdf`)
 - [md-to-docx skill](../md-to-docx/SKILL.md) — the Markdown → .docx converter this builds on
+- [for-printing/rosary/images/](../../../for-printing/rosary/images/) — a worked example of the default
+  vector cover artwork: the `rosary-cover.svg` source beside the rasterized `rosary-cover.png`

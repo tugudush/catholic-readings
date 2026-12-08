@@ -175,41 +175,41 @@ Each Mystery is announced before the Our Father with the traditional formula —
 
 _Said on **Mondays and Saturdays**._
 
-1. **The First Joyful Mystery, the Annunciation.** — The Archangel Gabriel announces to Mary that she will conceive the Son of God (_Luke 1:26-38_).
-2. **The Second Joyful Mystery, the Visitation.** — Mary visits her cousin Elizabeth, who is pregnant with John the Baptist (_Luke 1:39-56_).
-3. **The Third Joyful Mystery, the Nativity.** — Jesus Christ, the Savior of the world, is born in a stable in Bethlehem (_Luke 2:1-21_).
-4. **The Fourth Joyful Mystery, the Presentation.** — Mary and Joseph present the infant Jesus in the Temple of Jerusalem in accordance with the Law of Moses (_Luke 2:22-38_).
-5. **The Fifth Joyful Mystery, the Finding in the Temple.** — After searching for three days, Mary and Joseph find the twelve-year-old Jesus teaching the scholars in the Temple (_Luke 2:41-52_).
+1. **The First Joyful Mystery, the Annunciation.** — The Archangel Gabriel announces to Mary that she will conceive the Son of God (_Luke 1:26-38_). _Fruit: Humility._
+2. **The Second Joyful Mystery, the Visitation.** — Mary visits her cousin Elizabeth, who is pregnant with John the Baptist (_Luke 1:39-56_). _Fruit: Love of neighbor._
+3. **The Third Joyful Mystery, the Nativity.** — Jesus Christ, the Savior of the world, is born in a stable in Bethlehem (_Luke 2:1-21_). _Fruit: Poverty of spirit._
+4. **The Fourth Joyful Mystery, the Presentation.** — Mary and Joseph present the infant Jesus in the Temple of Jerusalem in accordance with the Law of Moses (_Luke 2:22-38_). _Fruit: Purity and obedience._
+5. **The Fifth Joyful Mystery, the Finding in the Temple.** — After searching for three days, Mary and Joseph find the twelve-year-old Jesus teaching the scholars in the Temple (_Luke 2:41-52_). _Fruit: Joy in finding Jesus._
 
 ### II. The Luminous Mysteries
 
 _Said on **Thursdays**._
 
-1. **The First Luminous Mystery, the Baptism in the Jordan.** — Jesus is baptized by John, and the Holy Spirit descends upon Him like a dove as the Father proclaims Him His beloved Son (_Matthew 3:13-17_).
-2. **The Second Luminous Mystery, the Wedding at Cana.** — At Mary's request, Jesus performs His first public miracle by turning water into wine, revealing His glory (_John 2:1-12_).
-3. **The Third Luminous Mystery, the Proclamation of the Kingdom.** — Jesus preaches the Gospel, announces the arrival of the Kingdom of God, and invites all to repentance and conversion (_Mark 1:14-15_).
-4. **The Fourth Luminous Mystery, the Transfiguration.** — Jesus is transfigured on Mount Tabor in the presence of Peter, James, and John, His face shining like the sun (_Matthew 17:1-8_).
-5. **The Fifth Luminous Mystery, the Institution of the Eucharist.** — At the Last Supper, Jesus offers His Body and Blood under the signs of bread and wine, establishing the New Covenant (_Matthew 26:26-29_).
+1. **The First Luminous Mystery, the Baptism in the Jordan.** — Jesus is baptized by John, and the Holy Spirit descends upon Him like a dove as the Father proclaims Him His beloved Son (_Matthew 3:13-17_). _Fruit: Openness to the Holy Spirit._
+2. **The Second Luminous Mystery, the Wedding at Cana.** — At Mary's request, Jesus performs His first public miracle by turning water into wine, revealing His glory (_John 2:1-12_). _Fruit: To Jesus through Mary._
+3. **The Third Luminous Mystery, the Proclamation of the Kingdom.** — Jesus preaches the Gospel, announces the arrival of the Kingdom of God, and invites all to repentance and conversion (_Mark 1:14-15_). _Fruit: Repentance and conversion._
+4. **The Fourth Luminous Mystery, the Transfiguration.** — Jesus is transfigured on Mount Tabor in the presence of Peter, James, and John, His face shining like the sun (_Matthew 17:1-8_). _Fruit: Desire for holiness._
+5. **The Fifth Luminous Mystery, the Institution of the Eucharist.** — At the Last Supper, Jesus offers His Body and Blood under the signs of bread and wine, establishing the New Covenant (_Matthew 26:26-29_). _Fruit: Love of the Eucharist._
 
 ### III. The Sorrowful Mysteries
 
 _Said on **Tuesdays and Fridays**._
 
-1. **The First Sorrowful Mystery, the Agony in the Garden.** — Jesus prays in deep anguish at Gethsemane on the eve of His Passion, submitting His will to the Father (_Luke 22:39-46_).
-2. **The Second Sorrowful Mystery, the Scourging at the Pillar.** — Pilate orders Jesus to be bound to a pillar and brutally beaten (_John 19:1_).
-3. **The Third Sorrowful Mystery, the Crowning with Thorns.** — Roman soldiers weave a crown of thorns and mockingly place it on Jesus' head (_Matthew 27:27-31_).
-4. **The Fourth Sorrowful Mystery, the Carrying of the Cross.** — Jesus carries His heavy wooden cross through the streets of Jerusalem up to Calvary (_John 19:16-17_).
-5. **The Fifth Sorrowful Mystery, the Crucifixion.** — Jesus is nailed to the cross and dies after three hours of agonizing suffering (_Luke 23:33-49_).
+1. **The First Sorrowful Mystery, the Agony in the Garden.** — Jesus prays in deep anguish at Gethsemane on the eve of His Passion, submitting His will to the Father (_Luke 22:39-46_). _Fruit: Contrition and conformity to God's will._
+2. **The Second Sorrowful Mystery, the Scourging at the Pillar.** — Pilate orders Jesus to be bound to a pillar and brutally beaten (_John 19:1_). _Fruit: Purity of mind and body._
+3. **The Third Sorrowful Mystery, the Crowning with Thorns.** — Roman soldiers weave a crown of thorns and mockingly place it on Jesus' head (_Matthew 27:27-31_). _Fruit: Moral courage._
+4. **The Fourth Sorrowful Mystery, the Carrying of the Cross.** — Jesus carries His heavy wooden cross through the streets of Jerusalem up to Calvary (_John 19:16-17_). _Fruit: Patience in carrying the cross._
+5. **The Fifth Sorrowful Mystery, the Crucifixion.** — Jesus is nailed to the cross and dies after three hours of agonizing suffering (_Luke 23:33-49_). _Fruit: Perseverance and forgiveness._
 
 ### IV. The Glorious Mysteries
 
 _Said on **Sundays and Wednesdays**._
 
-1. **The First Glorious Mystery, the Resurrection.** — Jesus rises gloriously from the dead on the third day, conquering sin and death (_Matthew 28:1-10_).
-2. **The Second Glorious Mystery, the Ascension.** — Jesus ascends bodily into Heaven forty days after His Resurrection to take His place at the right hand of the Father (_Acts 1:1-11_).
-3. **The Third Glorious Mystery, the Descent of the Holy Spirit.** — The Holy Spirit descends as tongues of fire upon Mary and the Apostles gathered in the Upper Room on Pentecost (_Acts 2:1-41_).
-4. **The Fourth Glorious Mystery, the Assumption.** — At the end of her earthly life, the Blessed Virgin Mary is taken body and soul into Heaven by God (_CCC 966_).
-5. **The Fifth Glorious Mystery, the Coronation.** — Mary is crowned by her Son as Queen of Heaven and Earth, surrounded by all the choirs of angels (_Revelation 12:1_).
+1. **The First Glorious Mystery, the Resurrection.** — Jesus rises gloriously from the dead on the third day, conquering sin and death (_Matthew 28:1-10_). _Fruit: Faith._
+2. **The Second Glorious Mystery, the Ascension.** — Jesus ascends bodily into Heaven forty days after His Resurrection to take His place at the right hand of the Father (_Acts 1:1-11_). _Fruit: Hope._
+3. **The Third Glorious Mystery, the Descent of the Holy Spirit.** — The Holy Spirit descends as tongues of fire upon Mary and the Apostles gathered in the Upper Room on Pentecost (_Acts 2:1-41_). _Fruit: Love of God._
+4. **The Fourth Glorious Mystery, the Assumption.** — At the end of her earthly life, the Blessed Virgin Mary is taken body and soul into Heaven by God (_CCC 966_). _Fruit: Devotion to Mary._
+5. **The Fifth Glorious Mystery, the Coronation.** — Mary is crowned by her Son as Queen of Heaven and Earth, surrounded by all the choirs of angels (_Revelation 12:1_). _Fruit: Final perseverance._
 
 ## Notes for the One Praying
 
