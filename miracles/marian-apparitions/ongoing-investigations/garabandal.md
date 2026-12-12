@@ -1,5 +1,7 @@
 # Our Lady of Garabandal (1961–1965)
 
+> For a source-based synthesis of a 2026 interview with the son of the seer Mari Loli on the claimed date of the Warning and the promise of "purgatory here on Earth," see [garabandal-warning-date-interview-video-analysis.md](./garabandal-warning-date-interview-video-analysis.md).
+
 ## Theological Introduction to Private Revelation
 
 The alleged apparitions of Garabandal, in the mountains of Cantabria, northern Spain, are among the most debated cases of modern Marian devotion:

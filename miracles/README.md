@@ -34,7 +34,7 @@ Marian apparitions are occurrences where the Blessed Virgin Mary is understood t
 ### 1.2 Ongoing Investigations
 
 - **[Our Lady of Medjugorje (1981– )](marian-apparitions/ongoing-investigations/medjugorje.md)**: The most widely followed modern apparitions — granted a _nihil obstat_ by the 2024 Dicastery note _"The Queen of Peace"_ while its supernatural character remains undetermined.
-- **[Our Lady of Garabandal (1961–1965)](marian-apparitions/ongoing-investigations/garabandal.md)**: The Spanish apparitions never approved by the Church (negative 1967 declaration) yet never formally condemned.
+- **[Our Lady of Garabandal (1961–1965)](marian-apparitions/ongoing-investigations/garabandal.md)**: The Spanish apparitions never approved by the Church (negative 1967 declaration) yet never formally condemned. For a graded synthesis of a 2026 interview with a seer's son on the claimed date of the Warning, see [garabandal-warning-date-interview-video-analysis.md](marian-apparitions/ongoing-investigations/garabandal-warning-date-interview-video-analysis.md).
 - **[Our Lady of America (1954–1960)](marian-apparitions/ongoing-investigations/our-lady-of-america.md)**: The unapproved Ohio revelations to Sister Mary Ephrem Neuzil, calling for a national shrine.
 - **[Our Lady of the Revelation, Tre Fontane (1947)](marian-apparitions/ongoing-investigations/tre-fontane.md)**: The Roman vision to Bruno Cornacchiola — declared _non constat de supernaturalitate_ in 1948 yet with a tolerated cult and shrine.
 
