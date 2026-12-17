@@ -175,28 +175,28 @@ Each Mystery is announced before the Our Father with the traditional formula —
 
 Prayed in common, the Rosary is led by one voice: the leader announces each Mystery, and all answer the Our Father, the Hail Marys, and the Glory Be together; prayed alone, a short silence before each decade serves the same end.
 
-**The fruits of the mysteries.** Older rosary manuals name a fruit for each Mystery, asked for while the decade is prayed — humility at the Annunciation, patience under the Cross, faith at the Resurrection. These are a devotional association, not Church doctrine, and no one is bound to keep them.
+**The fruits of the mysteries.** A fruit is a grace to ask for while praying a decade. The following pairings are devotional aids, not a required or universally prescribed list.
 
 - **The Annunciation** — humility.
-- **The Visitation** — charity toward one's neighbour.
+- **The Visitation** — love of neighbor.
 - **The Nativity** — poverty of spirit.
 - **The Presentation** — obedience.
-- **The Finding in the Temple** — zeal for the glory of God.
-- **The Baptism in the Jordan** — fidelity to the promises of Baptism.
-- **The Wedding at Cana** — trust in Our Lady's intercession.
-- **The Proclamation of the Kingdom** — conversion of heart.
+- **The Finding in the Temple** — piety and joy in seeking Jesus.
+- **The Baptism in the Jordan** — openness to the Holy Spirit.
+- **The Wedding at Cana** — to Jesus through Mary.
+- **The Proclamation of the Kingdom** — repentance and trust in God.
 - **The Transfiguration** — desire for holiness.
-- **The Institution of the Eucharist** — love of the Blessed Sacrament.
-- **The Agony in the Garden** — conformity to the will of God.
-- **The Scourging at the Pillar** — mortification of the flesh.
-- **The Crowning with Thorns** — courage under contempt.
-- **The Carrying of the Cross** — patience in tribulation.
-- **The Crucifixion** — perseverance to the end.
+- **The Institution of the Eucharist** — adoration and Eucharistic devotion.
+- **The Agony in the Garden** — sorrow for sin.
+- **The Scourging at the Pillar** — purity and mortification.
+- **The Crowning with Thorns** — moral courage.
+- **The Carrying of the Cross** — patience.
+- **The Crucifixion** — salvation and perseverance.
 - **The Resurrection** — faith.
-- **The Ascension** — hope.
-- **The Descent of the Holy Spirit** — love of God.
-- **The Assumption** — a happy death.
-- **The Coronation** — final perseverance.
+- **The Ascension** — hope and desire for heaven.
+- **The Descent of the Holy Spirit** — wisdom and love of God.
+- **The Assumption** — grace of a happy death.
+- **The Coronation** — trust in Mary's intercession.
 
 ## Notes for the One Praying
 
