@@ -94,6 +94,7 @@ Persistent state and standalone PID tracking are stored outside the repository u
 - [src/types.ts](src/types.ts) — Shared types, constants (`CANVAS_ID`, `STATE_FORMAT`, `STATE_VERSION`), and valid filter sets.
 - [src/errors.ts](src/errors.ts) — `GenealogyError` error class.
 - [src/genealogy.ts](src/genealogy.ts) — Dataset, reading guide, and lookup/filter/compare helpers.
+- [src/locations.ts](src/locations.ts) — Biblical locations, ordered migration histories, and certainty levels attached to each figure.
 - [src/storage.ts](src/storage.ts) — Atomic state persistence, shape validation, and domain-key derivation.
 - [src/server.ts](src/server.ts) — HTTP server, security headers, origin checks, SSE updates, and API routes.
 - [src/cli.ts](src/cli.ts) — Standalone `start`, `stop`, and `status` CLI with PID verification.

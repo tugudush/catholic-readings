@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biblical Places Map Canvas — Ancient &amp; Modern Atlas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-cross" aria-hidden="true">✠</span>
+          <div>
+            <h1>Biblical Places Map Canvas</h1>
+            <p class="subtitle">
+              Catholic Scripture Atlas · Ancient Sites, Modern Names &amp; Identification Notes
+            </p>
+          </div>
+        </div>
+        <nav class="view-tabs" role="tablist" aria-label="View modes">
+          <button type="button" role="tab" data-view="map" aria-selected="true" id="tab-map">
+            Map Canvas
+          </button>
+          <button type="button" role="tab" data-view="table" aria-selected="false" id="tab-table">
+            Directory Table
+          </button>
+          <button type="button" role="tab" data-view="routes" aria-selected="false" id="tab-routes">
+            Journeys
+          </button>
+          <button type="button" role="tab" data-view="guide" aria-selected="false" id="tab-guide">
+            Atlas Guide
+          </button>
+        </nav>
+      </header>
+
+      <section class="toolbar" aria-label="Map filters">
+        <label class="control">
+          <span>Era</span>
+          <select id="era-select" aria-label="Filter by biblical era"></select>
+        </label>
+        <label class="control">
+          <span>Region</span>
+          <select id="region-select" aria-label="Filter by region"></select>
+        </label>
+        <label class="control">
+          <span>Certainty</span>
+          <select id="certainty-select" aria-label="Filter by identification certainty"></select>
+        </label>
+        <label class="control">
+          <span>Names</span>
+          <select id="tradition-select" aria-label="Select biblical name tradition">
+            <option value="nrsv-ce">NRSV-CE</option>
+            <option value="vulgate">Latin Vulgate</option>
+          </select>
+        </label>
+        <label class="control search-control">
+          <span>Search</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Ancient, modern, country, verse…"
+            aria-label="Search biblical places, modern names, countries, and Scripture references"
+          />
+        </label>
+        <div class="toolbar-stats" id="status-stats" aria-live="polite">Loading…</div>
+        <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+      </section>
+
+      <div class="workspace">
+        <main id="main-content" class="main-panel" tabindex="-1">
+          <div
+            id="view-map"
+            class="view-section map-section"
+            role="tabpanel"
+            aria-labelledby="tab-map"
+          >
+            <div class="map-subbar">
+              <div class="preset-bar" id="preset-bar" aria-label="Map zoom presets"></div>
+              <div class="layer-toggles" aria-label="Map layers">
+                <label class="toggle-control">
+                  <input id="toggle-modern" type="checkbox" checked />
+                  <span>Modern names</span>
+                </label>
+                <label class="toggle-control">
+                  <input id="toggle-routes" type="checkbox" checked />
+                  <span>Routes</span>
+                </label>
+                <label class="toggle-control">
+                  <input id="toggle-rivers" type="checkbox" checked />
+                  <span>Rivers</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="map-stage" id="map-stage">
+              <svg
+                id="map-svg"
+                class="map-svg"
+                role="img"
+                aria-label="Interactive biblical world map showing ancient places with modern identifications"
+              ></svg>
+
+              <div class="map-controls" aria-label="Zoom controls">
+                <button type="button" id="zoom-in-btn" title="Zoom in" aria-label="Zoom in">
+                  +
+                </button>
+                <button type="button" id="zoom-out-btn" title="Zoom out" aria-label="Zoom out">
+                  −
+                </button>
+                <button
+                  type="button"
+                  id="zoom-fit-btn"
+                  title="Fit active region"
+                  aria-label="Fit active region"
+                >
+                  ⌖
+                </button>
+              </div>
+
+              <div class="map-hud-bottom">
+                <div class="scale-bar" id="scale-bar" aria-hidden="true">
+                  <div class="scale-line" id="scale-line"></div>
+                  <span id="scale-label">—</span>
+                </div>
+                <div class="legend-inline" aria-label="Certainty color legend">
+                  <span class="legend-item"><i class="swatch verified"></i> Verified</span>
+                  <span class="legend-item"><i class="swatch probable"></i> Probable</span>
+                  <span class="legend-item"><i class="swatch traditional"></i> Traditional</span>
+                  <span class="legend-item"><i class="swatch debated"></i> Debated</span>
+                  <span class="legend-item"><i class="swatch symbolic"></i> Textual</span>
+                </div>
+              </div>
+
+              <div class="map-tooltip" id="map-tooltip" hidden></div>
+            </div>
+
+            <div
+              class="route-strip"
+              id="route-strip"
+              aria-label="Quick journey route selector"
+            ></div>
+          </div>
+
+          <div
+            id="view-table"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-table"
+            hidden
+          >
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Biblical Name</th>
+                    <th>Modern Name / Site</th>
+                    <th>Country / Area</th>
+                    <th>Certainty</th>
+                    <th>Category</th>
+                    <th>Scripture</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            id="view-routes"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-routes"
+            hidden
+          >
+            <div class="callout">
+              <strong>Journey Overlays:</strong> Select any biblical route to highlight its
+              waypoints on the interactive map canvas. Click a waypoint badge to inspect its modern
+              name and archaeological note immediately.
+            </div>
+            <div class="routes-grid" id="routes-container"></div>
+          </div>
+
+          <div
+            id="view-guide"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-guide"
+            hidden
+          >
+            <div class="guide-grid" id="guide-container"></div>
+            <div class="sources-box">
+              <h2>Primary Sources &amp; Standards</h2>
+              <ul id="sources-list"></ul>
+            </div>
+          </div>
+        </main>
+
+        <aside id="inspector" class="inspector-panel" aria-label="Selected place inspector">
+          <div id="inspector-content" class="inspector-body"></div>
+
+          <section class="compare-box" aria-label="Measure distance between two places">
+            <h2>Distance &amp; Modern Comparison</h2>
+            <div class="compare-controls">
+              <select id="compare-first" aria-label="First biblical place"></select>
+              <span aria-hidden="true">↔</span>
+              <select id="compare-second" aria-label="Second biblical place"></select>
+            </div>
+            <div id="compare-result" class="compare-result"></div>
+          </section>
+        </aside>
+      </div>
+
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

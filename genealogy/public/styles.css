@@ -937,3 +937,143 @@ textarea {
     sans-serif;
   font-size: 0.85rem;
 }
+
+.node-location {
+  display: block;
+  margin-top: 0.16rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  max-width: 11.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-location {
+  max-width: 14rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.location-section h3 {
+  margin: 0.7rem 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.location-history {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.location-stop {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.42rem 0.55rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.location-stop::before {
+  content: '';
+  position: absolute;
+  left: -1.08rem;
+  top: 0.62rem;
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 1px solid var(--surface);
+}
+
+.location-stop.certainty-regional::before {
+  background: var(--terah);
+}
+
+.location-stop.certainty-symbolic-textual::before {
+  background: var(--lxx);
+}
+
+.location-stop.certainty-unspecified::before {
+  background: var(--text-muted);
+}
+
+.location-stop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.14rem;
+}
+
+.location-role {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.location-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.06rem 0.4rem;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.location-badge.certainty-regional {
+  background: var(--terah-bg);
+  color: var(--terah);
+}
+
+.location-badge.certainty-symbolic-textual {
+  background: var(--lxx-bg);
+  color: var(--lxx);
+}
+
+.location-badge.certainty-unspecified {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.location-place {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.location-modern {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.location-ref {
+  font-size: 0.69rem;
+  color: var(--accent);
+  margin-top: 0.08rem;
+}
+
+.location-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.16rem;
+}

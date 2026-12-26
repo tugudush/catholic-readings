@@ -6,7 +6,8 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "genealogy": "npm --prefix genealogy start"
+    "genealogy": "npm --prefix genealogy start",
+    "biblical-map": "npm --prefix biblical-map start"
   },
   "devDependencies": {
     "prettier": "^3.6.2"

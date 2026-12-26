@@ -46,6 +46,17 @@ export interface DatasetMetadata {
   doctrinalNote: string
 }
 
+export type LocationCertainty = 'explicit' | 'regional' | 'unspecified' | 'symbolic-textual'
+
+export interface LocationEntry {
+  place: string
+  modernContext?: string
+  role: string
+  scripturalRef: string
+  certainty: LocationCertainty
+  note?: string
+}
+
 export interface Person {
   id: string
   name: string
@@ -72,6 +83,8 @@ export interface Person {
   lxxNote?: string
   childrenSummary?: string[]
   tags?: string[]
+  primaryLocation: string
+  locationHistory: LocationEntry[]
 }
 
 export interface ReadingGuideEntry {

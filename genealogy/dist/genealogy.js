@@ -1,3 +1,4 @@
+import { LOCATION_DATA } from './locations.js'
 // Verified Catholic Scripture genealogy dataset (NRSV-CE & Vulgate, with Luke 3:36 LXX witness note).
 // Narrative arithmetic (AM = Anno Mundi) is derived from the Genesis 5 & 11 numbers solely for
 // visual comparison of overlapping lifespans — not as a binding modern historical chronology.
@@ -35,7 +36,7 @@ export const DATASET_METADATA = {
  * - amBirth, amDeath: narrative arithmetic offset in NRSV-CE (only for Gen 5 & 11 anchored figures; null otherwise)
  * - note: concise theological/historical/textual note
  */
-export const PEOPLE = [
+const RAW_PEOPLE = [
   // --- Generation 1 ---
   {
     id: 'adam',
@@ -1302,6 +1303,17 @@ export const PEOPLE = [
     tags: ['Covenant Line', 'Messianic Tribe', 'Luke 3:33'],
   },
 ]
+export const PEOPLE = RAW_PEOPLE.map((person) => {
+  const loc = LOCATION_DATA[person.id]
+  if (!loc) {
+    throw new Error(`Missing location data for person ID "${person.id}"`)
+  }
+  return {
+    ...person,
+    primaryLocation: loc.primaryLocation,
+    locationHistory: loc.locationHistory,
+  }
+})
 export const READING_GUIDE = [
   {
     title: 'Catechism of the Catholic Church §390',
@@ -1332,6 +1344,11 @@ export const READING_GUIDE = [
     title: "NRSV-CE vs. Vulgate: Arpachshad's Remaining Years",
     authority: 'Textual Note',
     body: 'Genesis 5 agrees identically between NRSV-CE and Vulgate. In Genesis 11:12–13, NRSV-CE gives Arpachshad 403 remaining years (438 total), while the Vulgate gives 303 remaining years (338 total).',
+  },
+  {
+    title: 'Biblical Geography in Genesis 1–36',
+    authority: 'Exegesis & Magisterium',
+    body: 'Genesis presents locations at distinct levels of specificity. Some places and relations are explicit in the narrative (Ur, Haran, Shechem, Mamre/Hebron/Machpelah, Beersheba, Paddan-aram, Seir/Edom, Peniel), others are unstated (most of Genesis 5 and 11), and several primeval or ancient sites do not map securely onto modern coordinates (Eden, Nod, the plural “mountains of Ararat,” and southern vs. northern proposals for Ur). Per Humani Generis §38 and Dei Verbum §§11–12, textual geography and theological meaning should be distinguished from modern archaeological debate.',
   },
   {
     title: 'Latin & Eastern Catholic Context',
@@ -1436,6 +1453,14 @@ export function filterPeople({
         p.summary,
         p.note,
         p.scripturalRef,
+        p.primaryLocation,
+        ...p.locationHistory.flatMap((loc) => [
+          loc.place,
+          loc.modernContext,
+          loc.role,
+          loc.scripturalRef,
+          loc.note,
+        ]),
         ...(p.tags || []),
         ...(p.childrenSummary || []),
       ]
