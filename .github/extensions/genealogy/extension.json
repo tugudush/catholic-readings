@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "holy-agent-genealogy",
+      "displayName": "Genealogy Explorer",
+      "description": "Interactive Catholic Scripture genealogy explorer from Adam through Abraham and his close descendants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "focusPerson": {
+            "type": "string",
+            "description": "Optional person ID to select and inspect on open (for example 'adam', 'noah', 'abraham', 'isaac', or 'jacob')."
+          },
+          "branch": {
+            "type": "string",
+            "enum": ["all", "covenant", "seth", "cain", "shem", "terah", "abraham"],
+            "description": "Optional branch filter to apply on open."
+          },
+          "viewMode": {
+            "type": "string",
+            "enum": ["tree", "timeline", "table", "guide"],
+            "description": "Optional initial view mode."
+          },
+          "tradition": {
+            "type": "string",
+            "enum": ["nrsv-ce", "vulgate", "luke-lxx"],
+            "description": "Optional textual witness display mode."
+          }
+        },
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "select_person",
+          "description": "Selects a biblical figure in the canvas and returns their genealogical details, Scripture references, and study notes.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "personId": {
+                "type": "string",
+                "description": "ID or name of the person to select (for example 'abraham', 'methuselah', 'cainan-post-flood', 'ishmael', 'bethuel')."
+              }
+            },
+            "required": ["personId"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_view",
+          "description": "Updates the active view mode, branch filter, textual tradition, search query, or secondary-line visibility.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "viewMode": {
+                "type": "string",
+                "enum": ["tree", "timeline", "table", "guide"],
+                "description": "Display mode for the genealogy."
+              },
+              "branch": {
+                "type": "string",
+                "enum": ["all", "covenant", "seth", "cain", "shem", "terah", "abraham"],
+                "description": "Branch filter to show."
+              },
+              "tradition": {
+                "type": "string",
+                "enum": ["nrsv-ce", "vulgate", "luke-lxx"],
+                "description": "Textual tradition to highlight (NRSV-CE/MT, Vulgate, or Luke 3 / Septuagint)."
+              },
+              "search": {
+                "type": "string",
+                "description": "Search filter text (empty string clears search)."
+              },
+              "showCollateral": {
+                "type": "boolean",
+                "description": "Whether to show Cain's line, Ham/Japheth, Nahor's/Lot's lines, and extended descendants."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "compare_people",
+          "description": "Compares two figures side-by-side, showing generation gap, lifespans, textual notes, and lowest common ancestor.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "firstPersonId": {
+                "type": "string",
+                "description": "First person ID or name."
+              },
+              "secondPersonId": {
+                "type": "string",
+                "description": "Second person ID or name."
+              }
+            },
+            "required": ["firstPersonId", "secondPersonId"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "add_note",
+          "description": "Adds a persistent personal study note attached to a biblical figure.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "personId": {
+                "type": "string",
+                "description": "ID or name of the person to annotate."
+              },
+              "text": {
+                "type": "string",
+                "description": "Study note text (max 1000 characters)."
+              }
+            },
+            "required": ["personId", "text"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "remove_note",
+          "description": "Removes a persistent study note by its note ID.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "noteId": {
+                "type": "string",
+                "description": "Unique identifier of the note to delete."
+              }
+            },
+            "required": ["noteId"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_state",
+          "description": "Returns the current canvas view state, selected person, comparison pair, saved study notes, and dataset summary.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "reset_view",
+          "description": "Resets the view mode, filters, selection, and comparison pair to defaults while keeping saved study notes unless clearNotes is true.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "clearNotes": {
+                "type": "boolean",
+                "description": "If true, also deletes all saved study notes."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}

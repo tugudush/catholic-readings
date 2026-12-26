@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adam to Abraham — Biblical Genealogy Explorer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-cross" aria-hidden="true">✠</span>
+          <div>
+            <h1>Adam to Abraham &amp; Close Descendants</h1>
+            <p class="subtitle">
+              Catholic Scripture Genealogy · Genesis 4, 5, 10–11, 16, 21–22, 25 &amp; Luke 3:34–38
+            </p>
+          </div>
+        </div>
+        <nav class="view-tabs" role="tablist" aria-label="View modes">
+          <button type="button" role="tab" data-view="tree" aria-selected="true" id="tab-tree">
+            Lineage Tree
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-view="timeline"
+            aria-selected="false"
+            id="tab-timeline"
+          >
+            Lifespan Chart
+          </button>
+          <button type="button" role="tab" data-view="table" aria-selected="false" id="tab-table">
+            Data Table
+          </button>
+          <button type="button" role="tab" data-view="guide" aria-selected="false" id="tab-guide">
+            Catholic Guide
+          </button>
+        </nav>
+      </header>
+
+      <section class="toolbar" aria-label="Genealogy filters">
+        <label class="control">
+          <span>Branch</span>
+          <select id="branch-select" aria-label="Filter by lineage branch"></select>
+        </label>
+        <label class="control">
+          <span>Witness</span>
+          <select id="tradition-select" aria-label="Select biblical textual witness">
+            <option value="nrsv-ce">NRSV-CE (Masoretic)</option>
+            <option value="vulgate">Latin Vulgate</option>
+            <option value="luke-lxx">Luke 3 / Septuagint</option>
+          </select>
+        </label>
+        <label class="control search-control">
+          <span>Search</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Name, verse, note…"
+            aria-label="Search figures and references"
+          />
+        </label>
+        <label class="toggle-control">
+          <input id="collateral-toggle" type="checkbox" checked />
+          <span>Show collateral lines</span>
+        </label>
+        <div class="toolbar-stats" id="status-stats" aria-live="polite">Loading…</div>
+        <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+      </section>
+
+      <div class="workspace">
+        <main id="main-content" class="main-panel" tabindex="-1">
+          <div id="view-tree" class="view-section" role="tabpanel" aria-labelledby="tab-tree">
+            <div class="legend" aria-label="Lineage color legend">
+              <span class="legend-item"
+                ><i class="swatch covenant"></i> Covenant / Messianic line</span
+              >
+              <span class="legend-item"
+                ><i class="swatch cain"></i> Cain's separate line (Gen 4)</span
+              >
+              <span class="legend-item"><i class="swatch terah"></i> Noah / Terah collateral</span>
+              <span class="legend-item"
+                ><i class="swatch abraham-ext"></i> Ishmael, Keturah &amp; Esau</span
+              >
+              <span class="legend-item"><i class="swatch lxx"></i> LXX / Luke 3:36 witness</span>
+            </div>
+            <div
+              id="tree-viewport"
+              class="tree-viewport"
+              aria-label="Interactive genealogy diagram"
+            >
+              <div id="tree-canvas" class="tree-canvas"></div>
+            </div>
+          </div>
+
+          <div
+            id="view-timeline"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-timeline"
+            hidden
+          >
+            <div class="callout">
+              <strong>Narrative Arithmetic Notice:</strong> Horizontal bars visualize the
+              <em>textual figures</em> of Genesis 5 and 11 (AM = years from Adam in
+              NRSV-CE/Masoretic sequence). Per <em>Dei Verbum</em> 11–12 and the 1948 PBC letter,
+              these numbers are not required to be read as a modern scientific timetable.
+            </div>
+            <div id="timeline-container" class="timeline-container"></div>
+          </div>
+
+          <div
+            id="view-table"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-table"
+            hidden
+          >
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Gen</th>
+                    <th>Name</th>
+                    <th>Branch</th>
+                    <th>Father</th>
+                    <th>Age at Son</th>
+                    <th>Remaining</th>
+                    <th>Total</th>
+                    <th>Scripture</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            id="view-guide"
+            class="view-section"
+            role="tabpanel"
+            aria-labelledby="tab-guide"
+            hidden
+          >
+            <div class="guide-grid" id="guide-container"></div>
+            <div class="sources-box">
+              <h2>Primary Scripture Sources</h2>
+              <ul id="sources-list"></ul>
+            </div>
+          </div>
+        </main>
+
+        <aside id="inspector" class="inspector-panel" aria-label="Selected figure inspector">
+          <div id="inspector-content" class="inspector-body"></div>
+
+          <section class="compare-box" aria-label="Compare two figures">
+            <h2>Compare Two Figures</h2>
+            <div class="compare-controls">
+              <select id="compare-first" aria-label="First figure to compare"></select>
+              <span aria-hidden="true">vs.</span>
+              <select id="compare-second" aria-label="Second figure to compare"></select>
+            </div>
+            <div id="compare-result" class="compare-result"></div>
+          </section>
+        </aside>
+      </div>
+
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+import { STATE_FORMAT, STATE_VERSION, type GenealogyState } from './types.js'
+export { STATE_FORMAT, STATE_VERSION }
+export declare function resolveCopilotHome(): string
+export declare function getDataDir(canvasId: string): string
+export declare function deriveDomainKey(workingDirectory?: string): string
+export declare function createDefaultState(domainKey: string): GenealogyState
+export declare class GenealogyStore {
+  readonly canvasId: string
+  readonly dataDir: string
+  constructor(canvasId: string)
+  getFilePath(domainKey: string): string
+  load(domainKey: string): Promise<GenealogyState>
+  save(domainKey: string, state: GenealogyState): Promise<GenealogyState>
+}

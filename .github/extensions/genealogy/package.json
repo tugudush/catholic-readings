@@ -1,0 +1,21 @@
+{
+  "name": "holy-agent-genealogy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Catholic Scripture genealogy explorer (standalone HTTP server and Copilot canvas extension).",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js start",
+    "stop": "node dist/cli.js stop",
+    "status": "node dist/cli.js status"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
