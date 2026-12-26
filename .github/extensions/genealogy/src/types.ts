@@ -1,0 +1,154 @@
+export const CANVAS_ID = 'holy-agent-genealogy'
+export const STATE_FORMAT = 'holy-agent-genealogy-state'
+export const STATE_VERSION = 1
+
+export type Era = 'antediluvian' | 'post-flood' | 'patriarchal' | 'descendants'
+
+export type PersonBranch =
+  | 'covenant'
+  | 'cain'
+  | 'noah-collateral'
+  | 'terah-collateral'
+  | 'ishmael'
+  | 'keturah'
+  | 'esau'
+  | 'jacob'
+  | 'textual-lxx'
+
+export type ViewMode = 'tree' | 'timeline' | 'table' | 'guide'
+export type BranchFilter = 'all' | 'covenant' | 'seth' | 'cain' | 'shem' | 'terah' | 'abraham'
+export type Tradition = 'nrsv-ce' | 'vulgate' | 'luke-lxx'
+
+export const VALID_VIEWS: ReadonlySet<string> = new Set<ViewMode>([
+  'tree',
+  'timeline',
+  'table',
+  'guide',
+])
+export const VALID_BRANCHES: ReadonlySet<string> = new Set<BranchFilter>([
+  'all',
+  'covenant',
+  'seth',
+  'cain',
+  'shem',
+  'terah',
+  'abraham',
+])
+export const VALID_TRADITIONS: ReadonlySet<string> = new Set<Tradition>([
+  'nrsv-ce',
+  'vulgate',
+  'luke-lxx',
+])
+
+export interface DatasetMetadata {
+  title: string
+  sources: string[]
+  doctrinalNote: string
+}
+
+export interface Person {
+  id: string
+  name: string
+  vulgateName: string
+  era: Era
+  branch: PersonBranch
+  generation: number
+  fatherId: string | null
+  motherName: string | null
+  spouseNames: string[]
+  isCovenantLine: boolean
+  isCollateral: boolean
+  scripturalRef: string
+  nrsvAgeAtSon: number | null
+  nrsvRemaining: number | null
+  nrsvTotal: number | null
+  vulgateAgeAtSon: number | null
+  vulgateRemaining: number | null
+  vulgateTotal: number | null
+  amBirth: number | null
+  amDeath: number | null
+  summary: string
+  note: string
+  lxxNote?: string
+  childrenSummary?: string[]
+  tags?: string[]
+}
+
+export interface ReadingGuideEntry {
+  title: string
+  authority: string
+  body: string
+}
+
+export interface StudyNote {
+  id: string
+  personId: string
+  text: string
+  createdAt: string
+}
+
+export interface GenealogyState {
+  format: typeof STATE_FORMAT
+  version: typeof STATE_VERSION
+  domainKey: string
+  updatedAt: string
+  viewMode: ViewMode
+  branch: BranchFilter
+  tradition: Tradition
+  search: string
+  showCollateral: boolean
+  selectedPersonId: string | null
+  comparePair: [string, string]
+  notes: StudyNote[]
+}
+
+export interface FilterOptions {
+  branch?: BranchFilter
+  search?: string
+  showCollateral?: boolean
+  tradition?: Tradition
+}
+
+export interface ComparisonPersonSummary {
+  id: string
+  name: string
+  vulgateName: string
+  generation: number
+  branch: PersonBranch
+  nrsvTotal: number | null
+  vulgateTotal: number | null
+  scripturalRef: string
+}
+
+export interface ComparisonSuccess {
+  first: ComparisonPersonSummary
+  second: ComparisonPersonSummary
+  generationDifference: number
+  lifespanDifferenceNrsv: number | null
+  commonAncestor: { id: string; name: string; generation: number } | null
+  stepsFromCommonAncestor: { first: number; second: number } | null
+  overlapYearsNrsv: number | null
+}
+
+export interface ComparisonError {
+  error: string
+}
+
+export type ComparisonResult = ComparisonSuccess | ComparisonError
+
+export interface ApiPayload {
+  state: GenealogyState
+  metadata: DatasetMetadata
+  branchLabels: Record<BranchFilter, string>
+  readingGuide: ReadingGuideEntry[]
+  people: Person[]
+  filteredIds: string[]
+  selectedPerson: Person | null
+  comparison: ComparisonSuccess | null
+  counts: {
+    total: number
+    visible: number
+    covenant: number
+    notes: number
+  }
+}

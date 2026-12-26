@@ -5,7 +5,8 @@
   "description": "Catholic content and source database — documentation repository",
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "genealogy": "npm --prefix .github/extensions/genealogy start"
   },
   "devDependencies": {
     "prettier": "^3.6.2"
