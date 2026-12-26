@@ -74,6 +74,13 @@ function displayName(person, tradition) {
   return person.name
 }
 
+const CERTAINTY_LABELS = {
+  explicit: 'Explicit in text',
+  regional: 'Regional',
+  'symbolic-textual': 'Textual geography',
+  unspecified: 'Unstated',
+}
+
 function formatLifespan(person, tradition) {
   const total = tradition === 'vulgate' ? person.vulgateTotal : person.nrsvTotal
   if (total === null || total === undefined) return '—'
@@ -233,6 +240,13 @@ function renderTree(payload) {
                   textContent: displayName(p, state.tradition),
                 }),
                 el('span', { className: 'node-meta', textContent: metaParts.join(' · ') }),
+                p.primaryLocation && !p.primaryLocation.startsWith('Not stated')
+                  ? el('span', {
+                      className: 'node-location',
+                      textContent: p.primaryLocation,
+                      title: p.primaryLocation,
+                    })
+                  : null,
                 notes > 0
                   ? el('span', {
                       className: 'node-note-pill',
@@ -353,6 +367,7 @@ function renderTable(payload) {
           el('td', { textContent: rem ?? '—' }),
           el('td', { textContent: total ?? '—' }),
           el('td', { textContent: p.scripturalRef }),
+          el('td', { className: 'table-location', textContent: p.primaryLocation || '—' }),
           el('td', { textContent: noteCounts.get(p.id) ? `${noteCounts.get(p.id)}` : '—' }),
         ],
       ),
@@ -429,6 +444,8 @@ function renderInspector(payload) {
     }),
     el('dt', { textContent: 'Scripture' }),
     el('dd', { textContent: selectedPerson.scripturalRef }),
+    el('dt', { textContent: 'Locations' }),
+    el('dd', { textContent: selectedPerson.primaryLocation || 'Not stated in Genesis' }),
     el('dt', { textContent: 'Father' }),
     el('dd', {}, [
       father
@@ -501,6 +518,38 @@ function renderInspector(payload) {
         className: 'inspector-note-box lxx',
         textContent: `Septuagint / Luke Note: ${selectedPerson.lxxNote}`,
       }),
+    )
+  }
+
+  const locationHistory = selectedPerson.locationHistory || []
+  if (locationHistory.length > 0) {
+    container.appendChild(
+      el('section', { className: 'location-section', 'aria-label': 'Location history' }, [
+        el('h3', {
+          textContent: `Location History (${locationHistory.length})`,
+        }),
+        el(
+          'ol',
+          { className: 'location-history' },
+          locationHistory.map((loc) =>
+            el('li', { className: `location-stop certainty-${loc.certainty}` }, [
+              el('div', { className: 'location-stop-head' }, [
+                el('span', { className: 'location-role', textContent: loc.role }),
+                el('span', {
+                  className: `location-badge certainty-${loc.certainty}`,
+                  textContent: CERTAINTY_LABELS[loc.certainty] || loc.certainty,
+                }),
+              ]),
+              el('div', { className: 'location-place', textContent: loc.place }),
+              loc.modernContext
+                ? el('div', { className: 'location-modern', textContent: loc.modernContext })
+                : null,
+              el('div', { className: 'location-ref', textContent: loc.scripturalRef }),
+              loc.note ? el('div', { className: 'location-note', textContent: loc.note }) : null,
+            ]),
+          ),
+        ),
+      ]),
     )
   }
 
