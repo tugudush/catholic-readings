@@ -6,7 +6,7 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "genealogy": "npm --prefix .github/extensions/genealogy start"
+    "genealogy": "npm --prefix genealogy start"
   },
   "devDependencies": {
     "prettier": "^3.6.2"

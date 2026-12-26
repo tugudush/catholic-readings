@@ -12,7 +12,7 @@ const execFileAsync = promisify(execFile)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DEFAULT_PORT = 9724
 const HOST = '127.0.0.1'
-const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..')
+const REPO_ROOT = path.resolve(__dirname, '..', '..')
 
 interface ServerPidRecord {
   pid: number
