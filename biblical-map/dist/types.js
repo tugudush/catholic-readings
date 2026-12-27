@@ -20,6 +20,10 @@ export const VALID_REGIONS = new Set([
   'syria-anatolia',
   'greece-aegean',
   'italy-med',
+  'iberia-west',
+  'black-sea-caucasus',
+  'ethiopia-east-africa',
+  'india-south-asia',
 ])
 export const VALID_CERTAINTIES = new Set([
   'all',
@@ -30,4 +34,12 @@ export const VALID_CERTAINTIES = new Set([
   'symbolic-textual',
 ])
 export const VALID_TRADITIONS = new Set(['nrsv-ce', 'vulgate'])
-export const VALID_PRESETS = new Set(['all', 'holy-land', 'patriarchs', 'exodus', 'exile', 'paul'])
+export const VALID_PRESETS = new Set([
+  'all',
+  'holy-land',
+  'patriarchs',
+  'exodus',
+  'exile',
+  'paul',
+  'apostles',
+])

@@ -7,7 +7,8 @@ export const DATASET_METADATA = {
   sources: [
     'NRSV-CE & Latin Vulgate / Douay-Rheims place-name witnesses (73-book Catholic canon)',
     'Old Testament historical & deuterocanonical books (Genesis, Exodus, Joshua, Kings, Tobit, Esther, 2 Maccabees)',
-    'New Testament Gospels, Acts of the Apostles, Pauline Epistles, and Book of Revelation',
+    'New Testament Gospels, Acts of the Apostles, Pauline Epistles, Catholic Epistles, and Book of Revelation',
+    'Early Christian apostolic catalogs & Church historians (Eusebius of Caesarea, Hippolytus of Rome, Isidore of Seville, Roman Martyrology) clearly distinguished from Scripture',
     'Standard biblical archaeological & UNESCO identifications (distinguishing verified tells from traditional or debated localizations)',
     'Catechism of the Catholic Church (CCC 390, 551–553, 882, 1336) & Dei Verbum 11–12',
   ],
@@ -32,6 +33,10 @@ export const REGION_LABELS = {
   'syria-anatolia': 'Syria & Asia Minor (Türkiye)',
   'greece-aegean': 'Greece, Cyprus & Aegean',
   'italy-med': 'Italy & Central Med.',
+  'iberia-west': 'Hispania (Spain)',
+  'black-sea-caucasus': 'Black Sea, Scythia & Armenia',
+  'ethiopia-east-africa': 'Ethiopia & East Africa',
+  'india-south-asia': 'India & South Asia',
 }
 export const CERTAINTY_LABELS = {
   all: 'All certainty levels',
@@ -42,7 +47,8 @@ export const CERTAINTY_LABELS = {
   'symbolic-textual': 'Textual geography',
 }
 export const PRESET_LABELS = {
-  all: 'Full Biblical World',
+  all: 'Core Biblical World',
+  apostles: 'Apostolic World (Spain–India)',
   'holy-land': 'Holy Land Zoom',
   patriarchs: 'Patriarchs & Ur–Canaan',
   exodus: 'Exodus & Sinai',
@@ -50,7 +56,8 @@ export const PRESET_LABELS = {
   paul: 'St. Paul’s Mediterranean',
 }
 export const PRESET_BOUNDS = {
-  all: GEOGRAPHY.bounds,
+  all: { minLon: 10.5, maxLon: 51.0, minLat: 26.8, maxLat: 44.2 },
+  apostles: GEOGRAPHY.bounds,
   'holy-land': { minLon: 33.9, maxLon: 36.6, minLat: 30.8, maxLat: 33.8 },
   patriarchs: { minLon: 33.2, maxLon: 47.6, minLat: 29.8, maxLat: 40.6 },
   exodus: { minLon: 30.8, maxLon: 36.6, minLat: 27.6, maxLat: 32.8 },
@@ -58,6 +65,11 @@ export const PRESET_BOUNDS = {
   paul: { minLon: 11.5, maxLon: 37.5, minLat: 31.0, maxLat: 42.6 },
 }
 export const GUIDE_ENTRIES = [
+  {
+    title: 'Apostolic Journeys: Scripture vs. Tradition',
+    authority: 'Sacred Scripture, Eusebius & Early Catalogs',
+    body: 'This atlas maps all Twelve Apostles plus St. Paul (13 routes total) and labels each route’s evidentiary basis. Only St. Paul has an extensive missionary itinerary in Acts; Scripture records St. Peter in Judea, Samaria, Joppa, Caesarea, and Antioch, St. John in Samaria (and tradition at Ephesus), and St. James the Greater’s martyrdom in Jerusalem (Acts 12:2). Missions to Spain (James), Scythia/Patras (Andrew), Hierapolis (Philip), Armenia/Persia (Bartholomew, Jude, Simon), Parthia/India (Thomas), Ethiopia (Matthew), Colchis (Matthias), and Ostracine (James the Less) derive from early Church writers and varying regional traditions rather than Acts.',
+  },
   {
     title: 'How to Read Archaeological Certainty',
     authority: 'Historical Method & Dei Verbum 12',

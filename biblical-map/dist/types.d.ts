@@ -12,15 +12,22 @@ export type RegionId =
   | 'syria-anatolia'
   | 'greece-aegean'
   | 'italy-med'
+  | 'iberia-west'
+  | 'black-sea-caucasus'
+  | 'ethiopia-east-africa'
+  | 'india-south-asia'
 export type PlaceCategory = 'city' | 'sanctuary' | 'mountain' | 'water' | 'region'
 export type IdentificationCertainty =
   'verified' | 'probable' | 'traditional' | 'debated' | 'symbolic-textual'
+export type RouteGroup = 'biblical' | 'apostolic'
+export type RouteBasis = 'scripture' | 'scripture-and-tradition' | 'tradition'
 export type ViewMode = 'map' | 'table' | 'routes' | 'guide'
 export type EraFilter = 'all' | Era
 export type RegionFilter = 'all' | RegionId
 export type CertaintyFilter = 'all' | IdentificationCertainty
 export type Tradition = 'nrsv-ce' | 'vulgate'
-export type MapPreset = 'all' | 'holy-land' | 'patriarchs' | 'exodus' | 'exile' | 'paul'
+export type MapPreset =
+  'all' | 'holy-land' | 'patriarchs' | 'exodus' | 'exile' | 'paul' | 'apostles'
 export declare const VALID_VIEWS: ReadonlySet<string>
 export declare const VALID_ERAS: ReadonlySet<string>
 export declare const VALID_REGIONS: ReadonlySet<string>
@@ -75,6 +82,9 @@ export interface BiblicalPlace {
 export interface JourneyRoute {
   id: string
   name: string
+  shortName?: string
+  group: RouteGroup
+  basis: RouteBasis
   period: string
   color: string
   description: string

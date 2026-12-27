@@ -303,6 +303,10 @@ textarea {
   flex-direction: column;
 }
 
+.view-section[hidden] {
+  display: none;
+}
+
 .map-section {
   display: flex;
   flex-direction: column;
@@ -645,9 +649,8 @@ textarea {
 
 .route-strip {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.32rem;
+  flex-direction: column;
+  gap: 0.28rem;
   font-family:
     system-ui,
     -apple-system,
@@ -655,22 +658,29 @@ textarea {
     sans-serif;
 }
 
+.route-strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.24rem;
+}
+
 .route-strip-label {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-muted);
-  margin-right: 0.25rem;
+  margin-right: 0.08rem;
 }
 
 .route-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.22rem;
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 999px;
-  padding: 0.2rem 0.58rem;
-  font-size: 0.72rem;
+  padding: 0.12rem 0.36rem;
+  font-size: 0.66rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -678,6 +688,10 @@ textarea {
 .route-pill.active {
   border-color: var(--accent);
   background: var(--accent-bg);
+}
+
+.route-pill-subtle {
+  color: var(--text-muted);
 }
 
 .route-dot {
@@ -706,6 +720,114 @@ textarea {
 }
 .route-color-paul-journeys {
   background: #2e6f4e;
+}
+.route-color-apostle-peter {
+  background: #b8860b;
+}
+.route-color-apostle-andrew {
+  background: #1b5e7a;
+}
+.route-color-apostle-james-greater {
+  background: #8f3f2c;
+}
+.route-color-apostle-john {
+  background: #2c5e92;
+}
+.route-color-apostle-philip {
+  background: #7a5230;
+}
+.route-color-apostle-bartholomew {
+  background: #8e5a20;
+}
+.route-color-apostle-thomas {
+  background: #a34a28;
+}
+.route-color-apostle-matthew {
+  background: #4e6f3a;
+}
+.route-color-apostle-james-less {
+  background: #6e5c3e;
+}
+.route-color-apostle-jude {
+  background: #6c3f6e;
+}
+.route-color-apostle-simon {
+  background: #4b5c7a;
+}
+.route-color-apostle-matthias {
+  background: #3f7669;
+}
+
+.routes-section-heading {
+  margin: 0.95rem 0 0.5rem;
+  font-size: 1.02rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25rem;
+}
+
+.routes-section-heading:first-child {
+  margin-top: 0;
+}
+
+.routes-section-sub {
+  margin: 0 0 0.65rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.route-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.38rem;
+}
+
+.badge.basis-scripture {
+  color: var(--verified);
+  background: var(--verified-bg);
+}
+.badge.basis-scripture-and-tradition {
+  color: var(--probable);
+  background: var(--probable-bg);
+}
+.badge.basis-tradition {
+  color: var(--traditional);
+  background: var(--traditional-bg);
+}
+
+.waypoint-step-circle {
+  fill: var(--surface);
+  stroke-width: 1.6px;
+}
+
+.waypoint-step-text {
+  fill: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.route-path-halo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .muted-sub {

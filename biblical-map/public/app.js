@@ -5,6 +5,8 @@ const BASE_LON_SCALE = 36 // SVG units per degree of longitude (adjusted by COS_
 let currentPayload = null
 let toastTimer = null
 let activePresetKey = null
+let lastFittedRouteId = null
+let routeDisplayScope = 'all' // 'all' | 'biblical' | 'apostolic'
 
 // Current SVG viewBox state in projected coordinates
 let viewBox = { x: 0, y: 0, w: 1200, h: 640 }
@@ -157,6 +159,47 @@ const CATEGORY_LABELS = {
   region: 'Region',
 }
 
+const BASIS_LABELS = {
+  scripture: 'Sacred Scripture',
+  'scripture-and-tradition': 'Scripture & Tradition',
+  tradition: 'Early Church Tradition',
+}
+
+function routeBounds(route, places) {
+  const placeById = new Map(places.map((p) => [p.id, p]))
+  const coords = route.placeIds.map((id) => placeById.get(id)?.coords).filter(Boolean)
+  if (!coords.length) return null
+  let minLon = Infinity
+  let maxLon = -Infinity
+  let minLat = Infinity
+  let maxLat = -Infinity
+  for (const [lon, lat] of coords) {
+    if (lon < minLon) minLon = lon
+    if (lon > maxLon) maxLon = lon
+    if (lat < minLat) minLat = lat
+    if (lat > maxLat) maxLat = lat
+  }
+  const lonSpan = Math.max(4.5, maxLon - minLon)
+  const latSpan = Math.max(3.2, maxLat - minLat)
+  const cx = (minLon + maxLon) / 2
+  const cy = (minLat + maxLat) / 2
+  const padLon = Math.max(2.0, lonSpan * 0.18)
+  const padLat = Math.max(1.5, latSpan * 0.22)
+  return {
+    minLon: cx - lonSpan / 2 - padLon,
+    maxLon: cx + lonSpan / 2 + padLon,
+    minLat: cy - latSpan / 2 - padLat,
+    maxLat: cy + latSpan / 2 + padLat,
+  }
+}
+
+function fitViewToRoute(route, places) {
+  const bounds = routeBounds(route, places)
+  if (!bounds) return
+  viewBox = boundsToViewBox(bounds)
+  lastFittedRouteId = route.id
+}
+
 function populateSelectIfEmpty(selectEl, labels) {
   if (selectEl.options.length > 0) return
   for (const [key, label] of Object.entries(labels)) {
@@ -195,7 +238,11 @@ function updateControls(payload) {
           className: 'preset-btn',
           dataset: { preset: key },
           textContent: label,
-          onClick: () => updateView({ preset: key }),
+          onClick: () => {
+            lastFittedRouteId = null
+            activePresetKey = null
+            updateView({ preset: key })
+          },
         }),
       )
     }
@@ -411,21 +458,53 @@ function renderMap(payload) {
 
   // 6. Journey routes
   const placeById = new Map(places.map((p) => [p.id, p]))
+  const focusedRoute = state.activeRouteId
+    ? routes.find((r) => r.id === state.activeRouteId) || null
+    : null
   if (state.showRoutes) {
     const routeLayer = svgEl('g', { className: 'layer-routes' })
     for (const route of routes) {
       const isFocused = state.activeRouteId === route.id
       if (state.activeRouteId && !isFocused) continue
+      if (!state.activeRouteId) {
+        if (routeDisplayScope === 'biblical' && route.group !== 'biblical') continue
+        if (routeDisplayScope === 'apostolic' && route.group !== 'apostolic') continue
+      }
       const coords = route.placeIds.map((id) => placeById.get(id)?.coords).filter(Boolean)
       if (coords.length < 2) continue
+      const d = coordsToPath(coords, false)
+      const dash = isFocused
+        ? route.basis === 'scripture'
+          ? null
+          : route.basis === 'scripture-and-tradition'
+            ? '10 4'
+            : '6 5'
+        : route.basis === 'tradition'
+          ? '2.5 5'
+          : '4 5'
+      const unfocusedOpacity =
+        routeDisplayScope === 'apostolic'
+          ? 0.52
+          : route.group === 'biblical' || route.id === 'paul-journeys'
+            ? 0.56
+            : 0.28
+      if (isFocused) {
+        routeLayer.appendChild(
+          svgEl('path', {
+            d,
+            className: 'route-path-halo',
+            'stroke-width': 5.2,
+          }),
+        )
+      }
       routeLayer.appendChild(
         svgEl('path', {
-          d: coordsToPath(coords, false),
+          d,
           className: 'route-path',
           stroke: route.color,
-          'stroke-width': isFocused ? 3.0 : 1.75,
-          'stroke-dasharray': isFocused ? '7 5' : '4 5',
-          opacity: isFocused ? 0.95 : 0.6,
+          'stroke-width': isFocused ? 3.0 : route.basis === 'tradition' ? 1.35 : 1.75,
+          'stroke-dasharray': dash,
+          opacity: isFocused ? 0.96 : unfocusedOpacity,
         }),
       )
     }
@@ -478,6 +557,20 @@ function renderMap(payload) {
           'bethlehem',
           'capernaum',
           'damascus',
+          'santiago-compostela',
+          'zaragoza',
+          'patras',
+          'byzantium',
+          'scythia-cherson',
+          'hierapolis',
+          'edessa',
+          'artaxata-armenia',
+          'st-thaddeus-armenia',
+          'colchis-georgia',
+          'aksum-ethiopia',
+          'kodungallur-india',
+          'mylapore-india',
+          'susa',
         ].includes(p.id)
       )
         return 40
@@ -648,6 +741,45 @@ function renderMap(payload) {
   svg.appendChild(pinLayer)
   svg.appendChild(labelLayer)
 
+  // 8b. Numbered waypoint sequence badges when a single route is focused
+  if (focusedRoute && state.showRoutes) {
+    const stepLayer = svgEl('g', { className: 'layer-route-steps', 'pointer-events': 'none' })
+    const visitOrder = new Map()
+    focusedRoute.placeIds.forEach((id, idx) => {
+      const list = visitOrder.get(id) || []
+      list.push(idx + 1)
+      visitOrder.set(id, list)
+    })
+    for (const [pid, steps] of visitOrder.entries()) {
+      const p = placeById.get(pid)
+      if (!p) continue
+      const [cx, cy] = project(p.coords[0], p.coords[1])
+      const text = steps.length === 1 ? String(steps[0]) : steps.join('/')
+      const sx = cx
+      const sy = cy - px(12.5)
+      const sr = text.length > 2 ? px(8.2) : px(6.8)
+      stepLayer.appendChild(
+        svgEl('circle', {
+          cx: sx,
+          cy: sy,
+          r: sr,
+          className: 'waypoint-step-circle',
+          stroke: focusedRoute.color,
+        }),
+      )
+      stepLayer.appendChild(
+        svgEl('text', {
+          x: sx,
+          y: sy + px(0.3),
+          className: 'waypoint-step-text',
+          'font-size': px(text.length > 2 ? 6.6 : 7.6).toFixed(2),
+          textContent: text,
+        }),
+      )
+    }
+    svg.appendChild(stepLayer)
+  }
+
   // 9. Simple compass rose in top-left corner (in SVG viewBox space)
   const crX = viewBox.x + px(30)
   const crY = viewBox.y + px(32)
@@ -683,31 +815,77 @@ function renderMap(payload) {
 
   applyViewBoxToSvg()
 
-  // Route strip beneath canvas
+  // Route strip beneath canvas (grouped into Biblical & Apostles rows)
+  const biblicalRoutes = routes.filter((r) => r.group === 'biblical')
+  const apostolicRoutes = routes.filter((r) => r.group === 'apostolic')
+  const makeRoutePill = (route) =>
+    el(
+      'button',
+      {
+        type: 'button',
+        className: `route-pill${state.activeRouteId === route.id ? ' active' : ''}`,
+        title: `${route.name} (${BASIS_LABELS[route.basis] || route.basis})`,
+        onClick: () => {
+          const turningOff = state.activeRouteId === route.id
+          if (!turningOff) {
+            fitViewToRoute(route, places)
+            updateView({ activeRouteId: route.id, showRoutes: true })
+          } else {
+            lastFittedRouteId = null
+            updateView({ activeRouteId: null })
+          }
+        },
+      },
+      [
+        el('span', { className: `route-dot route-color-${route.id}` }),
+        route.shortName || route.name,
+      ],
+    )
+
   const strip = qs('route-strip')
   strip.replaceChildren(
-    el('span', { className: 'route-strip-label', textContent: 'Highlight Journey:' }),
-    el('button', {
-      type: 'button',
-      className: `route-pill${state.activeRouteId === null ? ' active' : ''}`,
-      textContent: 'All routes',
-      onClick: () => updateView({ activeRouteId: null }),
-    }),
-    ...routes.map((route) =>
-      el(
-        'button',
-        {
-          type: 'button',
-          className: `route-pill${state.activeRouteId === route.id ? ' active' : ''}`,
-          onClick: () =>
-            updateView({
-              activeRouteId: state.activeRouteId === route.id ? null : route.id,
-              showRoutes: true,
-            }),
+    el('div', { className: 'route-strip-row' }, [
+      el('span', { className: 'route-strip-label', textContent: 'Biblical:' }),
+      el('button', {
+        type: 'button',
+        className: `route-pill${state.activeRouteId === null && routeDisplayScope === 'all' ? ' active' : ''}`,
+        textContent: 'All (17)',
+        onClick: () => {
+          routeDisplayScope = 'all'
+          lastFittedRouteId = null
+          updateView({ activeRouteId: null, showRoutes: true })
         },
-        [el('span', { className: `route-dot route-color-${route.id}` }), route.name],
-      ),
-    ),
+      }),
+      el('button', {
+        type: 'button',
+        className: `route-pill${state.activeRouteId === null && routeDisplayScope === 'biblical' ? ' active' : ''}`,
+        textContent: 'Core (4)',
+        onClick: () => {
+          routeDisplayScope = 'biblical'
+          lastFittedRouteId = null
+          updateView({ activeRouteId: null, showRoutes: true })
+        },
+      }),
+      ...biblicalRoutes.map(makeRoutePill),
+    ]),
+    el('div', { className: 'route-strip-row' }, [
+      el('span', {
+        className: 'route-strip-label',
+        textContent: `Apostles (${apostolicRoutes.length}):`,
+      }),
+      el('button', {
+        type: 'button',
+        className: `route-pill route-pill-subtle${state.activeRouteId === null && routeDisplayScope === 'apostolic' ? ' active' : ''}`,
+        textContent: 'All Apostles',
+        onClick: () => {
+          routeDisplayScope = 'apostolic'
+          lastFittedRouteId = null
+          activePresetKey = null
+          updateView({ activeRouteId: null, showRoutes: true, preset: 'apostles' })
+        },
+      }),
+      ...apostolicRoutes.map(makeRoutePill),
+    ]),
   )
 }
 
@@ -771,7 +949,7 @@ function renderRoutesView(payload) {
   const container = qs('routes-container')
   container.replaceChildren()
 
-  for (const route of routes) {
+  const buildRouteCard = (route) => {
     const chain = []
     route.placeIds.forEach((id, idx) => {
       const p = placeById.get(id)
@@ -783,72 +961,84 @@ function renderRoutesView(payload) {
           className: 'waypoint-btn',
           textContent: `${displayName(p, state.tradition)} (${shortModernLabel(p.modernName)})`,
           onClick: () => {
-            const preset =
-              route.id === 'abraham-migration'
-                ? 'patriarchs'
-                : route.id === 'exodus-route'
-                  ? 'exodus'
-                  : route.id === 'exile-return'
-                    ? 'exile'
-                    : route.id === 'jesus-ministry'
-                      ? 'holy-land'
-                      : 'paul'
+            fitViewToRoute(route, places)
             updateView({
               viewMode: 'map',
               activeRouteId: route.id,
               showRoutes: true,
               selectedPlaceId: p.id,
-              preset,
             })
           },
         }),
       )
     })
 
-    container.appendChild(
-      el('article', { className: 'route-card' }, [
-        el('h2', {}, [
-          el('span', {
-            className: `route-dot route-dot-lg route-color-${route.id}`,
-          }),
-          route.name,
-        ]),
-        el('p', {
-          className: 'route-period',
-          textContent: `${route.period} · ${route.scripturalRef}`,
+    return el('article', { className: 'route-card' }, [
+      el('div', { className: 'route-card-badges' }, [
+        el('span', {
+          className: `badge basis-${route.basis}`,
+          textContent: BASIS_LABELS[route.basis] || route.basis,
         }),
-        el('p', { textContent: route.description }),
-        el('div', { className: 'waypoint-chain' }, chain),
-        el('p', { className: 'route-note-text', textContent: route.note }),
-        el('div', { className: 'route-actions' }, [
-          el('button', {
-            type: 'button',
-            className: 'btn-primary',
-            textContent: 'Show on Map Canvas',
-            onClick: () => {
-              const preset =
-                route.id === 'abraham-migration'
-                  ? 'patriarchs'
-                  : route.id === 'exodus-route'
-                    ? 'exodus'
-                    : route.id === 'exile-return'
-                      ? 'exile'
-                      : route.id === 'jesus-ministry'
-                        ? 'holy-land'
-                        : 'paul'
-              updateView({
-                viewMode: 'map',
-                activeRouteId: route.id,
-                showRoutes: true,
-                preset,
-                selectedPlaceId: route.placeIds[0],
-              })
-            },
-          }),
-        ]),
       ]),
-    )
+      el('h2', {}, [
+        el('span', {
+          className: `route-dot route-dot-lg route-color-${route.id}`,
+        }),
+        route.name,
+      ]),
+      el('p', {
+        className: 'route-period',
+        textContent: `${route.period} · ${route.scripturalRef}`,
+      }),
+      el('p', { textContent: route.description }),
+      el('div', { className: 'waypoint-chain' }, chain),
+      el('p', { className: 'route-note-text', textContent: route.note }),
+      el('div', { className: 'route-actions' }, [
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Show on Map Canvas',
+          onClick: () => {
+            fitViewToRoute(route, places)
+            updateView({
+              viewMode: 'map',
+              activeRouteId: route.id,
+              showRoutes: true,
+              selectedPlaceId: route.placeIds[0],
+            })
+          },
+        }),
+      ]),
+    ])
   }
+
+  const biblicalRoutes = routes.filter((r) => r.group === 'biblical')
+  const apostolicRoutes = routes.filter((r) => r.group === 'apostolic')
+
+  container.appendChild(
+    el('h2', {
+      className: 'routes-section-heading',
+      textContent: `Core Biblical & Gospel Journeys (${biblicalRoutes.length})`,
+    }),
+  )
+  container.appendChild(el('div', { className: 'routes-grid' }, biblicalRoutes.map(buildRouteCard)))
+
+  container.appendChild(
+    el('h2', {
+      className: 'routes-section-heading',
+      textContent: `Journeys of All the Apostles — The Twelve & St. Paul (${apostolicRoutes.length})`,
+    }),
+  )
+  container.appendChild(
+    el('p', {
+      className: 'routes-section-sub',
+      textContent:
+        'Color-coded badges distinguish Sacred Scripture (Acts & Epistles) from early Church tradition (Eusebius, Hippolytus, Isidore, Roman Martyrology). Traditional destinations vary across ancient witnesses and are noted on each card.',
+    }),
+  )
+  container.appendChild(
+    el('div', { className: 'routes-grid' }, apostolicRoutes.map(buildRouteCard)),
+  )
 }
 
 function renderGuide(payload) {
@@ -968,8 +1158,13 @@ function renderInspector(payload) {
             el('button', {
               type: 'button',
               className: 'route-pill',
-              textContent: r.name,
-              onClick: () => updateView({ viewMode: 'map', activeRouteId: r.id, showRoutes: true }),
+              textContent: r.shortName
+                ? `${r.shortName} (${r.group === 'apostolic' ? 'Apostle' : 'Biblical'})`
+                : r.name,
+              onClick: () => {
+                fitViewToRoute(r, payload.places)
+                updateView({ viewMode: 'map', activeRouteId: r.id, showRoutes: true })
+              },
             }),
           ),
         ),
@@ -1109,10 +1304,22 @@ function centerOnPlace(place) {
 function render(payload) {
   const presetChanged = activePresetKey !== payload.state.preset
   currentPayload = payload
-  if (presetChanged) {
+  if (
+    presetChanged &&
+    !(payload.state.activeRouteId && lastFittedRouteId === payload.state.activeRouteId)
+  ) {
     activePresetKey = payload.state.preset
     const bounds = payload.presetBounds[payload.state.preset] || payload.geography.bounds
     viewBox = boundsToViewBox(bounds)
+  } else if (presetChanged) {
+    activePresetKey = payload.state.preset
+  } else if (
+    payload.state.activeRouteId &&
+    lastFittedRouteId !== payload.state.activeRouteId &&
+    !dragState
+  ) {
+    const activeRoute = payload.routes.find((r) => r.id === payload.state.activeRouteId)
+    if (activeRoute) fitViewToRoute(activeRoute, payload.places)
   }
   updateControls(payload)
   renderInspector(payload)
@@ -1276,6 +1483,8 @@ function wireEvents() {
   qs('reset-btn').addEventListener('click', async () => {
     const next = await api('/api/reset', { method: 'POST', body: JSON.stringify({}) })
     activePresetKey = null
+    lastFittedRouteId = null
+    routeDisplayScope = 'all'
     render(next)
     showToast('Filters reset (notes kept).')
   })

@@ -40,11 +40,11 @@ While running in the foreground, you can stop the server either with `Ctrl+C` in
 
 ## Features
 
-- **Interactive Offline Map Canvas**: Pan (drag), zoom (scroll wheel or `+`/`−`/`⌖` buttons), region presets (Full Biblical World, Holy Land Zoom, Patriarchs & Ur–Canaan, Exodus & Sinai, Assyrian & Babylonian Exile, St. Paul’s Mediterranean), compass rose, and live scale bar (km & miles).
+- **Interactive Offline Map Canvas**: Pan (drag), zoom (scroll wheel or `+`/`−`/`⌖` buttons), region presets (Core Biblical World, Apostolic World Spain–India, Holy Land Zoom, Patriarchs & Ur–Canaan, Exodus & Sinai, Assyrian & Babylonian Exile, St. Paul’s Mediterranean), compass rose, and live scale bar (km & miles).
 - **Modern Names & Identification Notes**: Optional modern-name sublabels on the map canvas plus a dedicated inspector card showing the modern city/tell, country/territory, archaeological note, competing identifications, and WGS84 coordinates.
 - **Certainty Grading**: Every pin is classified as **Verified**, **Probable**, **Traditional**, **Debated**, or **Textual geography**, with matching pin styling and dashed rings for debated or symbolic locations.
 - **NRSV-CE & Latin Vulgate Names**: Toggle between NRSV-CE and Vulgate / Douay-Rheims forms, with original Hebrew/Aramaic/Greek names in the inspector and table.
-- **Journey Route Overlays**: Toggle and highlight five biblical journeys — Abraham’s Migration, the Exodus & Wilderness, the Assyrian & Babylonian Exile Axis, the Ministry of Jesus Christ, and the Missionary Arc of St. Paul.
+- **Journey Route Overlays (17 Routes)**: Toggle, filter, and auto-fit four core biblical journeys (Abraham’s Migration, the Exodus & Wilderness, the Assyrian & Babylonian Exile Axis, and the Ministry of Jesus Christ) plus **all Thirteen Apostolic journeys** (St. Paul and all Twelve Apostles: Peter, Andrew, James the Greater, John, Philip, Bartholomew, Thomas, Matthew, James the Less, Jude Thaddeus, Simon the Zealot, and Matthias). Every route clearly distinguishes **Sacred Scripture** from **Scripture & Tradition** and **Early Church Tradition** (Eusebius, Hippolytus, Isidore, Roman Martyrology), with numbered waypoint badges when a route is focused.
 - **Distance & Modern Comparison**: Straight-line distance (km & miles), compass bearing, and side-by-side modern names between any two biblical places, visualized with a dashed connector line on the map.
 - **Persistent Study Notes**: Add and delete personal study notes attached to any biblical place.
 

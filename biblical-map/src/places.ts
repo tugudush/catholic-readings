@@ -125,7 +125,7 @@ export const PLACES: BiblicalPlace[] = [
     theologicalNote:
       'In the New Testament, "Babylon" also serves as a symbolic name for pagan Rome (1 Pet 5:13; Rev 17–18), reflecting the city’s typological role as an emblem of imperial pride opposing God.',
     connectedFigures: ['Daniel', 'Ezekiel', 'Jeremiah (exile context)', 'Nebuchadnezzar II'],
-    routeIds: ['exile-return'],
+    routeIds: ['exile-return', 'apostle-thomas', 'apostle-simon'],
     tags: ['Exile', 'Tower of Babel', 'UNESCO'],
   },
   {
@@ -170,8 +170,15 @@ export const PLACES: BiblicalPlace[] = [
       'Winter royal residence of the Persian Achaemenid kings; setting of Esther and Nehemiah’s commission.',
     theologicalNote:
       'In Catholic Scripture, the Book of Esther preserves additional deuterocanonical chapters emphasizing divine providence and prayer during the Persian period.',
-    connectedFigures: ['Esther', 'Mordecai', 'Nehemiah', 'Daniel'],
-    routeIds: ['exile-return'],
+    connectedFigures: [
+      'Esther',
+      'Mordecai',
+      'Nehemiah',
+      'Daniel',
+      'St. Jude Thaddeus',
+      'St. Simon the Zealot',
+    ],
+    routeIds: ['exile-return', 'apostle-jude', 'apostle-simon'],
     tags: ['Persia', 'Esther', 'UNESCO'],
   },
   {
@@ -193,8 +200,14 @@ export const PLACES: BiblicalPlace[] = [
       'Ancient Median capital where Cyrus’s decree rebuilding the Temple was found, and home of Raguel and Sarah in Tobit.',
     theologicalNote:
       'Appears across both protocanonical (Ezra) and deuterocanonical (Tobit, Judith, 2 Maccabees) books of the Catholic Old Testament canon.',
-    connectedFigures: ['Tobias', 'Sarah (daughter of Raguel)', 'Archangel Raphael', 'Cyrus'],
-    routeIds: ['exile-return'],
+    connectedFigures: [
+      'Tobias',
+      'Sarah (daughter of Raguel)',
+      'Archangel Raphael',
+      'Cyrus',
+      'St. Thomas',
+    ],
+    routeIds: ['exile-return', 'apostle-thomas'],
     tags: ['Media', 'Deuterocanonical', 'Tobit'],
   },
 
@@ -241,7 +254,13 @@ export const PLACES: BiblicalPlace[] = [
       'Great Hellenistic port, birthplace of Apollos, and historic center of the Septuagint and early patristic theology.',
     theologicalNote:
       'Home to St. Athanasius, St. Cyril of Alexandria, and the ancient Patriarchate of Alexandria founded by tradition through St. Mark the Evangelist.',
-    connectedFigures: ['Apollos', 'St. Mark (tradition)'],
+    connectedFigures: [
+      'Apollos',
+      'St. Mark (tradition)',
+      'St. Matthew (tradition)',
+      'St. Simon the Zealot (tradition)',
+    ],
+    routeIds: ['apostle-matthew', 'apostle-simon'],
     tags: ['Septuagint', 'Patristics', 'Port'],
   },
   {
@@ -372,9 +391,28 @@ export const PLACES: BiblicalPlace[] = [
       'Jesus Christ',
       'Blessed Virgin Mary',
       'St. Peter',
-      'St. James',
+      'St. James the Greater',
+      'St. James the Less',
+      'St. Matthias',
     ],
-    routeIds: ['abraham-migration', 'exile-return', 'jesus-ministry', 'paul-journeys'],
+    routeIds: [
+      'abraham-migration',
+      'exile-return',
+      'jesus-ministry',
+      'paul-journeys',
+      'apostle-peter',
+      'apostle-andrew',
+      'apostle-james-greater',
+      'apostle-john',
+      'apostle-philip',
+      'apostle-bartholomew',
+      'apostle-thomas',
+      'apostle-matthew',
+      'apostle-james-less',
+      'apostle-jude',
+      'apostle-simon',
+      'apostle-matthias',
+    ],
     tags: ['Temple', 'Passion', 'Resurrection', 'Pentecost'],
   },
   {
@@ -594,7 +632,16 @@ export const PLACES: BiblicalPlace[] = [
       'Capital of the Northern Kingdom of Israel until 722 B.C.; later evangelized by Philip the Deacon.',
     theologicalNote:
       'In Acts 8, St. Peter and St. John lay hands on the baptized Samaritans to receive the Holy Spirit — a key Scripture witness for the Sacrament of Confirmation.',
-    connectedFigures: ['Omri', 'Ahab', 'Elijah', 'Philip the Deacon', 'St. Peter', 'St. John'],
+    connectedFigures: [
+      'Omri',
+      'Ahab',
+      'Elijah',
+      'Philip the Deacon',
+      'St. Peter',
+      'St. John',
+      'St. Jude Thaddeus (tradition)',
+    ],
+    routeIds: ['apostle-peter', 'apostle-john', 'apostle-jude'],
     tags: ['Northern Kingdom', 'Acts', 'Confirmation'],
   },
   {
@@ -706,6 +753,7 @@ export const PLACES: BiblicalPlace[] = [
     theologicalNote:
       'St. Peter’s rooftop vision at the house of Simon the Tanner prepared the Church to welcome Gentile believers directly without circumcision.',
     connectedFigures: ['Jonah', 'St. Peter', 'Tabitha (Dorcas)', 'Simon the Tanner'],
+    routeIds: ['apostle-peter'],
     tags: ['Port', 'Acts', 'Gentile Mission'],
   },
   {
@@ -728,6 +776,7 @@ export const PLACES: BiblicalPlace[] = [
     theologicalNote:
       'Site of the "Pilate Stone" inscription (discovered 1961), a key extrabiblical attestation of Pontius Pilate’s prefecture.',
     connectedFigures: ['St. Peter', 'Cornelius', 'Philip the Deacon', 'St. Paul'],
+    routeIds: ['apostle-peter'],
     tags: ['Roman Capital', 'Cornelius', 'Archaeology'],
   },
   {
@@ -818,7 +867,7 @@ export const PLACES: BiblicalPlace[] = [
     theologicalNote:
       'Catholic theology highlights Mary’s intercession at Cana ("Do whatever he tells you") and Christ’s blessing of Christian matrimony.',
     connectedFigures: ['Jesus Christ', 'Blessed Virgin Mary', 'Nathanael (Bartholomew)'],
-    routeIds: ['jesus-ministry'],
+    routeIds: ['jesus-ministry', 'apostle-bartholomew'],
     tags: ['First Sign', 'Marriage', 'Galilee'],
   },
   {
@@ -844,11 +893,20 @@ export const PLACES: BiblicalPlace[] = [
       'Jesus Christ',
       'St. Peter',
       'St. Andrew',
-      'St. James',
+      'St. James the Greater',
       'St. John',
       'St. Matthew',
+      'St. James the Less',
     ],
-    routeIds: ['jesus-ministry'],
+    routeIds: [
+      'jesus-ministry',
+      'apostle-peter',
+      'apostle-andrew',
+      'apostle-james-greater',
+      'apostle-john',
+      'apostle-matthew',
+      'apostle-james-less',
+    ],
     tags: ['Eucharist', 'Galilee', 'Synagogue'],
   },
   {
@@ -1175,8 +1233,14 @@ export const PLACES: BiblicalPlace[] = [
       'Ancient Aramean capital, home of Naaman the Syrian, and setting of Saul of Tarsus’s dramatic conversion and baptism.',
     theologicalNote:
       'The conversion of St. Paul (feast 25 January) demonstrates that Christ identifies Himself intimately with His persecuted Church: "Saul, Saul, why do you persecute me?"',
-    connectedFigures: ['Abraham', 'Naaman', 'St. Paul', 'Ananias of Damascus'],
-    routeIds: ['paul-journeys'],
+    connectedFigures: [
+      'Abraham',
+      'Naaman',
+      'St. Paul',
+      'Ananias of Damascus',
+      'St. Simon the Zealot (tradition)',
+    ],
+    routeIds: ['paul-journeys', 'apostle-simon'],
     tags: ['Conversion of Paul', 'Straight Street', 'UNESCO'],
   },
   {
@@ -1204,8 +1268,17 @@ export const PLACES: BiblicalPlace[] = [
       'St. Barnabas',
       'St. Luke',
       'St. Ignatius of Antioch',
+      'St. Andrew (tradition)',
+      'St. Philip (tradition)',
+      'St. Matthias (tradition)',
     ],
-    routeIds: ['paul-journeys'],
+    routeIds: [
+      'paul-journeys',
+      'apostle-peter',
+      'apostle-andrew',
+      'apostle-philip',
+      'apostle-matthias',
+    ],
     tags: ['Christians', 'Missionary Base', 'Patriarchate'],
   },
   {
@@ -1271,7 +1344,13 @@ export const PLACES: BiblicalPlace[] = [
     summary: 'Lycaonian city visited on Paul’s First, Second, and Third missionary journeys.',
     theologicalNote:
       'Early Christian tradition (Acts of Paul and Thecla) deeply associates St. Thecla with Iconium.',
-    connectedFigures: ['St. Paul', 'St. Barnabas', 'St. Timothy'],
+    connectedFigures: [
+      'St. Paul',
+      'St. Barnabas',
+      'St. Timothy',
+      'St. Bartholomew (variant tradition)',
+    ],
+    routeIds: ['apostle-bartholomew'],
     tags: ['Anatolia', 'Missionary Journey'],
   },
   {
@@ -1344,7 +1423,7 @@ export const PLACES: BiblicalPlace[] = [
       'Apollos',
       'Priscilla & Aquila',
     ],
-    routeIds: ['paul-journeys'],
+    routeIds: ['paul-journeys', 'apostle-john'],
     tags: ['Council 431', 'Theotokos', 'Seven Churches', 'UNESCO'],
   },
   {
@@ -1525,6 +1604,7 @@ export const PLACES: BiblicalPlace[] = [
     theologicalNote:
       'Revelation unveils the heavenly liturgy (Rev 4–5), which the Church participates in at every Mass and Divine Liturgy.',
     connectedFigures: ['St. John'],
+    routeIds: ['apostle-john'],
     tags: ['Revelation', 'Island', 'UNESCO'],
   },
   {
@@ -1638,8 +1718,15 @@ export const PLACES: BiblicalPlace[] = [
       'Bustling cosmopolitan port city; major church planted by Paul for 18 months and recipient of his letters on charity and the Eucharist.',
     theologicalNote:
       'The Gallio Inscription found at Delphi dates Paul’s stay in Corinth precisely to c. 50–52 A.D., providing the anchor date for New Testament chronology.',
-    connectedFigures: ['St. Paul', 'Priscilla & Aquila', 'Apollos', 'Phoebe', 'Crispus'],
-    routeIds: ['paul-journeys'],
+    connectedFigures: [
+      'St. Paul',
+      'St. Peter (context)',
+      'Priscilla & Aquila',
+      'Apollos',
+      'Phoebe',
+      'Crispus',
+    ],
+    routeIds: ['paul-journeys', 'apostle-peter'],
     tags: ['Eucharist', 'Gallio Anchor Date', 'Port'],
   },
   {
@@ -1737,7 +1824,435 @@ export const PLACES: BiblicalPlace[] = [
       'Priscilla & Aquila',
       'St. Clement of Rome',
     ],
-    routeIds: ['paul-journeys'],
+    routeIds: ['paul-journeys', 'apostle-peter'],
     tags: ['Holy See', 'Peter & Paul', 'Vatican'],
+  },
+
+  // ── APOSTOLIC MISSIONS: HOLY LAND, LEVANT & ANATOLIA ────────────────────────
+  {
+    id: 'bethsaida',
+    name: 'Bethsaida',
+    vulgateName: 'Bethsaida',
+    originalName: 'בֵּית צַיְדָה (Beit Tzayda) / Βηθσαϊδά',
+    modernName: 'Debated: et-Tell vs. el-Araj (northern shore of Galilee)',
+    modernCountry: 'Golan Heights (Israeli-administered; internationally contested)',
+    modernNote:
+      'Archaeologists debate between two nearby northern-shore candidates: et-Tell (slightly inland due to Jordan River silting) and el-Araj (right near the modern shoreline, revealing a Byzantine basilica dedicated to Sts. Peter and Andrew).',
+    coords: [35.6306, 32.9103],
+    certainty: 'debated',
+    region: 'galilee-north',
+    category: 'city',
+    eras: ['gospels'],
+    scripturalRefs: ['John 1:44', 'John 12:21', 'Mark 8:22', 'Luke 9:10'],
+    summary:
+      'Fishing town on the northern shore of the Sea of Galilee — hometown of Sts. Peter, Andrew, and Philip.',
+    theologicalNote:
+      'Three of the Twelve Apostles hailed from this modest fishing town, illustrating Christ’s choice of ordinary Galilean workers as foundation stones of the Church.',
+    connectedFigures: ['Jesus Christ', 'St. Peter', 'St. Andrew', 'St. Philip'],
+    routeIds: ['apostle-andrew', 'apostle-philip'],
+    tags: ['Apostles', 'Galilee', 'Debated site'],
+  },
+  {
+    id: 'lydda',
+    name: 'Lydda (Diospolis)',
+    vulgateName: 'Lydda',
+    originalName: 'לוֹד (Lod) / Λύδδα',
+    modernName: 'Lod',
+    modernCountry: 'Israel',
+    modernNote:
+      'Directly retains its ancient Semitic name as the modern city of Lod, southeast of Tel Aviv. Also venerated in Christian tradition as the burial site of St. George (Church of St. George).',
+    coords: [34.8953, 31.9514],
+    certainty: 'verified',
+    region: 'holy-land',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 9:32–35', 'Acts 9:38', '1 Chr 8:12'],
+    summary:
+      'Plain of Sharon town where St. Peter healed Aeneas, who had been paralyzed for eight years.',
+    theologicalNote:
+      'Part of St. Peter’s documented Acts itinerary through Judea, Samaria, and the coastal plain before arriving in Joppa and Caesarea.',
+    connectedFigures: ['St. Peter', 'Aeneas', 'St. George (later tradition)'],
+    routeIds: ['apostle-peter'],
+    tags: ['Acts', 'St. Peter', 'Healing'],
+  },
+  {
+    id: 'beirut',
+    name: 'Berytus (Beirut)',
+    vulgateName: 'Berytus',
+    originalName: 'Βηρυτός (Berytos) / בֵּירוּת',
+    modernName: 'Beirut (Bayrut)',
+    modernCountry: 'Lebanon',
+    modernNote:
+      'Major continuously inhabited Mediterranean capital of Lebanon. Roman Berytus was famed for its law school and early Christian community.',
+    coords: [35.5018, 33.8938],
+    certainty: 'verified',
+    region: 'galilee-north',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 1:13 (Jude context)', 'Luke 6:16'],
+    summary:
+      'Ancient Phoenician-Roman coastal city named in a later Latin tradition as the burial place of St. Jude Thaddeus.',
+    theologicalNote:
+      'Not named as a mission stop in Acts. While Eastern and Armenian traditions locate St. Jude’s martyrdom in Armenia/Persia alongside St. Simon, a distinct later Latin tradition (preserved in some martyrological texts) places his death and burial at Berytus.',
+    connectedFigures: ['St. Jude Thaddeus (Latin tradition)'],
+    routeIds: ['apostle-jude'],
+    tags: ['Tradition', 'Lebanon', 'St. Jude'],
+  },
+  {
+    id: 'edessa',
+    name: 'Edessa',
+    vulgateName: 'Edessa',
+    originalName: 'ܐܘܪܗܝ (Urhoy) / Ἔδεσσα',
+    modernName: 'Şanlıurfa (Urfa)',
+    modernCountry: 'Türkiye',
+    modernNote:
+      'Ancient capital of the Kingdom of Osroene, now Şanlıurfa in southeastern Türkiye (near Haran). Early center of Syriac Christianity and venerated repository of St. Thomas’s relics in late antiquity.',
+    coords: [38.7955, 37.1674],
+    certainty: 'verified',
+    region: 'syria-anatolia',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['John 20:24–29 (Thomas context)', 'John 14:22 (Jude context)'],
+    summary:
+      'Cradle of Syriac Christianity, traditionally linked with St. Jude Thaddeus (Addai) and the relics of St. Thomas.',
+    theologicalNote:
+      'Not mentioned in the New Testament. Eusebius records the tradition of King Abgar receiving the Gospel via Thaddeus (often identified with Addai of the Seventy rather than Jude the Apostle); St. Ephrem the Syrian (4th c.) also hymns the transfer of St. Thomas’s relics to Edessa.',
+    connectedFigures: [
+      'St. Jude Thaddeus (tradition)',
+      'St. Thomas (relics tradition)',
+      'St. Ephrem',
+    ],
+    routeIds: ['apostle-thomas', 'apostle-jude'],
+    tags: ['Syriac Christianity', 'Tradition', 'Relics'],
+  },
+  {
+    id: 'hierapolis',
+    name: 'Hierapolis',
+    vulgateName: 'Hierapolis',
+    originalName: 'Ἱεράπολις (Hierapolis)',
+    modernName: 'Pamukkale (Denizli Province)',
+    modernCountry: 'Türkiye',
+    modernNote:
+      'UNESCO World Heritage site overlooking Denizli across the Lycus valley from Laodicea, famed for its white travertine hot springs. Excavations uncovered the 5th-century octagonal Martyrium of St. Philip and a tomb inscribed with his name.',
+    coords: [29.1244, 37.9247],
+    certainty: 'verified',
+    region: 'syria-anatolia',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['Col 4:13', 'Acts 1:13 (Philip context)'],
+    summary:
+      'Phrygian thermal city associated by early Church tradition with the ministry, martyrdom, and tomb of St. Philip the Apostle.',
+    theologicalNote:
+      'Scripture mentions Hierapolis only in Col 4:13. Polycrates of Ephesus (c. 190 A.D., quoted by Eusebius) testifies that Philip rested there; note that ancient writers sometimes blended Philip the Apostle with Philip the Deacon (Acts 6:5; 21:8–9).',
+    connectedFigures: ['St. Philip the Apostle', 'Epaphras', 'Papias of Hierapolis'],
+    routeIds: ['apostle-philip'],
+    tags: ['St. Philip', 'Martyrium', 'UNESCO'],
+  },
+  {
+    id: 'ostracine-egypt',
+    name: 'Ostracine',
+    vulgateName: 'Ostracine',
+    originalName: 'Ὀστρακίνη (Ostrakine)',
+    modernName: 'El-Flusiyat (Lake Bardawil, North Sinai)',
+    modernCountry: 'Egypt',
+    modernNote:
+      'Archaeological ruins at El-Flusiyat along the southern shore of the Bardawil Lagoon in northern Sinai, on the ancient coastal road between Gaza and Pelusium.',
+    coords: [33.2478, 31.1233],
+    certainty: 'traditional',
+    region: 'egypt-sinai',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Matt 10:3 (James son of Alphaeus context)', 'Acts 1:13'],
+    summary:
+      'Frontier coastal station in northern Sinai cited in a later tradition as the site of St. James the Less’s martyrdom.',
+    theologicalNote:
+      'Sacred Scripture records no post-Pentecost journey for James son of Alphaeus. Some Western traditions identify him with James "the brother of the Lord" (martyred in Jerusalem, c. 62 A.D. per Josephus); a separate traditional account places James son of Alphaeus’s death in Ostracine (Lower Egypt), while Greek traditions also cite Mesopotamia.',
+    connectedFigures: ['St. James the Less (variant tradition)'],
+    routeIds: ['apostle-james-less'],
+    tags: ['Tradition', 'Sinai', 'St. James the Less'],
+  },
+
+  // ── BLACK SEA, SCYTHIA, CAUCASUS & ARMENIA ──────────────────────────────────
+  {
+    id: 'byzantium',
+    name: 'Byzantium',
+    vulgateName: 'Byzantium / Constantinopolis',
+    originalName: 'Βυζάντιον (Byzantion)',
+    modernName: 'Istanbul (Historic Peninsula)',
+    modernCountry: 'Türkiye',
+    modernNote:
+      'Strategic city on the Bosphorus later refounded as Constantinople by Emperor Constantine (330 A.D.). Modern Istanbul spans Europe and Asia.',
+    coords: [28.9784, 41.0082],
+    certainty: 'verified',
+    region: 'black-sea-caucasus',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['John 1:40–42 (Andrew context)', 'Acts 1:13'],
+    summary:
+      'Ancient Greek city honored by Eastern Christian tradition as an apostolic see founded by St. Andrew.',
+    theologicalNote:
+      'Not named in the New Testament. Byzantine tradition honors St. Andrew the First-Called (Protokletos) as founder of the Church of Byzantium/Constantinople, paralleling St. Peter in Rome.',
+    connectedFigures: ['St. Andrew (tradition)', 'St. Stachys (tradition)'],
+    routeIds: ['apostle-andrew'],
+    tags: ['St. Andrew', 'Eastern Heritage', 'Bosphorus'],
+  },
+  {
+    id: 'sinope',
+    name: 'Sinope',
+    vulgateName: 'Sinope',
+    originalName: 'Σινώπη (Sinope)',
+    modernName: 'Sinop',
+    modernCountry: 'Türkiye',
+    modernNote:
+      'Historic port peninsula on the southern Black Sea coast of Türkiye, directly preserving its ancient name as modern Sinop.',
+    coords: [35.1531, 42.0231],
+    certainty: 'verified',
+    region: 'black-sea-caucasus',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['1 Pet 1:1 (Pontus region)', 'Acts 1:13 (Andrew context)'],
+    summary:
+      'Major Black Sea port in ancient Pontus associated by early Eastern tradition with St. Andrew’s preaching.',
+    theologicalNote:
+      '1 Peter 1:1 addresses believers across Pontus generally; early Eastern traditions specifically recall St. Andrew preaching at Sinope while crossing toward Scythia.',
+    connectedFigures: ['St. Andrew (tradition)', 'St. Peter (1 Pet 1:1 Pontus)'],
+    routeIds: ['apostle-andrew'],
+    tags: ['Pontus', 'Black Sea', 'St. Andrew'],
+  },
+  {
+    id: 'scythia-cherson',
+    name: 'Chersonesus (Scythia)',
+    vulgateName: 'Scythia / Chersonesus',
+    originalName: 'Χερσόνησος (Chersonesos) / Σκυθία',
+    modernName: 'Chersonesus Taurica ruins (near Sevastopol)',
+    modernCountry: 'Crimea (internationally recognized as Ukraine; Russian-administered)',
+    modernNote:
+      'UNESCO World Heritage ancient Greek colony on the southwestern tip of the Crimean peninsula. Represents the broad ancient region of Scythia north of the Black Sea assigned to St. Andrew by Eusebius and Hippolytus.',
+    coords: [33.4914, 44.6117],
+    certainty: 'traditional',
+    region: 'black-sea-caucasus',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Col 3:11 (Scythian reference)', 'Acts 1:13 (Andrew context)'],
+    summary:
+      'Northern Black Sea outpost symbolizing the Scythian mission field allotted to St. Andrew by early Church writers.',
+    theologicalNote:
+      'Both Eusebius (Church History III.1, citing Origen) and Hippolytus state that Scythia was allotted to St. Andrew. Exact cities visited in Scythia belong to later tradition rather than verified itinerary records.',
+    connectedFigures: ['St. Andrew', 'St. Clement of Rome (later exile site)'],
+    routeIds: ['apostle-andrew'],
+    tags: ['Scythia', 'St. Andrew', 'UNESCO'],
+  },
+  {
+    id: 'patras',
+    name: 'Patras',
+    vulgateName: 'Patrae',
+    originalName: 'Πάτραι (Patrai)',
+    modernName: 'Patras (Patra)',
+    modernCountry: 'Greece',
+    modernNote:
+      'Major port city in the northern Peloponnese (Achaia), Greece. The large Cathedral of St. Andrew preserves relics venerated as the Apostle’s cross and skull (returned by Pope Paul VI in 1964).',
+    coords: [21.7346, 38.2466],
+    certainty: 'verified',
+    region: 'greece-aegean',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 1:13 (Andrew context)', 'Rom 15:26 (Achaia)'],
+    summary:
+      'Roman colony in Achaia, traditional site of the martyrdom of St. Andrew on an X-shaped cross (saltire).',
+    theologicalNote:
+      'Not named in Scripture. Hippolytus, Isidore’s catalog, and ancient Greek tradition consistently place St. Andrew’s martyrdom in Patras (Achaia). Pope Paul VI’s return of relics in 1964 became an iconic gesture of Catholic–Orthodox fraternity.',
+    connectedFigures: ['St. Andrew'],
+    routeIds: ['apostle-andrew'],
+    tags: ['St. Andrew', 'Martyrdom', 'Ecumenism'],
+  },
+  {
+    id: 'colchis-georgia',
+    name: 'Apsaros (Colchis)',
+    vulgateName: 'Colchis / Apsarus',
+    originalName: 'Κολχίς / Ἄψαρος',
+    modernName: 'Gonio-Apsaros Fortress (near Batumi, Adjara)',
+    modernCountry: 'Georgia',
+    modernNote:
+      'Roman coastal fortress near Batumi on the southeastern Black Sea shore of Georgia. Georgian tradition identifies Gonio-Apsaros as the burial site of St. Matthias the Apostle.',
+    coords: [41.5736, 41.5731],
+    certainty: 'traditional',
+    region: 'black-sea-caucasus',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 1:15–26 (election of Matthias)'],
+    summary:
+      'Black Sea fortress in ancient Colchis, traditionally venerated as the mission field and resting place of St. Matthias.',
+    theologicalNote:
+      'Acts records only Matthias’s election to replace Judas Iscariot. Early accounts conflict: Hippolytus writes he preached and died in Jerusalem, Greek synaxaria mention "Ethiopia," while Georgian tradition firmly honors his mission and tomb at Gonio in Colchis.',
+    connectedFigures: ['St. Matthias (tradition)'],
+    routeIds: ['apostle-matthias'],
+    tags: ['St. Matthias', 'Georgia', 'Tradition'],
+  },
+  {
+    id: 'artaxata-armenia',
+    name: 'Artaxata / Albanopolis',
+    vulgateName: 'Armenia Maior / Albanopolis',
+    originalName: 'Արտաշատ (Artashat) / Ἀλβανόπολις',
+    modernName: 'Artashat (Armenia) — Albak / Derbent also proposed',
+    modernCountry: 'Armenia (with competing sites in Türkiye / Azerbaijan / Russia)',
+    modernNote:
+      'Historic royal capital of Greater Armenia near modern Artashat. Early texts name "Albanopolis" or "Allanum" as the martyrdom site of St. Bartholomew; scholars note competing candidates including Albak (Başkale, Türkiye), Derbent (Dagestan), and Baku (Azerbaijan).',
+    coords: [44.5494, 39.9539],
+    certainty: 'traditional',
+    region: 'black-sea-caucasus',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Matt 10:3', 'John 1:45–51 (Nathanael)', 'Acts 1:13'],
+    summary:
+      'Center of ancient Armenia, honored alongside St. Jude Thaddeus as the traditional mission field and martyrdom land of St. Bartholomew.',
+    theologicalNote:
+      'Armenian Christians revere Bartholomew and Jude Thaddeus as the Apostles who first illuminated Armenia. Ancient Latin and Greek catalogs also associate Bartholomew with "India" (a broad antique term sometimes denoting Arabia or western India) and Lycaonia.',
+    connectedFigures: ['St. Bartholomew (Nathanael)', 'St. Jude Thaddeus'],
+    routeIds: ['apostle-bartholomew'],
+    tags: ['St. Bartholomew', 'Armenia', 'Tradition'],
+  },
+  {
+    id: 'st-thaddeus-armenia',
+    name: 'Monastery of St. Thaddeus',
+    vulgateName: 'Armenia / Persia (Thaddaeus)',
+    originalName: 'Սուրբ Թադէոսի վանք (Qara Kelisa)',
+    modernName: 'Qara Kelisa ("Black Church", West Azerbaijan Province)',
+    modernCountry: 'Iran (historic Armenian highlands)',
+    modernNote:
+      'UNESCO World Heritage Armenian monastic complex in northwestern Iran, near the borders of Armenia and Türkiye, continuously venerated as the traditional tomb and martyrdom site of St. Jude Thaddeus.',
+    coords: [44.5444, 39.0928],
+    certainty: 'traditional',
+    region: 'black-sea-caucasus',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['Luke 6:16', 'John 14:22', 'Acts 1:13'],
+    summary:
+      'Ancient Armenian sanctuary traditionally marking the martyrdom of St. Jude Thaddeus on the frontier of Armenia and Persia.',
+    theologicalNote:
+      'Not named in Scripture. Reflects the ancient Eastern tradition uniting Armenia and Persia in St. Jude’s apostolate; note the competing Latin tradition naming Berytus (Beirut) and Greek accounts naming "Arat."',
+    connectedFigures: ['St. Jude Thaddeus', 'St. Simon the Zealot'],
+    routeIds: ['apostle-jude'],
+    tags: ['St. Jude', 'Armenia', 'UNESCO'],
+  },
+
+  // ── WESTERN MEDITERRANEAN: HISPANIA (SPAIN) ─────────────────────────────────
+  {
+    id: 'zaragoza',
+    name: 'Caesaraugusta (Zaragoza)',
+    vulgateName: 'Caesaraugusta',
+    originalName: 'Caesaraugusta (Hispania Tarraconensis)',
+    modernName: 'Zaragoza (Basilica of Our Lady of the Pillar)',
+    modernCountry: 'Spain',
+    modernNote:
+      'Major Roman colony along the Ebro River in Aragon, northeastern Spain, preserving its Latin name as Zaragoza (from Caesaraugusta). Home to the Basilica of Nuestra Señora del Pilar.',
+    coords: [-0.8891, 41.6488],
+    certainty: 'traditional',
+    region: 'iberia-west',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 12:1–2 (James in Jerusalem)', 'Rom 15:24 (Hispania context)'],
+    summary:
+      'Roman city on the Ebro River celebrated in Spanish tradition as the site of Our Lady of the Pillar’s bilocation to St. James the Greater.',
+    theologicalNote:
+      'Belongs to pious Catholic tradition (not Sacred Scripture). The Marian apparition to St. James in 40 A.D. — while Mary still lived on earth — is deeply cherished in Hispanic devotion and commemorated on 12 October.',
+    connectedFigures: ['St. James the Greater (tradition)', 'Blessed Virgin Mary (tradition)'],
+    routeIds: ['apostle-james-greater'],
+    tags: ['St. James', 'Spain', 'Tradition'],
+  },
+  {
+    id: 'santiago-compostela',
+    name: 'Santiago de Compostela',
+    vulgateName: 'Compostella (Hispania)',
+    originalName: 'Campus Stellae / Gallaecia',
+    modernName: 'Santiago de Compostela (Galicia)',
+    modernCountry: 'Spain',
+    modernNote:
+      'UNESCO World Heritage cathedral city in northwestern Spain (Galicia). Destination of the Camino de Santiago pilgrimage route honoring the tomb of St. James the Greater since the 9th century.',
+    coords: [-8.5448, 42.8782],
+    certainty: 'traditional',
+    region: 'iberia-west',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['Acts 12:1–2 (martyrdom in Jerusalem)'],
+    summary:
+      'Great pilgrimage shrine of St. James the Greater in Galicia, westernmost point of medieval Western Christendom.',
+    theologicalNote:
+      'Acts 12:1–2 explicitly records St. James’s martyrdom by the sword in Jerusalem under Herod Agrippa I. Spanish tradition (attested from the 7th–9th c.) holds that he preached in Hispania before returning to Jerusalem, and that his disciples translated his body back to Galicia.',
+    connectedFigures: ['St. James the Greater'],
+    routeIds: ['apostle-james-greater'],
+    tags: ['Camino de Santiago', 'Spain', 'UNESCO'],
+  },
+
+  // ── EAST AFRICA: ETHIOPIA ───────────────────────────────────────────────────
+  {
+    id: 'aksum-ethiopia',
+    name: 'Aksum (Ethiopia)',
+    vulgateName: 'Aethiopia / Axumis',
+    originalName: 'አክሱም (Aksum) / Αἰθιοπία',
+    modernName: 'Aksum (Axum, Tigray Region)',
+    modernCountry: 'Ethiopia',
+    modernNote:
+      'Ancient capital of the Kingdom of Aksum (UNESCO World Heritage site) in northern Ethiopia, representing the historic Ethiopian region referenced in ancient apostolic catalogs.',
+    coords: [38.7234, 14.1211],
+    certainty: 'traditional',
+    region: 'ethiopia-east-africa',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['Matt 9:9; 10:3 (Matthew context)', 'Acts 8:27 (Ethiopia reference)'],
+    summary:
+      'Royal center of ancient Ethiopia — traditional western mission field and martyrdom site of St. Matthew the Apostle.',
+    theologicalNote:
+      'Scripture records no post-Pentecost journey for St. Matthew. Early traditions diverge widely: Western tradition widely places his mission and martyrdom in Ethiopia (sometimes Nubia/south of Egypt), while other ancient notices assign him Persia or Macedonia. His relics are venerated in Salerno, Italy.',
+    connectedFigures: ['St. Matthew (tradition)', 'St. Frumentius (4th-c. historical evangelist)'],
+    routeIds: ['apostle-matthew'],
+    tags: ['St. Matthew', 'Ethiopia', 'Tradition'],
+  },
+
+  // ── INDIA & SOUTH ASIA ──────────────────────────────────────────────────────
+  {
+    id: 'kodungallur-india',
+    name: 'Muziris / Kodungallur',
+    vulgateName: 'Muziris / Cranganore (India)',
+    originalName: 'മുസിരിസ് (Muziris) / കൊടുങ്ങല്ലൂർ',
+    modernName: 'Kodungallur (Cranganore, near Pattanam, Kerala)',
+    modernCountry: 'India',
+    modernNote:
+      'Historic Malabar Coast port in Kerala, southern India. Excavations at nearby Pattanam confirmed extensive 1st-century Roman–Indian maritime trade, matching ancient descriptions of Muziris. Venerated by St. Thomas Christians as the landing place of the Apostle (traditionally 52 A.D.).',
+    coords: [76.1972, 10.2261],
+    certainty: 'traditional',
+    region: 'india-south-asia',
+    category: 'city',
+    eras: ['apostolic'],
+    scripturalRefs: ['John 20:24–29 (Thomas context)', 'Acts 1:13'],
+    summary:
+      'Ancient pepper-trade port on India’s Malabar Coast where unbroken local tradition recalls St. Thomas arriving in 52 A.D.',
+    theologicalNote:
+      'While not narrated in Acts, the living heritage of the St. Thomas Christians (including the Syro-Malabar and Syro-Malankara Eastern Catholic Churches) attests to seven founding churches planted along Kerala’s coast. Early patristic writers (Eusebius, Hippolytus) also connect Thomas with Parthia and India.',
+    connectedFigures: ['St. Thomas the Apostle'],
+    routeIds: ['apostle-thomas'],
+    tags: ['St. Thomas', 'Syro-Malabar', 'India'],
+  },
+  {
+    id: 'mylapore-india',
+    name: 'Mylapore (Chennai)',
+    vulgateName: 'Calamina / Meliapor (India)',
+    originalName: 'மயிலாப்பூர் (Mylapore)',
+    modernName: 'Santhome Cathedral Basilica, Mylapore (Chennai, Tamil Nadu)',
+    modernCountry: 'India',
+    modernNote:
+      'Coastal district of modern Chennai on the Coromandel Coast of southeastern India. Santhome Cathedral Basilica is one of only three basilicas in the world built over the venerated tomb of an Apostle (alongside St. Peter’s in Rome and Santiago de Compostela in Spain), near St. Thomas Mount.',
+    coords: [80.2775, 13.0339],
+    certainty: 'traditional',
+    region: 'india-south-asia',
+    category: 'sanctuary',
+    eras: ['apostolic'],
+    scripturalRefs: ['John 20:28 ("My Lord and my God!")'],
+    summary:
+      'Traditional site of St. Thomas’s martyrdom (c. 72 A.D.) and tomb on India’s Coromandel Coast.',
+    theologicalNote:
+      'Hippolytus records that Thomas was killed with a lance in India ("Calamene"); unbroken Indian Christian tradition identifies the tomb at Mylapore, honored by Catholics (Latin, Syro-Malabar, Syro-Malankara) and Orthodox alike. Note that some ancient Western scholars debated whether early "India" references always pointed to South India or Indo-Parthia.',
+    connectedFigures: ['St. Thomas the Apostle'],
+    routeIds: ['apostle-thomas'],
+    tags: ['St. Thomas', 'Apostolic Tomb', 'India'],
   },
 ]

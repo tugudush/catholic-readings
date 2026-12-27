@@ -14,18 +14,26 @@ export type RegionId =
   | 'syria-anatolia'
   | 'greece-aegean'
   | 'italy-med'
+  | 'iberia-west'
+  | 'black-sea-caucasus'
+  | 'ethiopia-east-africa'
+  | 'india-south-asia'
 
 export type PlaceCategory = 'city' | 'sanctuary' | 'mountain' | 'water' | 'region'
 
 export type IdentificationCertainty =
   'verified' | 'probable' | 'traditional' | 'debated' | 'symbolic-textual'
 
+export type RouteGroup = 'biblical' | 'apostolic'
+export type RouteBasis = 'scripture' | 'scripture-and-tradition' | 'tradition'
+
 export type ViewMode = 'map' | 'table' | 'routes' | 'guide'
 export type EraFilter = 'all' | Era
 export type RegionFilter = 'all' | RegionId
 export type CertaintyFilter = 'all' | IdentificationCertainty
 export type Tradition = 'nrsv-ce' | 'vulgate'
-export type MapPreset = 'all' | 'holy-land' | 'patriarchs' | 'exodus' | 'exile' | 'paul'
+export type MapPreset =
+  'all' | 'holy-land' | 'patriarchs' | 'exodus' | 'exile' | 'paul' | 'apostles'
 
 export const VALID_VIEWS: ReadonlySet<string> = new Set<ViewMode>([
   'map',
@@ -51,6 +59,10 @@ export const VALID_REGIONS: ReadonlySet<string> = new Set<RegionFilter>([
   'syria-anatolia',
   'greece-aegean',
   'italy-med',
+  'iberia-west',
+  'black-sea-caucasus',
+  'ethiopia-east-africa',
+  'india-south-asia',
 ])
 export const VALID_CERTAINTIES: ReadonlySet<string> = new Set<CertaintyFilter>([
   'all',
@@ -68,6 +80,7 @@ export const VALID_PRESETS: ReadonlySet<string> = new Set<MapPreset>([
   'exodus',
   'exile',
   'paul',
+  'apostles',
 ])
 
 export type LonLat = [number, number]
@@ -117,6 +130,9 @@ export interface BiblicalPlace {
 export interface JourneyRoute {
   id: string
   name: string
+  shortName?: string
+  group: RouteGroup
+  basis: RouteBasis
   period: string
   color: string
   description: string
