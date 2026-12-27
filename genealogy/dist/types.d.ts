@@ -1,7 +1,18 @@
 export declare const CANVAS_ID = 'holy-agent-genealogy'
 export declare const STATE_FORMAT = 'holy-agent-genealogy-state'
 export declare const STATE_VERSION = 1
-export type Era = 'antediluvian' | 'post-flood' | 'patriarchal' | 'descendants'
+export type Era =
+  | 'antediluvian'
+  | 'post-flood'
+  | 'patriarchal'
+  | 'descendants'
+  | 'exodus-judges'
+  | 'united-kingdom'
+  | 'divided-exile'
+  | 'post-exile'
+  | 'holy-family'
+  | 'apostles'
+  | 'nt-figures'
 export type PersonBranch =
   | 'covenant'
   | 'cain'
@@ -12,9 +23,48 @@ export type PersonBranch =
   | 'esau'
   | 'jacob'
   | 'textual-lxx'
+  | 'royal-matthew'
+  | 'luke-nathan'
+  | 'mary-tradition'
+  | 'apostle'
+  | 'ot-notable'
+  | 'nt-notable'
 export type ViewMode = 'tree' | 'timeline' | 'table' | 'guide'
-export type BranchFilter = 'all' | 'covenant' | 'seth' | 'cain' | 'shem' | 'terah' | 'abraham'
+export type BranchFilter =
+  | 'all'
+  | 'covenant'
+  | 'seth'
+  | 'cain'
+  | 'shem'
+  | 'terah'
+  | 'abraham'
+  | 'judah-david'
+  | 'david-jesus-matthew'
+  | 'david-jesus-luke'
+  | 'holy-family'
+  | 'apostles'
+  | 'ot-notables'
+  | 'nt-notables'
 export type Tradition = 'nrsv-ce' | 'vulgate' | 'luke-lxx'
+export type ParentageKind =
+  'biological' | 'legal' | 'traditional' | 'textual-lxx' | 'kinship' | 'none'
+export type EvidenceLevel =
+  'scripture' | 'tradition' | 'harmonization' | 'textual-variant' | 'unrecorded'
+export type SecondaryLinkKind =
+  | 'legal'
+  | 'mother'
+  | 'spouse'
+  | 'sibling'
+  | 'kin'
+  | 'tradition'
+  | 'successor'
+  | 'companion'
+  | 'omitted-king'
+export interface SecondaryLink {
+  targetId: string
+  label: string
+  kind: SecondaryLinkKind
+}
 export declare const VALID_VIEWS: ReadonlySet<string>
 export declare const VALID_BRANCHES: ReadonlySet<string>
 export declare const VALID_TRADITIONS: ReadonlySet<string>
@@ -39,7 +89,12 @@ export interface Person {
   era: Era
   branch: PersonBranch
   generation: number
+  generationLabel?: string
   fatherId: string | null
+  motherId?: string | null
+  parentageKind?: ParentageKind
+  evidenceLevel?: EvidenceLevel
+  secondaryLinks?: SecondaryLink[]
   motherName: string | null
   spouseNames: string[]
   isCovenantLine: boolean

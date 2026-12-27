@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Adam to Abraham — Biblical Genealogy Explorer</title>
+    <title>Adam to Jesus — Catholic Scripture Genealogy Explorer</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -12,9 +12,10 @@
         <div class="brand">
           <span class="brand-cross" aria-hidden="true">✠</span>
           <div>
-            <h1>Adam to Abraham &amp; Close Descendants</h1>
+            <h1>Adam to Jesus · Holy Family, Apostles &amp; Notables</h1>
             <p class="subtitle">
-              Catholic Scripture Genealogy · Genesis 4, 5, 10–11, 16, 21–22, 25 &amp; Luke 3:34–38
+              Catholic Scripture Genealogy · Genesis–2 Kings · Matthew 1 &amp; Luke 3 · Acts &amp;
+              Deuterocanon
             </p>
           </div>
         </div>
@@ -48,8 +49,8 @@
         <label class="control">
           <span>Witness</span>
           <select id="tradition-select" aria-label="Select biblical textual witness">
-            <option value="nrsv-ce">NRSV-CE (Masoretic)</option>
-            <option value="vulgate">Latin Vulgate</option>
+            <option value="nrsv-ce">NRSV-CE (Masoretic / Matt 1)</option>
+            <option value="vulgate">Latin Vulgate / Douay-Rheims</option>
             <option value="luke-lxx">Luke 3 / Septuagint</option>
           </select>
         </label>
@@ -75,16 +76,21 @@
           <div id="view-tree" class="view-section" role="tabpanel" aria-labelledby="tab-tree">
             <div class="legend" aria-label="Lineage color legend">
               <span class="legend-item"
-                ><i class="swatch covenant"></i> Covenant / Messianic line</span
+                ><i class="swatch covenant"></i> Covenant / Matt 1 Royal Line</span
               >
+              <span class="legend-item"><i class="swatch luke"></i> Luke 3 (Nathan Line)</span>
               <span class="legend-item"
-                ><i class="swatch cain"></i> Cain's separate line (Gen 4)</span
+                ><i class="swatch marian"></i> Blessed Virgin Mary &amp; Kin</span
               >
+              <span class="legend-item"><i class="swatch apostle"></i> The Apostles</span>
+              <span class="legend-item"><i class="swatch ot-notable"></i> OT Notables</span>
+              <span class="legend-item"><i class="swatch nt-notable"></i> NT Notables</span>
+              <span class="legend-item"><i class="swatch cain"></i> Cain's line (Gen 4)</span>
               <span class="legend-item"><i class="swatch terah"></i> Noah / Terah collateral</span>
               <span class="legend-item"
                 ><i class="swatch abraham-ext"></i> Ishmael, Keturah &amp; Esau</span
               >
-              <span class="legend-item"><i class="swatch lxx"></i> LXX / Luke 3:36 witness</span>
+              <span class="legend-item"><i class="swatch lxx"></i> LXX / Luke witness</span>
             </div>
             <div
               id="tree-viewport"
@@ -104,9 +110,10 @@
           >
             <div class="callout">
               <strong>Narrative Arithmetic Notice:</strong> Horizontal bars visualize the
-              <em>textual figures</em> of Genesis 5 and 11 (AM = years from Adam in
-              NRSV-CE/Masoretic sequence). Per <em>Dei Verbum</em> 11–12 and the 1948 PBC letter,
-              these numbers are not required to be read as a modern scientific timetable.
+              <em>textual figures</em> of Genesis 5, 11, and the patriarchal narratives (AM = years
+              from Adam in NRSV-CE/Masoretic sequence). Later figures without AM anchors appear in
+              the Lineage Tree and Data Table. Per <em>Dei Verbum</em> 11–12 and the 1948 PBC
+              letter, these numbers are not required to be read as a modern scientific timetable.
             </div>
             <div id="timeline-container" class="timeline-container"></div>
           </div>

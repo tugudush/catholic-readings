@@ -4,13 +4,71 @@ let toastTimer = null
 const ERA_ORDER = [
   { key: 'antediluvian', label: 'Antediluvian Era · Creation to Noah (Genesis 4–5)' },
   { key: 'post-flood', label: "Post-Flood Era · Noah's Sons to Terah (Genesis 10–11)" },
-  { key: 'patriarchal', label: "Terah's Household & Abraham's Generation (Genesis 11, 19, 22)" },
+  {
+    key: 'patriarchal',
+    label: "Terah's Household & Abraham's Generation (Genesis 11, 19, 22; Job)",
+  },
   {
     key: 'descendants',
     label:
-      "Abraham's Close Descendants · Ishmael, Keturah, Isaac, Esau, Jacob (Genesis 16, 21, 25, 35)",
+      "Abraham's Close Descendants · Ishmael, Keturah, Isaac, Esau, Jacob & Joseph (Genesis 16–50)",
+  },
+  {
+    key: 'exodus-judges',
+    label: 'Tribes of Israel, Exodus & Judges · Judah to Jesse, Levi/Moses, Ruth & Samuel',
+  },
+  {
+    key: 'united-kingdom',
+    label: 'United Monarchy · Saul, David, Solomon & Nathan (1–2 Samuel; 1 Kings)',
+  },
+  {
+    key: 'divided-exile',
+    label: 'Divided Kingdom & Exile · Matt 1 Kings, Luke 3 Nathan Line & Major Prophets',
+  },
+  {
+    key: 'post-exile',
+    label: 'Post-Exilic & Second Temple · Shealtiel, Zerubbabel, Esther, Judith & Maccabees',
+  },
+  {
+    key: 'holy-family',
+    label: 'Holy Family · Jesus Christ, Blessed Virgin Mary, St. Joseph & Kin (Matt 1; Luke 1–3)',
+  },
+  {
+    key: 'apostles',
+    label: 'The Apostles · The Twelve, St. Matthias, St. Paul & Apostolic Kin (Gospels & Acts)',
+  },
+  {
+    key: 'nt-figures',
+    label: 'Major New Testament Figures · Witnesses, Evangelists & Early Church Leaders',
   },
 ]
+
+const EVIDENCE_LABELS = {
+  scripture: 'Sacred Scripture',
+  tradition: 'Church Tradition / Liturgy',
+  harmonization: 'Early Harmonization',
+  'textual-variant': 'Textual Variant (LXX / Luke)',
+  unrecorded: 'Parentage Unrecorded in Scripture',
+}
+
+const PARENTAGE_LABELS = {
+  legal: 'Legal / foster father',
+  traditional: 'Traditional father',
+  'textual-lxx': 'Textual witness link',
+  kinship: 'Kinship link',
+}
+
+const SECONDARY_KIND_LABELS = {
+  legal: 'Legal / Convergence',
+  mother: 'Mother',
+  spouse: 'Spouse',
+  sibling: 'Sibling',
+  kin: 'Kinship',
+  tradition: 'Tradition',
+  successor: 'Successor',
+  companion: 'Companion',
+  'omitted-king': 'Matt 1 Compression',
+}
 
 const qs = (id) => document.getElementById(id)
 
@@ -124,6 +182,38 @@ function updateControls(payload) {
   secondSel.value = state.comparePair[1]
 }
 
+function branchStroke(person) {
+  if (person.isCovenantLine || person.branch === 'royal-matthew') return 'var(--covenant)'
+  if (person.branch === 'luke-nathan') return 'var(--luke)'
+  if (person.branch === 'mary-tradition') return 'var(--marian)'
+  if (person.branch === 'apostle') return 'var(--apostle)'
+  if (person.branch === 'ot-notable') return 'var(--ot-notable)'
+  if (person.branch === 'nt-notable') return 'var(--nt-notable)'
+  if (person.branch === 'cain') return 'var(--cain)'
+  if (person.branch === 'textual-lxx') return 'var(--lxx)'
+  if (person.branch === 'ishmael' || person.branch === 'keturah' || person.branch === 'esau') {
+    return 'var(--ext)'
+  }
+  return 'var(--terah)'
+}
+
+function appendCurve(svg, svgNS, parentRect, childRect, canvasRect, stroke, width, dash, opacity) {
+  const x1 = parentRect.left - canvasRect.left + parentRect.width / 2
+  const y1 = parentRect.bottom - canvasRect.top
+  const x2 = childRect.left - canvasRect.left + childRect.width / 2
+  const y2 = childRect.top - canvasRect.top
+  const midY = y1 + (y2 - y1) * 0.5
+
+  const line = document.createElementNS(svgNS, 'path')
+  line.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`)
+  line.setAttribute('fill', 'none')
+  line.setAttribute('stroke', stroke)
+  line.setAttribute('stroke-width', String(width))
+  if (dash) line.setAttribute('stroke-dasharray', dash)
+  line.setAttribute('opacity', String(opacity))
+  svg.appendChild(line)
+}
+
 function drawTreeConnectors(container, visiblePeople) {
   const oldSvg = container.querySelector('.tree-svg')
   if (oldSvg) oldSvg.remove()
@@ -144,38 +234,58 @@ function drawTreeConnectors(container, visiblePeople) {
   }
 
   for (const person of visiblePeople) {
-    if (!person.fatherId) continue
-    const parentRect = nodes.get(person.fatherId)
     const childRect = nodes.get(person.id)
-    if (!parentRect || !childRect) continue
+    if (!childRect) continue
 
-    const x1 = parentRect.left - canvasRect.left + parentRect.width / 2
-    const y1 = parentRect.bottom - canvasRect.top
-    const x2 = childRect.left - canvasRect.left + childRect.width / 2
-    const y2 = childRect.top - canvasRect.top
-    const midY = y1 + (y2 - y1) * 0.5
-
-    const line = document.createElementNS(svgNS, 'path')
-    line.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`)
-    line.setAttribute('fill', 'none')
-    line.setAttribute(
-      'stroke',
-      person.isCovenantLine
-        ? 'var(--covenant)'
-        : person.branch === 'cain'
-          ? 'var(--cain)'
-          : person.branch === 'textual-lxx'
-            ? 'var(--lxx)'
-            : person.branch === 'ishmael' || person.branch === 'keturah' || person.branch === 'esau'
-              ? 'var(--ext)'
-              : 'var(--terah)',
-    )
-    line.setAttribute('stroke-width', person.isCovenantLine ? '2.4' : '1.5')
-    if (person.branch === 'textual-lxx') {
-      line.setAttribute('stroke-dasharray', '5 4')
+    if (person.fatherId) {
+      const parentRect = nodes.get(person.fatherId)
+      if (parentRect) {
+        const dash =
+          person.parentageKind === 'legal'
+            ? '6 3'
+            : person.parentageKind === 'traditional'
+              ? '3 3'
+              : person.branch === 'textual-lxx'
+                ? '5 4'
+                : null
+        appendCurve(
+          svg,
+          svgNS,
+          parentRect,
+          childRect,
+          canvasRect,
+          branchStroke(person),
+          person.isCovenantLine ? 2.4 : 1.6,
+          dash,
+          person.isCovenantLine ? 0.9 : 0.72,
+        )
+      }
     }
-    line.setAttribute('opacity', person.isCovenantLine ? '0.9' : '0.72')
-    svg.appendChild(line)
+
+    if (person.motherId) {
+      const motherRect = nodes.get(person.motherId)
+      if (motherRect) {
+        appendCurve(
+          svg,
+          svgNS,
+          motherRect,
+          childRect,
+          canvasRect,
+          'var(--marian)',
+          1.7,
+          person.id === 'jesus' ? null : '4 3',
+          0.78,
+        )
+      }
+    }
+
+    for (const link of person.secondaryLinks || []) {
+      if (link.kind !== 'legal') continue
+      const targetRect = nodes.get(link.targetId)
+      if (targetRect && targetRect.top < childRect.top) {
+        appendCurve(svg, svgNS, targetRect, childRect, canvasRect, 'var(--luke)', 1.5, '5 4', 0.65)
+      }
+    }
   }
 
   container.prepend(svg)
@@ -211,10 +321,18 @@ function renderTree(payload) {
     const gens = [...new Set(eraPeople.map((p) => p.generation))].sort((a, b) => a - b)
     for (const gen of gens) {
       const genPeople = eraPeople.filter((p) => p.generation === gen)
+      const firstLabel = genPeople.find((p) => p.generationLabel)?.generationLabel
+      const badgeText = firstLabel
+        ? Number.isInteger(gen) && gen <= 33
+          ? `Gen ${gen}`
+          : firstLabel
+        : Number.isInteger(gen)
+          ? `Gen ${gen}`
+          : 'LXX'
       const row = el('div', { className: 'gen-row' }, [
         el('div', {
           className: 'gen-badge',
-          textContent: Number.isInteger(gen) ? `Gen ${gen}` : 'LXX',
+          textContent: badgeText,
         }),
         el(
           'div',
@@ -359,7 +477,7 @@ function renderTable(payload) {
           onClick: () => selectPerson(p.id),
         },
         [
-          el('td', { textContent: String(p.generation) }),
+          el('td', { textContent: p.generationLabel || String(p.generation) }),
           el('td', { textContent: displayName(p, state.tradition) }),
           el('td', { textContent: p.branch }),
           el('td', { textContent: father ? displayName(father, state.tradition) : '—' }),
@@ -412,8 +530,20 @@ function renderInspector(payload) {
 
   const byId = new Map(people.map((p) => [p.id, p]))
   const father = selectedPerson.fatherId ? byId.get(selectedPerson.fatherId) : null
-  const children = people.filter((p) => p.fatherId === selectedPerson.id)
+  const motherNode = selectedPerson.motherId ? byId.get(selectedPerson.motherId) : null
+  const children = people.filter(
+    (p) => p.fatherId === selectedPerson.id || p.motherId === selectedPerson.id,
+  )
   const personNotes = state.notes.filter((n) => n.personId === selectedPerson.id)
+
+  if (selectedPerson.evidenceLevel) {
+    container.appendChild(
+      el('div', {
+        className: `evidence-badge evidence-${selectedPerson.evidenceLevel}`,
+        textContent: EVIDENCE_LABELS[selectedPerson.evidenceLevel] || selectedPerson.evidenceLevel,
+      }),
+    )
+  }
 
   container.appendChild(
     el(
@@ -435,18 +565,25 @@ function renderInspector(payload) {
     el('p', { className: 'inspector-summary', textContent: selectedPerson.summary }),
   )
 
+  const fatherLabel =
+    selectedPerson.parentageKind && PARENTAGE_LABELS[selectedPerson.parentageKind]
+      ? PARENTAGE_LABELS[selectedPerson.parentageKind]
+      : 'Father'
+
   const kv = el('dl', { className: 'inspector-kv' }, [
-    el('dt', { textContent: 'Generation' }),
+    el('dt', { textContent: 'Generation / Era' }),
     el('dd', {
-      textContent: Number.isInteger(selectedPerson.generation)
-        ? `#${selectedPerson.generation} from Adam`
-        : 'Septuagint / Luke 3:36 witness',
+      textContent: selectedPerson.generationLabel
+        ? `${selectedPerson.generationLabel} (step #${selectedPerson.generation})`
+        : Number.isInteger(selectedPerson.generation)
+          ? `#${selectedPerson.generation} from Adam`
+          : 'Septuagint / Luke witness',
     }),
     el('dt', { textContent: 'Scripture' }),
     el('dd', { textContent: selectedPerson.scripturalRef }),
     el('dt', { textContent: 'Locations' }),
-    el('dd', { textContent: selectedPerson.primaryLocation || 'Not stated in Genesis' }),
-    el('dt', { textContent: 'Father' }),
+    el('dd', { textContent: selectedPerson.primaryLocation || 'Not stated in Scripture' }),
+    el('dt', { textContent: fatherLabel }),
     el('dd', {}, [
       father
         ? el('button', {
@@ -455,10 +592,34 @@ function renderInspector(payload) {
             textContent: father.name,
             onClick: () => selectPerson(father.id),
           })
-        : 'None (first creation)',
+        : selectedPerson.id === 'adam'
+          ? 'None (first creation)'
+          : 'Not stated / unrecorded in Scripture',
+      selectedPerson.id === 'jesus'
+        ? el('span', {
+            className: 'parentage-note',
+            textContent: 'Not biological — conceived by the Holy Spirit (Matt 1:18; Luke 1:35)',
+          })
+        : selectedPerson.id === 'mary'
+          ? el('span', {
+              className: 'parentage-note',
+              textContent: 'Named in liturgical tradition (July 26), not canonical Scripture',
+            })
+          : null,
     ]),
-    selectedPerson.motherName ? el('dt', { textContent: 'Mother' }) : null,
-    selectedPerson.motherName ? el('dd', { textContent: selectedPerson.motherName }) : null,
+    selectedPerson.motherName || motherNode ? el('dt', { textContent: 'Mother' }) : null,
+    selectedPerson.motherName || motherNode
+      ? el('dd', {}, [
+          motherNode
+            ? el('button', {
+                type: 'button',
+                className: 'link-btn',
+                textContent: motherNode.name,
+                onClick: () => selectPerson(motherNode.id),
+              })
+            : selectedPerson.motherName,
+        ])
+      : null,
     selectedPerson.spouseNames?.length ? el('dt', { textContent: 'Spouse(s)' }) : null,
     selectedPerson.spouseNames?.length
       ? el('dd', { textContent: selectedPerson.spouseNames.join('; ') })
@@ -518,6 +679,40 @@ function renderInspector(payload) {
         className: 'inspector-note-box lxx',
         textContent: `Septuagint / Luke Note: ${selectedPerson.lxxNote}`,
       }),
+    )
+  }
+
+  const secondaryLinks = selectedPerson.secondaryLinks || []
+  if (secondaryLinks.length > 0) {
+    container.appendChild(
+      el(
+        'section',
+        { className: 'secondary-links-section', 'aria-label': 'Related kinship and textual links' },
+        [
+          el('h3', { textContent: `Related Links (${secondaryLinks.length})` }),
+          el(
+            'ul',
+            { className: 'secondary-links-list' },
+            secondaryLinks.map((lnk) => {
+              const target = byId.get(lnk.targetId)
+              if (!target) return null
+              return el('li', { className: 'secondary-link-item' }, [
+                el('span', {
+                  className: 'secondary-link-kind',
+                  textContent: SECONDARY_KIND_LABELS[lnk.kind] || lnk.kind,
+                }),
+                el('button', {
+                  type: 'button',
+                  className: 'link-btn',
+                  textContent: target.name,
+                  onClick: () => selectPerson(target.id),
+                }),
+                el('span', { textContent: ` — ${lnk.label}` }),
+              ])
+            }),
+          ),
+        ],
+      ),
     )
   }
 

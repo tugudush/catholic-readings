@@ -18,6 +18,16 @@
   --ext-bg: #ebf3ec;
   --lxx: #6b4682;
   --lxx-bg: #f3ecf8;
+  --luke: #1f6b75;
+  --luke-bg: #e7f4f6;
+  --marian: #22559c;
+  --marian-bg: #eaf1fb;
+  --apostle: #8a2c3e;
+  --apostle-bg: #f9ebee;
+  --ot-notable: #6a6330;
+  --ot-notable-bg: #f4f1df;
+  --nt-notable: #2d6a64;
+  --nt-notable-bg: #e8f3f1;
   --focus: #1d4ed8;
   --shadow: 0 2px 10px rgba(36, 31, 24, 0.08);
   --radius: 10px;
@@ -43,6 +53,16 @@
     --ext-bg: #1c2e20;
     --lxx: #b794d4;
     --lxx-bg: #2a1f33;
+    --luke: #66b8c4;
+    --luke-bg: #172e33;
+    --marian: #78a9ea;
+    --marian-bg: #19283d;
+    --apostle: #e07b8e;
+    --apostle-bg: #361c22;
+    --ot-notable: #c9bf72;
+    --ot-notable-bg: #2e2b18;
+    --nt-notable: #78c0b8;
+    --nt-notable-bg: #182e2b;
     --focus: #60a5fa;
     --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
@@ -317,6 +337,21 @@ textarea {
 .swatch.lxx {
   background: var(--lxx);
 }
+.swatch.luke {
+  background: var(--luke);
+}
+.swatch.marian {
+  background: var(--marian);
+}
+.swatch.apostle {
+  background: var(--apostle);
+}
+.swatch.ot-notable {
+  background: var(--ot-notable);
+}
+.swatch.nt-notable {
+  background: var(--nt-notable);
+}
 
 .tree-viewport {
   overflow: auto;
@@ -370,16 +405,17 @@ textarea {
 }
 
 .gen-badge {
-  flex: 0 0 48px;
+  flex: 0 0 72px;
   font-family:
     system-ui,
     -apple-system,
     'Segoe UI',
     sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-muted);
   text-align: right;
+  line-height: 1.25;
 }
 
 .gen-nodes {
@@ -409,9 +445,35 @@ textarea {
   box-shadow: var(--shadow);
 }
 
-.person-node.branch-covenant {
+.person-node.branch-covenant,
+.person-node.branch-royal-matthew {
   border-color: var(--covenant);
   background: var(--covenant-bg);
+}
+
+.person-node.branch-luke-nathan {
+  border-color: var(--luke);
+  background: var(--luke-bg);
+}
+
+.person-node.branch-mary-tradition {
+  border-color: var(--marian);
+  background: var(--marian-bg);
+}
+
+.person-node.branch-apostle {
+  border-color: var(--apostle);
+  background: var(--apostle-bg);
+}
+
+.person-node.branch-ot-notable {
+  border-color: var(--ot-notable);
+  background: var(--ot-notable-bg);
+}
+
+.person-node.branch-nt-notable {
+  border-color: var(--nt-notable);
+  background: var(--nt-notable-bg);
 }
 
 .person-node.branch-cain {
@@ -1076,4 +1138,87 @@ textarea {
   font-size: 0.72rem;
   color: var(--text-muted);
   margin-top: 0.16rem;
+}
+
+.evidence-badge {
+  display: inline-block;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  margin-bottom: 0.45rem;
+  background: var(--covenant-bg);
+  color: var(--covenant);
+  border: 1px solid var(--covenant);
+}
+
+.evidence-badge.evidence-tradition {
+  background: var(--marian-bg);
+  color: var(--marian);
+  border-color: var(--marian);
+}
+
+.evidence-badge.evidence-harmonization,
+.evidence-badge.evidence-textual-variant {
+  background: var(--lxx-bg);
+  color: var(--lxx);
+  border-color: var(--lxx);
+}
+
+.evidence-badge.evidence-unrecorded {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.parentage-note {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 0.12rem;
+}
+
+.secondary-links-section h3 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 0.88rem;
+}
+
+.secondary-links-list {
+  list-style: none;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.76rem;
+}
+
+.secondary-link-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.32rem 0.5rem;
+  line-height: 1.35;
+}
+
+.secondary-link-kind {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-right: 0.35rem;
 }

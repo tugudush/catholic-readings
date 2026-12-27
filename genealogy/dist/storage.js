@@ -38,8 +38,8 @@ export function createDefaultState(domainKey) {
     tradition: 'nrsv-ce',
     search: '',
     showCollateral: true,
-    selectedPersonId: 'abraham',
-    comparePair: ['adam', 'abraham'],
+    selectedPersonId: 'jesus',
+    comparePair: ['adam', 'jesus'],
     notes: [],
   }
 }

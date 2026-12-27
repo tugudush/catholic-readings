@@ -1,4 +1,7 @@
 import { LOCATION_DATA } from './locations.js'
+import { APOSTLES_LOCATIONS, APOSTLES_PEOPLE } from './data/apostles.js'
+import { DAVID_TO_JESUS_LOCATIONS, DAVID_TO_JESUS_PEOPLE } from './data/david-to-jesus.js'
+import { NOTABLES_LOCATIONS, NOTABLES_PEOPLE } from './data/notables.js'
 import type {
   BranchFilter,
   ComparisonResult,
@@ -9,23 +12,29 @@ import type {
 } from './types.js'
 
 // Verified Catholic Scripture genealogy dataset (NRSV-CE & Vulgate, with Luke 3:36 LXX witness note).
+// Extends from Adam through Abraham, Judah, King David, both Gospel genealogies (Matthew 1 royal/Solomon
+// line & Luke 3 Nathan line), the Holy Family (Jesus, Mary, Joseph & kin), the Apostles, and major
+// Old & New Testament figures (including the Catholic deuterocanonical books).
 // Narrative arithmetic (AM = Anno Mundi) is derived from the Genesis 5 & 11 numbers solely for
 // visual comparison of overlapping lifespans — not as a binding modern historical chronology.
 
 export const DATASET_METADATA: DatasetMetadata = {
-  title: 'Genealogy from Adam to Abraham and His Close Descendants',
+  title: 'Catholic Scripture Genealogy Explorer: Adam to Jesus, Holy Family, Apostles & Notables',
   sources: [
     "Genesis 4:17–24 (Cain's collateral line)",
-    "Genesis 5:1–32 (Seth's line: Adam to Noah)",
-    "Genesis 9:28–29 (Noah's total lifespan)",
+    "Genesis 5:1–32; 9:28–29 (Seth's line: Adam to Noah)",
     'Genesis 10 (Table of Nations — summary context)',
     'Genesis 11:10–32 (Shem to Terah, Abram, Nahor, Haran)',
-    "Genesis 16:15–16; 19:36–38; 20:12; 21:5; 22:20–24 (Hagar, Lot, Sarah, Isaac, Nahor's house)",
-    'Genesis 23:1; 25:1–18, 19–26; 34:1; 35:22–28; 47:28 (Keturah, Ishmael, Esau, Jacob & his children)',
-    'Luke 3:34–38 (Lucan ascending genealogy including post-Flood Cainan)',
+    "Genesis 16; 19:36–38; 21:5; 22:20–24; 25:1–26; 35:22–28; 47:28 (Abraham's household & sons)",
+    'Genesis 38; 46:11–12; Exodus 6:16–23; Ruth 4:18–22; 1 Chronicles 2–3 (Judah to David, Levi/Moses, omitted kings)',
+    '1–2 Samuel; 1–2 Kings; 2 Chronicles; Prophets; Tobit; Judith; 1–2 Maccabees (73-book Catholic canon)',
+    'Matthew 1:1–25 (royal line from Abraham via Solomon & Jacob to Joseph & Jesus)',
+    'Luke 1:5–56; 2:25–38; 3:23–38 (Visitation, Zechariah/Elizabeth, ascending Nathan line to Adam)',
+    'Gospels & Acts 1:13–26; 12:2; 15; Gal 1:19; Col 4:10–14 (The Twelve, St. Matthias, St. Paul & NT figures)',
+    'Early Church Tradition: Protoevangelium of James (Sts. Joachim & Anne, feast July 26); Julius Africanus (Eusebius, HE 1.7); St. Jerome (De perpetua virginitate B. Mariae); St. John Damascene',
   ],
   doctrinalNote:
-    "Catholic teaching distinguishes the theological truths revealed in Genesis 1–11 (creation, unity of the human race, the Fall, God's covenant) from modern chronological calculation. The textual witnesses (Masoretic/NRSV-CE, Vulgate, and Septuagint) preserve different figures.",
+    'Catholic teaching distinguishes levels of authority: (1) Divine Revelation / Dogma (e.g., Jesus’ virginal conception, Davidic identity, Mary’s perpetual virginity & Immaculate Conception), (2) Canonical Scripture (73 books, including deuterocanonical Tobit, Judith, and Maccabees), (3) Liturgical Tradition (e.g., Sts. Joachim & Anne, feast July 26), and (4) Theological Hypotheses / Harmonizations (e.g., Julius Africanus’s levirate theory, Luke 3 as Mary’s line, Panther–Barpanther).',
 }
 
 /**
@@ -1323,8 +1332,22 @@ const RAW_PEOPLE: Omit<Person, 'primaryLocation' | 'locationHistory'>[] = [
   },
 ]
 
-export const PEOPLE: Person[] = RAW_PEOPLE.map((person) => {
-  const loc = LOCATION_DATA[person.id]
+const ALL_RAW_PEOPLE: Omit<Person, 'primaryLocation' | 'locationHistory'>[] = [
+  ...RAW_PEOPLE,
+  ...DAVID_TO_JESUS_PEOPLE,
+  ...NOTABLES_PEOPLE,
+  ...APOSTLES_PEOPLE,
+]
+
+const ALL_LOCATION_DATA = {
+  ...LOCATION_DATA,
+  ...DAVID_TO_JESUS_LOCATIONS,
+  ...NOTABLES_LOCATIONS,
+  ...APOSTLES_LOCATIONS,
+}
+
+export const PEOPLE: Person[] = ALL_RAW_PEOPLE.map((person) => {
+  const loc = ALL_LOCATION_DATA[person.id]
   if (!loc) {
     throw new Error(`Missing location data for person ID "${person.id}"`)
   }
@@ -1334,6 +1357,22 @@ export const PEOPLE: Person[] = RAW_PEOPLE.map((person) => {
     locationHistory: loc.locationHistory,
   }
 })
+
+// Validate all cross-references at load time
+const KNOWN_IDS = new Set(PEOPLE.map((p) => p.id))
+for (const person of PEOPLE) {
+  if (person.fatherId && !KNOWN_IDS.has(person.fatherId)) {
+    throw new Error(`Invalid fatherId "${person.fatherId}" on person "${person.id}"`)
+  }
+  if (person.motherId && !KNOWN_IDS.has(person.motherId)) {
+    throw new Error(`Invalid motherId "${person.motherId}" on person "${person.id}"`)
+  }
+  for (const link of person.secondaryLinks || []) {
+    if (!KNOWN_IDS.has(link.targetId)) {
+      throw new Error(`Invalid secondaryLink targetId "${link.targetId}" on person "${person.id}"`)
+    }
+  }
+}
 
 export const READING_GUIDE: ReadingGuideEntry[] = [
   {
@@ -1374,18 +1413,50 @@ export const READING_GUIDE: ReadingGuideEntry[] = [
   {
     title: 'Latin & Eastern Catholic Context',
     authority: 'Tradition',
-    body: 'Both Latin and Eastern Catholic Churches revere Genesis and the Lucan genealogy in the liturgy — notably during the Nativity cycle (the Genealogy of Christ, Sunday before the Nativity in the Byzantine tradition / December 17 in the Roman Rite). Eastern Catholic Churches traditionally draw heavily on the Septuagint textual lineage alongside the Vulgate/critical Hebrew texts used in the West.',
+    body: 'Both Latin and Eastern Catholic Churches revere Genesis and the Gospel genealogies in the liturgy — notably during the Nativity cycle (the Genealogy of Christ, Sunday before the Nativity in the Byzantine tradition / December 17 in the Roman Rite). Eastern Catholic Churches traditionally draw heavily on the Septuagint textual lineage alongside the Vulgate/critical Hebrew texts used in the West.',
+  },
+  {
+    title: 'Matthew 1 (Solomon) vs. Luke 3 (Nathan) Genealogies',
+    authority: 'Sacred Scripture & Fathers',
+    body: 'Matthew 1:1–17 descends from Abraham through David and Solomon in three stylized groups of fourteen generations — compressing four kings of Judah (Ahaziah, Joash, Amaziah between Joram and Uzziah; Jehoiakim between Josiah and Jechoniah). Luke 3:23–38 ascends from Jesus back to Adam and God through David’s son Nathan. Both meet at Shealtiel and Zerubbabel. Julius Africanus (preserved in Eusebius, HE 1.7; repeated by St. Bede) proposed that Jacob (Matt 1:16) was Joseph’s natural father and Heli (Luke 3:23) his legal father by levirate marriage. Neither the Gospel text nor the Magisterium defines one exclusive harmonization.',
+  },
+  {
+    title: 'St. Joseph’s Legal Fatherhood & the Virgin Birth',
+    authority: 'Dogma & Scripture',
+    body: 'Matthew 1:16 deliberately breaks its formula (“Jacob the father of Joseph, the husband of Mary, of whom [ex hēs, feminine] Jesus was born”) and Luke 3:23 adds “as was thought.” Catholic dogma affirms that Jesus was conceived by the Holy Spirit of the Virgin Mary (CCC 484–507). Through his true marriage to Mary and his naming of the Child (Matt 1:21, 25), St. Joseph is truly Jesus’ legal, familial, and Davidic father — never His biological father.',
+  },
+  {
+    title: 'Genealogy of the Blessed Virgin Mary (Sts. Joachim & Anne)',
+    authority: 'Liturgy, Tradition & Dogma',
+    body: 'Canonical Scripture does NOT name Mary’s parents or supply a genealogy explicitly labeled as hers. The Church honors Sts. Joachim and Anne in the liturgy (July 26), drawing their names from ancient tradition, especially the 2nd-century Protoevangelium of James (an apocryphal text, not Scripture). The Immaculate Conception defines Mary’s preservation from original sin, not her ancestry. Reading Luke 3 as Mary’s own line (equating Heli with Joachim) and St. John Damascene’s Panther–Barpanther account are later proposals, not dogma.',
+  },
+  {
+    title: 'Apostles’ Families & “Brothers of the Lord”',
+    authority: 'Scripture & Patristic Exegesis',
+    body: 'The New Testament gives selective family ties for the Apostles: Peter & Andrew (sons of Jonah/John), James & John (sons of Zebedee & Salome), James son of Alphaeus, Judas Iscariot (son of Simon), and Barnabas/Mark (cousins). Most Apostles’ mothers, tribes, and extended lines are unrecorded. Regarding the “brothers of the Lord” (Matt 13:55; Mark 6:3; Gal 1:19), Catholic teaching on Mary’s Perpetual Virginity (CCC 499–500) affirms they were not children of Mary: St. Jerome (West) read them as cousins via Mary of Clopas, while St. Epiphanius and Eastern tradition read them as stepbrothers from an earlier marriage of St. Joseph.',
+  },
+  {
+    title: '73-Book Catholic Canon (Including Deuterocanonicals)',
+    authority: 'Ecumenical Council (Trent)',
+    body: 'This explorer includes Tobit, Judith, and Judas Maccabeus alongside the proto-canonical Old Testament figures, honoring the complete 73-book Catholic canon defined by the Councils of Hippo (393), Carthage (397), and Trent (1546) (CCC 120).',
   },
 ]
 
 export const BRANCH_LABELS: Record<BranchFilter, string> = {
-  all: 'All Lines',
-  covenant: 'Covenant Line (Adam → Judah)',
+  all: 'All Lines (Adam → Jesus, Apostles & Notables)',
+  covenant: 'Royal Covenant Line (Adam → Jesus)',
   seth: "Seth's Line (Gen 5)",
   cain: "Cain's Line (Gen 4)",
   shem: 'Shem to Terah (Gen 11)',
   terah: "Terah's House (Lot, Nahor, Rebekah)",
   abraham: 'Abraham & Close Descendants',
+  'judah-david': 'Judah to David (Gen 38–Ruth 4)',
+  'david-jesus-matthew': 'David to Jesus · Matthew 1 (Solomon Line)',
+  'david-jesus-luke': 'David to Jesus · Luke 3 (Nathan Line)',
+  'holy-family': 'Holy Family (Jesus, Mary, Joseph & Kin)',
+  apostles: 'The Apostles (The Twelve, Matthias & Paul)',
+  'ot-notables': 'Major Old Testament Figures',
+  'nt-notables': 'Major New Testament Figures',
 }
 
 const PERSON_BY_ID = new Map<string, Person>(PEOPLE.map((p) => [p.id, p]))
@@ -1429,13 +1500,27 @@ export function filterPeople({
 }: FilterOptions = {}): Person[] {
   const q = typeof search === 'string' ? search.trim().toLowerCase() : ''
   return PEOPLE.filter((p) => {
-    if (p.branch === 'textual-lxx' && tradition !== 'luke-lxx' && branch !== 'shem' && !q) {
+    if (
+      p.branch === 'textual-lxx' &&
+      tradition !== 'luke-lxx' &&
+      branch !== 'shem' &&
+      branch !== 'david-jesus-luke' &&
+      branch !== 'judah-david' &&
+      !q
+    ) {
       return false
     }
-    if (!showCollateral && p.isCollateral && p.branch !== 'textual-lxx') {
+    if (
+      !showCollateral &&
+      branch === 'all' &&
+      p.isCollateral &&
+      p.branch !== 'textual-lxx' &&
+      p.branch !== 'luke-nathan' &&
+      p.branch !== 'mary-tradition'
+    ) {
       return false
     }
-    if (branch === 'covenant' && !p.isCovenantLine) return false
+    if (branch === 'covenant' && !p.isCovenantLine && p.id !== 'mary') return false
     if (branch === 'seth' && !(p.era === 'antediluvian' && p.isCovenantLine)) return false
     if (branch === 'cain' && p.branch !== 'cain' && p.id !== 'adam') return false
     if (
@@ -1463,6 +1548,7 @@ export function filterPeople({
         'esau',
         'jacob',
         'judah',
+        'joseph-patriarch',
         'zimran',
         'jokshan',
         'medan',
@@ -1473,6 +1559,66 @@ export function filterPeople({
     ) {
       return false
     }
+    if (
+      branch === 'judah-david' &&
+      ![
+        'judah',
+        'perez',
+        'hezron',
+        'aram',
+        'admin-luke',
+        'amminadab',
+        'nahshon',
+        'salmon',
+        'boaz',
+        'ruth-moabitess',
+        'obed',
+        'jesse',
+        'david',
+      ].includes(p.id)
+    ) {
+      return false
+    }
+    if (
+      branch === 'david-jesus-matthew' &&
+      !(
+        p.id === 'david' ||
+        p.id === 'shealtiel' ||
+        p.id === 'zerubbabel' ||
+        p.id === 'jesus' ||
+        p.id === 'mary' ||
+        p.branch === 'royal-matthew' ||
+        ['ahaziah-judah', 'joash-judah', 'amaziah-judah', 'jehoiakim-judah'].includes(p.id)
+      )
+    ) {
+      return false
+    }
+    if (
+      branch === 'david-jesus-luke' &&
+      !(
+        p.id === 'david' ||
+        p.id === 'shealtiel' ||
+        p.id === 'zerubbabel' ||
+        p.id === 'joseph-husband-of-mary' ||
+        p.id === 'jesus' ||
+        p.id === 'mary' ||
+        p.branch === 'luke-nathan'
+      )
+    ) {
+      return false
+    }
+    if (
+      branch === 'holy-family' &&
+      p.era !== 'holy-family' &&
+      !['jacob-father-of-joseph', 'heli-luke'].includes(p.id)
+    ) {
+      return false
+    }
+    if (branch === 'apostles' && p.era !== 'apostles' && p.id !== 'jesus' && p.id !== 'mary') {
+      return false
+    }
+    if (branch === 'ot-notables' && p.branch !== 'ot-notable') return false
+    if (branch === 'nt-notables' && p.branch !== 'nt-notable') return false
     if (q) {
       const haystack = [
         p.name,
