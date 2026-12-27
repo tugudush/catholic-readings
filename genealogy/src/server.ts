@@ -336,8 +336,8 @@ export class GenealogyInstance {
       draft.tradition = 'nrsv-ce'
       draft.search = ''
       draft.showCollateral = true
-      draft.selectedPersonId = 'abraham'
-      draft.comparePair = ['adam', 'abraham']
+      draft.selectedPersonId = 'jesus'
+      draft.comparePair = ['adam', 'jesus']
       if (clearNotes === true) {
         draft.notes = []
       }

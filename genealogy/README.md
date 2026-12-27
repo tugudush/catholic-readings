@@ -1,6 +1,15 @@
 # Genealogy Explorer
 
-Interactive Catholic Scripture genealogy explorer (currently covering Adam through Abraham and his close descendants, with NRSV-CE, Latin Vulgate, and Luke 3 / Septuagint textual witnesses).
+Interactive Catholic Scripture genealogy explorer covering **Adam through Jesus Christ**, including:
+
+- **Genesis 4, 5, 10–11, 16–35** (Adam to Abraham, Cain's line, Shem's line, Terah's house, Ishmael, Keturah, Esau, Jacob, Joseph, Levi)
+- **Judah to David** (Ruth 4, 1 Chronicles 2–3, Matthew 1:3–6, Luke 3:31–33)
+- **Both Gospel Genealogies of Jesus** — Matthew 1:6–16 (royal/Solomon line + the 4 historical kings omitted in Matthew's 3×14 framework) and Luke 3:23–31 (Nathan line, converging at Shealtiel & Zerubbabel)
+- **Holy Family & Kin** — Jesus Christ (explicitly distinguishing Mary's virginal motherhood from St. Joseph's legal/foster fatherhood), Blessed Virgin Mary, Sts. Joachim & Anne (liturgical tradition, July 26), St. Zechariah, St. Elizabeth, and St. John the Baptist
+- **The Apostles** — All Twelve Apostles, St. Matthias, St. Paul, Scripture-attested parents (Jonah/John, Zebedee, Salome, Alphaeus, Simon), Mary of Clopas, and James "the Brother of the Lord"
+- **Major Old & New Testament Figures** — Moses, Aaron, Miriam, Joshua, Deborah, Gideon, Samson, Ruth, Hannah, Samuel, Saul, Jonathan, Bathsheba, Elijah, Elisha, Isaiah, Jeremiah, Ezekiel, Daniel, Job, Mordecai, Esther, deuterocanonical heroes (**Tobit**, **Judith**, **Judas Maccabeus**), Mary Magdalene, Martha, Mary of Bethany, Lazarus, Nicodemus, Joseph of Arimathea, Stephen, Barnabas, Mark, Luke, Timothy, Simeon, and Anna
+
+All entries carry explicit textual witnesses (`NRSV-CE`, `Latin Vulgate / Douay-Rheims`, `Luke 3 / Septuagint`), evidence-level badges (`Sacred Scripture`, `Church Tradition / Liturgy`, `Textual Variant`, `Parentage Unrecorded`), and clickable secondary kinship/convergence links.
 
 Runs as a standalone local TypeScript HTTP server — start, check status, and stop manually with `npm`.
 
@@ -93,8 +102,11 @@ Persistent state and standalone PID tracking are stored outside the repository u
 - [tsconfig.json](tsconfig.json) — TypeScript compiler configuration.
 - [src/types.ts](src/types.ts) — Shared types, constants (`CANVAS_ID`, `STATE_FORMAT`, `STATE_VERSION`), and valid filter sets.
 - [src/errors.ts](src/errors.ts) — `GenealogyError` error class.
-- [src/genealogy.ts](src/genealogy.ts) — Dataset, reading guide, and lookup/filter/compare helpers.
-- [src/locations.ts](src/locations.ts) — Biblical locations, ordered migration histories, and certainty levels attached to each figure.
+- [src/genealogy.ts](src/genealogy.ts) — Dataset merger, cross-reference validator, reading guide, and lookup/filter/compare helpers.
+- [src/locations.ts](src/locations.ts) — Biblical locations, ordered migration histories, and certainty levels for Genesis figures.
+- [src/data/david-to-jesus.ts](src/data/david-to-jesus.ts) — Judah to David, Matthew 1 royal line (with omitted kings), Luke 3 Nathan line, and Holy Family.
+- [src/data/apostles.ts](src/data/apostles.ts) — The Twelve Apostles, St. Matthias, St. Paul, Scripture-attested parents, and apostolic kinship notes.
+- [src/data/notables.ts](src/data/notables.ts) — Major Old Testament (including deuterocanonical Tobit, Judith, Judas Maccabeus) and New Testament figures.
 - [src/storage.ts](src/storage.ts) — Atomic state persistence, shape validation, and domain-key derivation.
 - [src/server.ts](src/server.ts) — HTTP server, security headers, origin checks, SSE updates, and API routes.
 - [src/cli.ts](src/cli.ts) — Standalone `start`, `stop`, and `status` CLI with PID verification.

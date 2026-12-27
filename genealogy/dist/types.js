@@ -10,5 +10,12 @@ export const VALID_BRANCHES = new Set([
   'shem',
   'terah',
   'abraham',
+  'judah-david',
+  'david-jesus-matthew',
+  'david-jesus-luke',
+  'holy-family',
+  'apostles',
+  'ot-notables',
+  'nt-notables',
 ])
 export const VALID_TRADITIONS = new Set(['nrsv-ce', 'vulgate', 'luke-lxx'])
