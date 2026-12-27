@@ -11,18 +11,7 @@ When creating any new reading, article, or document in this repository, organize
 
 ## 1. Consult the Directory Map First
 
-Before creating a file, review the canonical directory map in [AGENTS.md](../../AGENTS.md) under **Repository Structure & Directory Map**. This is the single source of truth for where each topic lives.
-
-Current topic directories:
-
-- [scripture/](../../scripture/) — Sacred Scripture, canon, translations
-- [angelology/](../../angelology/) — Angels, choirs, fallen angels
-- [christology/](../../christology/) — The Person and work of Jesus Christ, the Incarnation, the hypostatic union
-- [church-history/](../../church-history/) — Councils, popes, schisms, relations with other communions
-- [enemies-of-the-church/](../../enemies-of-the-church/) — Movements, ideologies, and secret societies the Church has condemned (e.g., Freemasonry) and the magisterial response
-- [gifts-holy-spirit/](../../gifts-holy-spirit/) — The nine charismatic gifts (charisms) of the Holy Spirit from 1 Corinthians 12:8–10
-- [liturgy/](../../liturgy/) — Prayers, sacraments, devotionals
-- [miracles/](../../miracles/) — Approved apparitions, Eucharistic miracles, saint phenomena, private revelations
+Before creating a file, review the top-level directory table in [AGENTS.md](../../AGENTS.md) under **Repository Structure & Directory Map**, then inspect the target directory's `README.md` (or list its files) for subfolder layout and existing titles.
 
 ## 2. Placement Rules
 
@@ -37,9 +26,8 @@ When creating a **new directory**, follow these conventions:
 
 - Use a lowercase, plural, single-word noun when possible (e.g. `saints/`, `sacramentals/`, `devotions/`)
 - Use a hyphenated phrase only when a single word is genuinely insufficient (e.g. `religious-orders/`)
-- Add a short `README.md` inside the new directory explaining its scope, in the same style as [miracles/README.md](../../miracles/README.md)
-- Add the new directory to the **Repository Structure & Directory Map** section in [AGENTS.md](../../AGENTS.md)
-- Link it from the master [README.md](../../README.md) portal
+- Add a short `README.md` inside the new directory explaining its scope and indexing its files, in the same style as [miracles/README.md](../../miracles/README.md)
+- Add the new top-level directory to the table in [AGENTS.md](../../AGENTS.md) and the portal table in [README.md](../../README.md)
 
 ## 3. Filename Conventions
 
@@ -55,17 +43,21 @@ The filename **must clearly suit the topic**. A reader scanning the directory li
 
 ## 4. Update Cross-References
 
-After creating a file or directory:
+After creating a **new file** inside an existing directory:
 
-- Add it to the **Repository Structure & Directory Map** in [AGENTS.md](../../AGENTS.md)
-- Link it from the master [README.md](../../README.md) portal index
+- Add it to the **owning directory's `README.md`** (do **not** duplicate per-file listings into root [AGENTS.md](../../AGENTS.md) or [README.md](../../README.md))
 - Add relative links from any closely related documents (the **Link, don't embed** principle)
 - If you created a new subtopic folder, ensure the parent directory's `README.md` references it
+
+After creating a **new top-level directory**:
+
+- Add its `README.md`
+- Add a single row for it to both [AGENTS.md](../../AGENTS.md) and [README.md](../../README.md)
 
 ## 5. Quick Checklist Before Saving
 
 - [ ] The directory is the correct topic location (or a new one was deliberately created)
 - [ ] The filename is kebab-case and clearly describes the subject
-- [ ] [AGENTS.md](../../AGENTS.md) directory map has been updated
-- [ ] [README.md](../../README.md) portal has been updated
+- [ ] The owning directory's `README.md` has been updated
+- [ ] If a new top-level directory was created, [AGENTS.md](../../AGENTS.md) and [README.md](../../README.md) list it
 - [ ] Related files now cross-link to the new document

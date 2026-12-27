@@ -9,11 +9,11 @@ This folder holds project-scoped agent skills. Their source files are tracked in
   (condensed Markdown + paired `.docx` + an imposed A4 or A5 PDF in saddle-stitch order). No npm
   dependencies; its scripts need Python with `pywin32` (drives Word to export a PDF) and `pymupdf`
   (imposes the pages). See [create-pamphlet/SKILL.md](create-pamphlet/SKILL.md).
-- **audit-index-files** — written in this repository: audits [README.md](../../README.md) and
-  [AGENTS.md](../../AGENTS.md) against the markdown actually on disk and repairs missing, stale, and
-  under-described entries in one pass. Instruction-only, no scripts or dependencies. Moved here from
-  `.github/skills/`, which held a single-skill Copilot copy of the same procedure. See
-  [audit-index-files/SKILL.md](audit-index-files/SKILL.md).
+- **audit-index-files** — written in this repository: audits root [README.md](../../README.md),
+  [AGENTS.md](../../AGENTS.md), and per-directory `README.md` indexes against the markdown on disk
+  and repairs missing, stale, or broken entries in one pass. Instruction-only, no scripts or
+  dependencies. Moved here from `.github/skills/`, which held a single-skill Copilot copy of the
+  same procedure. See [audit-index-files/SKILL.md](audit-index-files/SKILL.md).
 - **saint-documentation** — source-critical workflow for substantial biographies and group articles
   about saints, with a checklist for sources, doctrine, and prayer attribution. See
   [saint-documentation/SKILL.md](saint-documentation/SKILL.md); the concise safeguards remain in
