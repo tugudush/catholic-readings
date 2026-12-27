@@ -6,6 +6,7 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "start": "node -e \"const {spawn}=require('node:child_process');const ps=['genealogy','biblical-map'].map(d=>spawn(process.execPath,[d+'/dist/cli.js','start'],{stdio:'inherit'}));const stop=()=>ps.forEach(p=>p.exitCode===null&&p.kill('SIGTERM'));process.on('SIGINT',()=>process.platform!=='win32'&&stop());process.on('SIGTERM',stop);ps.forEach(p=>p.on('exit',c=>{if(c){process.exitCode=c;stop()}}))\"",
     "genealogy": "npm --prefix genealogy start",
     "biblical-map": "npm --prefix biblical-map start"
   },
