@@ -80,7 +80,14 @@ npm run typecheck
 
 # Compile src/ to dist/
 npm run build
+
+# Build the standalone static site into site/ (for Vercel / static hosting)
+npm run build:static
 ```
+
+## Static Hosting (Vercel)
+
+[vercel.json](vercel.json) builds a pure static site into `site/` via `npm run build:static` — no serverless functions or Node.js runtime are deployed. In static mode, [public/api-static.js](public/api-static.js) replaces [public/api.js](public/api.js) as `site/api.js`, loads the compiled browser-compatible ESM data modules from `site/lib/`, and persists view state and study notes in `localStorage` (with cross-tab `storage` event sync).
 
 After editing any file in [src/](src/):
 
@@ -98,7 +105,9 @@ Persistent state and standalone PID tracking are stored outside the repository u
 
 ## Project Structure
 
-- [package.json](package.json) — npm scripts (`build`, `typecheck`, `start`, `stop`, `status`) and devDependencies.
+- [package.json](package.json) — npm scripts (`build`, `build:static`, `typecheck`, `start`, `stop`, `status`) and devDependencies.
+- [vercel.json](vercel.json) — static Vercel deployment config (`npm run build:static` → `site/`).
+- [scripts/build-static.mjs](scripts/build-static.mjs) — copies static UI assets, [public/api-static.js](public/api-static.js), and browser-compatible `dist/` ESM modules into `site/`.
 - [tsconfig.json](tsconfig.json) — TypeScript compiler configuration.
 - [src/types.ts](src/types.ts) — Shared types, constants (`CANVAS_ID`, `STATE_FORMAT`, `STATE_VERSION`), and valid filter sets.
 - [src/errors.ts](src/errors.ts) — `GenealogyError` error class.
@@ -111,7 +120,7 @@ Persistent state and standalone PID tracking are stored outside the repository u
 - [src/server.ts](src/server.ts) — HTTP server, security headers, origin checks, SSE updates, and API routes.
 - [src/cli.ts](src/cli.ts) — Standalone `start`, `stop`, and `status` CLI with PID verification.
 - [dist/](dist/) — Compiled JavaScript and `.d.ts` declarations executed by `npm start`.
-- [public/](public/) — Static browser UI ([public/index.html](public/index.html), [public/styles.css](public/styles.css), [public/app.js](public/app.js)).
+- [public/](public/) — Static browser UI ([public/index.html](public/index.html), [public/styles.css](public/styles.css), [public/app.js](public/app.js), [public/api.js](public/api.js), and [public/api-static.js](public/api-static.js)).
 
 ## HTTP Routes
 

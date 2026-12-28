@@ -49,6 +49,11 @@ private-assets/
 other-matters/
 
 # ---------------------------------------------------------------------------
+# Generated static site output (built on deploy via `npm run build:static`)
+# ---------------------------------------------------------------------------
+genealogy/site/
+
+# ---------------------------------------------------------------------------
 # Downloaded source media for documented clips and books
 # (large binaries, converted source text, machine transcripts; kept local,
 # never committed — third-party material stays out of the published repo)

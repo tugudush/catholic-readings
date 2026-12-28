@@ -1,5 +1,9 @@
+import { createClient } from './api.js'
+
 let currentPayload = null
 let toastTimer = null
+
+const client = createClient({ onError: (msg) => showToast(msg) })
 
 const ERA_ORDER = [
   { key: 'antediluvian', label: 'Antediluvian Era · Creation to Noah (Genesis 4–5)' },
@@ -109,20 +113,6 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.hidden = true
   }, 2800)
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok) {
-    const msg = data.message || `Request failed (${response.status})`
-    showToast(msg)
-    throw new Error(msg)
-  }
-  return data
 }
 
 function displayName(person, tradition) {
@@ -767,10 +757,7 @@ function renderInspector(payload) {
         event.preventDefault()
         const text = textarea.value.trim()
         if (!text) return
-        const updated = await api('/api/notes', {
-          method: 'POST',
-          body: JSON.stringify({ personId: selectedPerson.id, text }),
-        })
+        const updated = await client.addNote(selectedPerson.id, text)
         textarea.value = ''
         applyPayload(updated)
         showToast(`Saved note on ${selectedPerson.name}`)
@@ -798,9 +785,7 @@ function renderInspector(payload) {
                 className: 'btn-danger-link',
                 textContent: 'Delete',
                 onClick: async () => {
-                  const updated = await api(`/api/notes/${encodeURIComponent(n.id)}`, {
-                    method: 'DELETE',
-                  })
+                  const updated = await client.deleteNote(n.id)
                   applyPayload(updated)
                   showToast('Note deleted')
                 },
@@ -852,7 +837,7 @@ function applyPayload(payload) {
 }
 
 async function updateView(patch) {
-  const updated = await api('/api/view', { method: 'POST', body: JSON.stringify(patch) })
+  const updated = await client.updateView(patch)
   applyPayload(updated)
 }
 
@@ -882,30 +867,15 @@ function wireEvents() {
   })
 
   qs('compare-first').addEventListener('change', () => {
-    api('/api/compare', {
-      method: 'POST',
-      body: JSON.stringify({
-        firstPersonId: qs('compare-first').value,
-        secondPersonId: qs('compare-second').value,
-      }),
-    }).then(applyPayload)
+    client.setComparePair(qs('compare-first').value, qs('compare-second').value).then(applyPayload)
   })
 
   qs('compare-second').addEventListener('change', () => {
-    api('/api/compare', {
-      method: 'POST',
-      body: JSON.stringify({
-        firstPersonId: qs('compare-first').value,
-        secondPersonId: qs('compare-second').value,
-      }),
-    }).then(applyPayload)
+    client.setComparePair(qs('compare-first').value, qs('compare-second').value).then(applyPayload)
   })
 
   qs('reset-btn').addEventListener('click', async () => {
-    const updated = await api('/api/reset', {
-      method: 'POST',
-      body: JSON.stringify({ clearNotes: false }),
-    })
+    const updated = await client.resetState(false)
     applyPayload(updated)
     showToast('View reset (notes preserved)')
   })
@@ -920,19 +890,12 @@ function wireEvents() {
     }
   })
 
-  const events = new EventSource('/api/events')
-  events.addEventListener('state', (event) => {
-    try {
-      applyPayload(JSON.parse(event.data))
-    } catch {
-      // ignore malformed event
-    }
-  })
+  client.subscribe(applyPayload)
 }
 
 async function init() {
   wireEvents()
-  const payload = await api('/api/state')
+  const payload = await client.loadState()
   applyPayload(payload)
 }
 
