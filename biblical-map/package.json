@@ -6,6 +6,7 @@
   "description": "Interactive Catholic Scripture biblical places map canvas with modern identifications (standalone TypeScript HTTP server).",
   "scripts": {
     "build": "tsc",
+    "build:static": "npm run build && node scripts/build-static.mjs",
     "typecheck": "tsc --noEmit",
     "start": "node dist/cli.js start",
     "stop": "node dist/cli.js stop",

@@ -52,6 +52,7 @@ other-matters/
 # Generated static site output (built on deploy via `npm run build:static`)
 # ---------------------------------------------------------------------------
 genealogy/site/
+biblical-map/site/
 
 # ---------------------------------------------------------------------------
 # Downloaded source media for documented clips and books

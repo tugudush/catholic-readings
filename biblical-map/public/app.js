@@ -1,3 +1,5 @@
+import { createClient } from './api.js'
+
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const COS_LAT = Math.cos((34.5 * Math.PI) / 180)
 const BASE_LON_SCALE = 36 // SVG units per degree of longitude (adjusted by COS_LAT)
@@ -7,6 +9,8 @@ let toastTimer = null
 let activePresetKey = null
 let lastFittedRouteId = null
 let routeDisplayScope = 'all' // 'all' | 'biblical' | 'apostolic'
+
+const client = createClient({ onError: (msg) => showToast(msg) })
 
 // Current SVG viewBox state in projected coordinates
 let viewBox = { x: 0, y: 0, w: 1200, h: 640 }
@@ -99,20 +103,6 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.hidden = true
   }, 2600)
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok) {
-    const msg = data.message || `Request failed (${response.status})`
-    showToast(msg)
-    throw new Error(msg)
-  }
-  return data
 }
 
 function displayName(place, tradition) {
@@ -1214,10 +1204,7 @@ function renderInspector(payload) {
         ev.preventDefault()
         const text = noteInput.value.trim()
         if (!text) return
-        const next = await api('/api/notes', {
-          method: 'POST',
-          body: JSON.stringify({ placeId: p.id, text }),
-        })
+        const next = await client.addNote(p.id, text)
         render(next)
         showToast('Study note saved.')
       },
@@ -1238,9 +1225,7 @@ function renderInspector(payload) {
           className: 'btn-danger-link',
           textContent: 'Delete',
           onClick: async () => {
-            const next = await api(`/api/notes/${encodeURIComponent(n.id)}`, {
-              method: 'DELETE',
-            })
+            const next = await client.deleteNote(n.id)
             render(next)
             showToast('Study note removed.')
           },
@@ -1331,10 +1316,7 @@ function render(payload) {
 }
 
 async function updateView(patch) {
-  const next = await api('/api/view', {
-    method: 'POST',
-    body: JSON.stringify(patch),
-  })
+  const next = await client.updateView(patch)
   render(next)
   if (patch.selectedPlaceId && next.selectedPlace) {
     announce(`Selected ${next.selectedPlace.name}, modern ${next.selectedPlace.modernName}`)
@@ -1342,10 +1324,7 @@ async function updateView(patch) {
 }
 
 async function updateCompare(firstPlaceId, secondPlaceId) {
-  const next = await api('/api/compare', {
-    method: 'POST',
-    body: JSON.stringify({ firstPlaceId, secondPlaceId }),
-  })
+  const next = await client.setComparePair(firstPlaceId, secondPlaceId)
   render(next)
 }
 
@@ -1481,7 +1460,7 @@ function wireEvents() {
   )
 
   qs('reset-btn').addEventListener('click', async () => {
-    const next = await api('/api/reset', { method: 'POST', body: JSON.stringify({}) })
+    const next = await client.resetState(false)
     activePresetKey = null
     lastFittedRouteId = null
     routeDisplayScope = 'all'
@@ -1493,20 +1472,12 @@ function wireEvents() {
 }
 
 function connectEvents() {
-  const source = new EventSource('/api/events')
-  source.addEventListener('state', (ev) => {
-    try {
-      const payload = JSON.parse(ev.data)
-      render(payload)
-    } catch {
-      // ignore malformed event
-    }
-  })
+  client.subscribe(render)
 }
 
 async function init() {
   wireEvents()
-  const payload = await api('/api/state')
+  const payload = await client.loadState()
   render(payload)
   connectEvents()
 }
